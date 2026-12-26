@@ -126,3 +126,22 @@ Re-audited the page against [LoopViM](https://rover-xingyu.github.io/LoopViM) (o
 ### Fixed
 - Restored the original headings/eyebrows inside `#demo-video` and `#playground` after a first pass altered them; both sections are again byte-identical to the initial deployment (`be72c15`), so teammates' merge targets are untouched.
 - Fixed the 3D floor ring being drawn above the head (screen-space y grows downward in this dataset), and the pane captions overlapping the ring.
+
+## [2026-12-26] - Batch 8: Layout Variety — Dark Method Explainer, Global-vs-Local Figure, Alternating Ablations
+
+Continued the poster-style pass. Batch 7 fixed the hero and added contrast bands, but `#method` and `#ablations` still reused the same "three equal cards" template, so the page kept repeating one layout. This batch gives each of those sections its own form.
+
+### Added
+- **Global-vs-local figure** in `#method` (`.method-figure`): one real Human3.6M pose (frame 0 of the test clip, `assets/hero-motion.js`) drawn twice over the same body — 16 dense all-to-all attention lines (blue, animated dash flow) behind the 16 sparse `graph.py` skeleton edges — with corner labels contrasting the Transformer and GCNFormer views. Coordinates are projected from the same read-only clip data as the hero stage; **no model inference is run**.
+- **Numbered method points** (`.method-points`, `01 / 02 / 03`) replacing the three equal text cards, so the section reads as a sequence of claims rather than a row of identical boxes.
+
+### Changed
+- **`#method` is now a dark explainer section** (`--ink`), giving a light → dark → light rhythm between Abstract and Architecture instead of another white block. The Seq2Seq lab, its rows, stat cards, progress bars, output tracks, buttons, and speed selector are re-themed for the dark surface; the ratio value stays amber for emphasis.
+- **`#ablations` switched to an alternating split layout**: each study is now a full-width row with copy (title, description, takeaway) on one side and its chart/table on the other, flipping sides on even rows. This removes the third repetition of the "3 equal cards" pattern and gives every chart room to breathe.
+- **BibTeX block** darkened (`#060A14`) with a wider, more poster-like presence.
+
+### Fixed
+- Corrected the method figure's skeleton geometry, which was drawn with hand-typed coordinates that fell outside the SVG `viewBox`; it now uses real clip coordinates scaled uniformly (preserving true body proportions) inside the viewBox.
+- Fixed dark-theme selectors that did not match the actual markup: `.seq-row-ours` (not `.seq-row.ours`) and the speed `<select id="seqSpeedSelect">`, which has no class and was previously left as a white control on a dark panel.
+- **Mobile navigation no longer clips links.** Below 720 px the capsule nav now wraps its links onto centered rows instead of cutting off `Architecture` / `Results` / `Ablations` off-screen; verified all 7 visible links stay within a 390 px viewport.
+- Added `prefers-reduced-motion` handling for the new attention-line flow animation.
