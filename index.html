@@ -1264,6 +1264,434 @@
 
     /* KaTeX formula styling */
     #inspectorShape { font-family: inherit !important; font-weight: 400 !important; padding: 8px 12px !important; }
+
+    /* ==========================================================================
+       BATCH 4: REPRODUCTION RESULTS, PARETO EXPLORER & ACADEMIC TABLES
+       ========================================================================== */
+    .hero-repro-banner {
+      max-width: 920px;
+      margin: 0 auto 28px;
+      padding: 11px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-crisp);
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .hero-repro-banner strong { color: var(--text-primary); font-weight: 700; }
+    .hero-repro-banner .repro-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+    .hero-repro-banner a { color: var(--accent-blue); font-weight: 600; text-decoration: none; }
+    .hero-repro-banner a:hover { text-decoration: underline; }
+
+    .repro-section {
+      margin-bottom: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border-crisp);
+    }
+    .repro-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .repro-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 6px;
+    }
+    .repro-head h3 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+    .repro-meta-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: #FFFFFF;
+      border: 1px solid var(--border-crisp);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .repro-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-crisp);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .repro-stat {
+      padding: 20px 22px;
+      min-width: 0;
+      border-right: 1px solid var(--border-crisp);
+      position: relative;
+    }
+    .repro-stat:last-child { border-right: none; }
+    .repro-stat::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent-blue);
+    }
+    .repro-stat.teal::before { background: var(--accent-teal); }
+    .repro-stat.indigo::before { background: var(--accent-indigo); }
+    .repro-stat.amber::before { background: #D97706; }
+    .repro-stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .repro-stat-value {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+    .repro-stat-value small {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0;
+    }
+    .repro-stat-sub {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .repro-stat-sub .ok { color: #15803D; font-weight: 600; }
+    .repro-stat-sub .warn { color: #B45309; font-weight: 600; }
+
+    .repro-charts-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+    .repro-chart-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-crisp);
+      border-radius: var(--radius-md);
+      padding: 20px 20px 16px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .repro-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .repro-card-head h4 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .repro-card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 3px 0 0;
+    }
+    .mini-tabs {
+      display: inline-flex;
+      background: var(--bg-surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .mini-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .mini-tab:hover { color: var(--text-primary); }
+    .mini-tab.active {
+      background: #FFFFFF;
+      color: var(--accent-blue);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+    }
+    .chart-box { position: relative; width: 100%; min-width: 0; }
+    .chart-svg { width: 100%; height: auto; display: block; }
+    .chart-hover-pt { cursor: crosshair; }
+
+    .chart-legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin: 2px 0 10px;
+    }
+    .chart-legend-inline span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch-line { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+    .swatch-dash {
+      width: 16px;
+      height: 0;
+      border-top: 2px dashed #64748B;
+      display: inline-block;
+    }
+
+    .chart-takeaway {
+      margin-top: auto;
+      padding: 11px 13px;
+      background: var(--bg-surface);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .chart-takeaway strong { color: var(--text-primary); }
+    .chart-takeaway.amber { border-left-color: #D97706; }
+
+    .repro-insights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      padding: 0 4px;
+    }
+    .repro-insight-item {
+      min-width: 0;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    .repro-insight-item strong.title {
+      display: block;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+    .repro-protocol-note {
+      margin-top: 16px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-crisp);
+    }
+    .repro-protocol-note code {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      background: #FFFFFF;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-crisp);
+      color: var(--text-secondary);
+    }
+
+    .scatter-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .scatter-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .scatter-insight {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-crisp);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .scatter-insight .si-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+    .scatter-insight h4 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+    .scatter-insight p {
+      margin: 0 0 10px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .scatter-insight ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .scatter-insight li { margin-bottom: 5px; }
+    .legend-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-right: 12px;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .full-tables-details {
+      margin-top: 8px;
+      border: 1px solid var(--border-crisp);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    .full-tables-details > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FFFFFF;
+      user-select: none;
+    }
+    .full-tables-details > summary::-webkit-details-marker { display: none; }
+    .full-tables-details > summary:hover { background: var(--bg-surface); }
+    .full-tables-summary-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .full-tables-summary-title .chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .full-tables-details[open] .full-tables-summary-title .chevron { transform: rotate(90deg); }
+    .full-tables-summary-sub {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .full-tables-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border-crisp);
+      background: var(--bg-surface);
+    }
+    .full-tables-body .tabs-row { margin-top: 16px; margin-bottom: 14px; }
+    .full-tables-body .table-card { box-shadow: none; }
+
+    table.academic-table {
+      background: #FFFFFF;
+      border-top: 2px solid #334155;
+      border-bottom: 2px solid #334155;
+      font-size: 0.86rem;
+    }
+    table.academic-table thead {
+      background: #FFFFFF;
+      border-bottom: 1px solid #334155;
+    }
+    table.academic-table th {
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.82rem;
+      color: #1E293B;
+      padding: 11px 14px;
+      font-weight: 700;
+    }
+    table.academic-table td { padding: 9px 14px; border-bottom: 1px solid #F1F5F9; }
+    table.academic-table tbody tr:last-child td { border-bottom: none; }
+    table.academic-table tbody tr:hover td { background: #F8FAFC; }
+    table.academic-table tbody tr.highlight-row td { background: #EFF6FF; }
+    table.academic-table th.num, table.academic-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .table-footnotes {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1080px) {
+      .repro-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .repro-stat:nth-child(2) { border-right: none; }
+      .repro-stat:nth-child(1), .repro-stat:nth-child(2) { border-bottom: 1px solid var(--border-crisp); }
+      .repro-charts-row { grid-template-columns: 1fr; }
+      .repro-insights { grid-template-columns: 1fr; gap: 14px; }
+      .scatter-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .repro-stats { grid-template-columns: 1fr; }
+      .repro-stat { border-right: none !important; border-bottom: 1px solid var(--border-crisp); }
+      .repro-stat:last-child { border-bottom: none; }
+      .repro-stat-value { font-size: 1.45rem; }
+      .hero-repro-banner { border-radius: var(--radius-md); text-align: center; }
+    }
     .katex-formula {
       font-family: inherit !important;
       background: #F8FAFC;
@@ -1525,6 +1953,12 @@
             arXiv
           </a>
         </div>
+
+        <a href="#group-reproduction" class="hero-repro-banner" style="text-decoration:none;">
+          <span class="repro-tag">Group Reproduction</span>
+          <span>Official pretrained <strong>MotionAGFormer-B</strong>: <strong>38.49 mm</strong> vs. paper <strong>38.4 mm</strong> (+0.09 mm)</span>
+          <span style="color:var(--accent-blue); font-weight:600;">View experiments &amp; robustness curves ↓</span>
+        </a>
 
         <!-- 4 Key Highlights Metric Cards -->
         <div class="metrics-grid">
@@ -1984,17 +2418,132 @@
           </p>
         </div>
 
+        <!-- F0: Group Reproduction of the Official Paper Model -->
+        <div class="repro-section" id="group-reproduction">
+          <div class="repro-head">
+            <div>
+              <span class="repro-kicker">Beyond the Paper · Reproduction &amp; Stress Test</span>
+              <h3>Group Reproduction on Human3.6M (Official Model)</h3>
+            </div>
+            <span class="repro-meta-badge">Model B · 11,723,811 params · T = 243 · flip TTA ✓ · Stacked Hourglass 2D</span>
+          </div>
+
+          <div class="repro-stats">
+            <div class="repro-stat">
+              <div class="repro-stat-label">Clean P1 (MPJPE): Paper → Ours</div>
+              <div class="repro-stat-value">38.4 → 38.49 <small>mm</small></div>
+              <div class="repro-stat-sub"><span class="ok">Δ = +0.09 mm (+0.23%)</span> · official pretrained weights</div>
+            </div>
+            <div class="repro-stat teal">
+              <div class="repro-stat-label">Clean P2 (P-MPJPE): Paper → Ours</div>
+              <div class="repro-stat-value">32.6 → 32.63 <small>mm</small></div>
+              <div class="repro-stat-sub"><span class="ok">Δ = +0.03 mm</span> · 2D jitter noise reproduces P1 curve closely</div>
+            </div>
+            <div class="repro-stat indigo">
+              <div class="repro-stat-label">From-Scratch Run (30 ep, bs=8)</div>
+              <div class="repro-stat-value">40.36 <small>mm P1</small></div>
+              <div class="repro-stat-sub">Best ep 28 · P2 33.53 mm · beats STCFormer 41.0 mm</div>
+            </div>
+            <div class="repro-stat amber">
+              <div class="repro-stat-label">High-Noise Sensitivity (σ = 0.02)</div>
+              <div class="repro-stat-value">20.1× <small>Acc err</small></div>
+              <div class="repro-stat-sub">Acceleration <span class="warn">0.995 → 20.04 mm/s²</span> vs. P1 <span class="warn">+77%</span></div>
+            </div>
+          </div>
+
+          <div class="repro-charts-row">
+            <div class="repro-chart-card">
+              <div class="repro-card-head">
+                <div>
+                  <h4>Test-Time 2D Input Jitter Robustness</h4>
+                  <p class="repro-card-sub">Gaussian noise σ on normalized (x, y) channels only · seed = 123</p>
+                </div>
+                <div class="mini-tabs" role="group" aria-label="Jitter chart metric">
+                  <button class="mini-tab" type="button" data-jit-metric="p1">P1 Error</button>
+                  <button class="mini-tab" type="button" data-jit-metric="acc">Acceleration</button>
+                  <button class="mini-tab active" type="button" data-jit-metric="all">Dual-Axis View</button>
+                </div>
+              </div>
+              <div class="chart-legend-inline" id="jitterLegend">
+                <span><i class="swatch-line" style="background:#1A73E8;"></i>P1 MPJPE (mm, left)</span>
+                <span><i class="swatch-line" style="background:#D97706;"></i>Acceleration error (mm/s², right)</span>
+              </div>
+              <div class="chart-box">
+                <svg id="jitterChartSvg" class="chart-svg" viewBox="0 0 640 290" role="img" aria-label="Test-time 2D jitter robustness curves"></svg>
+              </div>
+              <div class="chart-takeaway" id="jitterTakeaway"></div>
+            </div>
+
+            <div class="repro-chart-card">
+              <div class="repro-card-head">
+                <div>
+                  <h4>From-Scratch Convergence (30-Epoch Budget)</h4>
+                  <p class="repro-card-sub">Standard <code>train.py</code> on unmodified MotionAGFormer-B · bs = 8 vs. upstream 16</p>
+                </div>
+              </div>
+              <div class="chart-legend-inline">
+                <span><i class="swatch-line" style="background:#1A73E8;"></i>P1 MPJPE (mm)</span>
+                <span><i class="swatch-line" style="background:#0D9488;"></i>P2 P-MPJPE (mm)</span>
+                <span><i class="swatch-dash"></i>Reference P1</span>
+              </div>
+              <div class="chart-box">
+                <svg id="trainCurveSvg" class="chart-svg" viewBox="0 0 640 290" role="img" aria-label="30 epoch from scratch training P1 and P2 curves"></svg>
+              </div>
+              <div class="chart-takeaway">
+                Converges rapidly to <strong>40.36 mm</strong> at epoch 28 (already better than CVPR'23 STCFormer's 41.0 mm). The remaining <strong>+1.87 mm</strong> gap to 38.4 mm is consistent with the reduced training budget (30 epochs × bs=8 vs. paper's 90 × 16, or official yaml's 60 × 16). Final-epoch Acc error is <strong>0.936 mm/s²</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="repro-insights">
+            <div class="repro-insight-item">
+              <strong class="title">1. Exact Architecture + Official Weights ≈ Paper</strong>
+              With no parameter or architecture changes, the official checkpoint scores <strong>38.49 / 32.63 mm</strong> under test-time flip augmentation — within <strong>0.09 mm</strong> of Table 2 (38.4 / 32.6 mm), confirming that preprocessing, joint convention (<code>data/const.py</code>) and TTA match the paper.
+            </div>
+            <div class="repro-insight-item">
+              <strong class="title">2. Smoothness Degrades Far Faster than Position</strong>
+              At σ = 0.005 (≈2.5 px std on a 1000-px image), P1 rises only <strong>+3.2%</strong> while acceleration error jumps <strong>+64%</strong> (0.995 → 1.637 mm/s²). Spatial pose estimation tolerates small jitter, whereas frame-to-frame differences amplify uncorrelated temporal noise.
+            </div>
+            <div class="repro-insight-item">
+              <strong class="title">3. Velocity Loss Preserves Clean Motion Smoothness</strong>
+              Even under the short 30-epoch budget, our from-scratch checkpoint reaches clean acceleration error <strong>0.967 mm/s²</strong> — slightly lower than the official checkpoint's 0.995 mm/s² — thanks to the velocity loss term (λ<sub>ΔP</sub> = 20.0).
+            </div>
+          </div>
+
+          <p class="repro-protocol-note">
+            <strong>Reproducibility &amp; provenance:</strong> Human3.6M subjects S1/5/6/7/8 train, S9/11 test; 2D detections <code>h36m_sh_conf_cam_source_final.pkl</code> (Stacked Hourglass w/ confidence); 2D coordinates normalized by <code>X / w × 2 − [1, h/w]</code> (w = 1000), so normalized σ = 0.005 ≈ 2.5 px std. Noise is added only to the two (x, y) input channels (confidence untouched), deterministic per batch via <code>seed = 123 + batch_idx</code>. Pretrained checkpoint: <code>motionagformer-b-h36m.pth.tr</code>; from-scratch checkpoint: 30-epoch run saved at epoch 28 (evaluated independently at 40.358 mm P1 / 33.533 mm P2). All results on this panel belong to the <strong>unmodified official paper model</strong>.
+          </p>
+        </div>
+
         <!-- F1: Interactive Efficiency vs. Accuracy Scatter Plot -->
         <div class="scatter-card">
-          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-            <h3 style="font-size:1.1rem;">Efficiency vs. Accuracy on Human3.6M (Lower-Left is Better)</h3>
-            <span style="font-size:0.8rem; color:var(--text-muted);">Hover any point for full specs · Click legend items to filter</span>
+          <div class="scatter-toolbar">
+            <div>
+              <h3 style="font-size:1.1rem; margin:0 0 3px;">Efficiency vs. Accuracy on Human3.6M (Paper Table 2)</h3>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Hover points for specs · Dashed curve traces the empirical Pareto frontier</span>
+            </div>
+            <div class="mini-tabs scatter-axis-tabs" role="group" aria-label="Scatter x-axis metric">
+              <button class="mini-tab active" type="button" data-scatter-axis="macsF">MACs / Frame</button>
+              <button class="mini-tab" type="button" data-scatter-axis="params">Parameters</button>
+              <button class="mini-tab" type="button" data-scatter-axis="T">Context Length T</button>
+            </div>
           </div>
-          <div class="scatter-wrap">
-            <svg id="scatterSvg" viewBox="0 0 840 360" width="100%" role="img" aria-label="Human3.6M MACs per frame vs MPJPE Scatter Plot"></svg>
-            <div id="scatterTooltip" role="tooltip"></div>
+          <div class="scatter-layout">
+            <div class="scatter-wrap">
+              <svg id="scatterSvg" viewBox="0 0 760 370" width="100%" role="img" aria-label="Human3.6M efficiency versus P1 MPJPE scatter plot"></svg>
+              <div id="scatterTooltip" role="tooltip"></div>
+            </div>
+            <div class="scatter-insight" id="scatterInsight" aria-live="polite"></div>
           </div>
-          <div class="scatter-legend" id="scatterLegend"></div>
+          <div class="scatter-legend" id="scatterLegend" style="align-items:center;">
+            <span class="legend-note"><span class="legend-dot" style="background:#1A73E8;"></span><strong style="color:var(--text-primary);">MotionAGFormer</strong>&nbsp;(XS / S / B / L)</span>
+            <button type="button" class="legend-pill" id="legendToggleBaselines" aria-pressed="true">Baseline methods: shown</button>
+            <span class="legend-note" style="margin-left:auto; margin-right:0;">
+              <span class="legend-dot" style="background:#64748B;"></span>CE ✗ (Seq2Seq)
+              <span class="legend-dot" style="background:#FFFFFF; border:1.8px solid #64748B; width:8px; height:8px; margin-left:6px;"></span>CE ✓ (Center frame)
+            </span>
+          </div>
+          <div class="table-footnotes" id="scatterFootnote"></div>
         </div>
 
         <!-- F2: Interactive Variant Comparison (XS / S / B / L) -->
@@ -2025,7 +2574,17 @@
           </div>
         </div>
 
-        <!-- Tabbed Benchmark Tables -->
+        <!-- Tabbed Benchmark Tables (collapsed by default for narrative focus) -->
+        <details class="full-tables-details" id="fullTablesDetails">
+          <summary>
+            <span class="full-tables-summary-title">
+              <span class="chevron" aria-hidden="true">▶</span>
+              Full Benchmark Tables &amp; Training Setup
+              <span class="full-tables-summary-sub">Paper Table 2 (Human3.6M) · Table 3 (MPI-INF-3DHP) · Loss &amp; hyperparameters</span>
+            </span>
+            <span style="font-size:0.78rem; color:var(--accent-blue); font-weight:600;">Click to expand</span>
+          </summary>
+          <div class="full-tables-body">
         <div class="tabs-row" role="tablist" aria-label="Benchmark Tables">
           <button class="tab-btn active" data-bench-tab="h36m" role="tab">Human3.6M (Table 2)</button>
           <button class="tab-btn" data-bench-tab="mpi" role="tab">MPI-INF-3DHP (Table 3)</button>
@@ -2134,6 +2693,11 @@
             </div>
           </div>
         </div>
+        <div class="table-footnotes">
+          <strong>Notes:</strong> <code>*</code> denotes methods using HRNet 2D keypoints instead of Stacked Hourglass (Paper Table 2). <code>CE</code> = center-frame-only inference (✓ predicts one frame per window; ✗ predicts all T frames). <code>P1†</code> uses ground-truth 2D keypoints as input. Best scores in bold blue, second-best underlined; units (M / G) are moved to column headers for clean numeric alignment. Rows UPS, DC-GCT and missing efficiencies omitted in compact table view are also present in the original PDF.
+        </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -2222,22 +2786,23 @@
                   <text x="0" y="18" font-weight="700" fill="#0D9488">Spatial PE Only</text>
                   <rect x="122" y="7" width="110" height="14" rx="4" fill="#0D9488"/>
                   <text x="238" y="18" font-weight="700" fill="#0D9488">38.4 mm</text>
-                  <text x="122" y="34" font-size="9.5" fill="#6B7280">Accel Err: 0.94 mm</text>
+                  <text x="122" y="34" font-size="9.5" fill="#6B7280">Accel Err: 0.94 mm/s²</text>
 
                   <text x="0" y="64">Temporal PE Only</text>
                   <rect x="122" y="53" width="114" height="14" rx="4" fill="#F59E0B"/>
                   <text x="242" y="64" font-weight="700">38.9 mm</text>
-                  <text x="122" y="80" font-size="9.5" fill="#B45309">Lowest Accel Err: 0.88 mm</text>
+                  <text x="122" y="80" font-size="9.5" fill="#B45309">Lowest Accel Err: 0.88 mm/s²</text>
 
                   <text x="0" y="110">Both Embeddings</text>
                   <rect x="122" y="99" width="126" height="14" rx="4" fill="#CBD5E1"/>
                   <text x="254" y="110" font-weight="700">40.5 mm</text>
-                  <text x="122" y="126" font-size="9.5" fill="#6B7280">Accel Err: 0.97 mm (None: 0.90 mm)</text>
+                  <text x="122" y="126" font-size="9.5" fill="#6B7280">Accel Err: 0.97 mm/s² (None: 0.90)</text>
                 </g>
               </svg>
+              <p style="margin:6px 0 0; font-size:0.77rem; color:var(--text-muted);">Paper Table 6 P1 (mm): None = <strong>39.3</strong>, Spatial only = <strong>38.4</strong>, Temporal only = <strong>38.9</strong>, Both = <strong>40.5</strong>. Paper Fig. 5 Accel (mm/s²): Spatial 0.94, Temporal 0.88, Both 0.97, None 0.90.</p>
             </div>
             <div class="ablation-takeaway">
-              Because GCNFormer is naturally non-permutation-equivariant in time, <strong>Spatial PE only</strong> yields the best P1 (38.4 mm), while Temporal PE optimizes acceleration smoothness (0.88 mm).
+              Temporal order is preserved via feature-indexed K-NN and MHSA aggregation, so <strong>Spatial PE only</strong> yields the best P1 (38.4 mm vs. None 39.3 mm), while Temporal PE optimizes acceleration smoothness (0.88 mm/s²).
             </div>
           </div>
         </div>
@@ -2740,92 +3305,322 @@
       renderTemporalHeatmap();
 
       /* ----------------------------------------------------------------------
-         5. INTERACTIVE EFFICIENCY VS. ACCURACY SCATTER PLOT (HUMAN3.6M)
+         5A. GROUP REPRODUCTION CHARTS (OFFICIAL MODEL ONLY)
+         ---------------------------------------------------------------------- */
+      (function initReproCharts() {
+        const jitterSvg = document.getElementById('jitterChartSvg');
+        const jitterTakeaway = document.getElementById('jitterTakeaway');
+        const jitterLegend = document.getElementById('jitterLegend');
+        if (!jitterSvg) return;
+
+        const jitterData = [
+          { sigma: 0, label: '0', px: '0 px', p1: 38.490, p2: 32.626, acc: 0.9955 },
+          { sigma: 0.0025, label: '0.0025', px: '≈1.25 px', p1: 38.753, p2: 32.795, acc: 1.1199 },
+          { sigma: 0.005, label: '0.005', px: '≈2.5 px', p1: 39.713, p2: 33.464, acc: 1.6371 },
+          { sigma: 0.01, label: '0.010', px: '≈5 px', p1: 45.040, p2: 37.256, acc: 5.0436 },
+          { sigma: 0.02, label: '0.020', px: '≈10 px', p1: 68.264, p2: 52.378, acc: 20.0394 }
+        ];
+
+        let jitMode = 'all';
+        const font = 'Google Sans, -apple-system, sans-serif';
+
+        function renderJitter() {
+          const W = 640, H = 290;
+          const pad = { top: 24, right: jitMode === 'p1' ? 26 : 52, bottom: 50, left: 50 };
+          const plotW = W - pad.left - pad.right;
+          const plotH = H - pad.top - pad.bottom;
+          const xPos = i => pad.left + (i / (jitterData.length - 1)) * plotW;
+
+          const showP1 = jitMode !== 'acc';
+          const showAcc = jitMode !== 'p1';
+          const p1Max = jitMode === 'p1' ? 75 : 74;
+          const accMax = 22;
+          const mapP1 = v => pad.top + ((p1Max - v) / p1Max) * plotH;
+          const mapAcc = v => pad.top + ((accMax - v) / accMax) * plotH;
+
+          let s = '';
+          if (showP1) {
+            for (let v = 0; v <= 70; v += 10) {
+              if (v === 0) continue;
+              const y = mapP1(v);
+              s += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#EEF2F6"/>`;
+              s += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#1A73E8" font-family="${font}">${v}</text>`;
+            }
+          } else {
+            for (let v = 0; v <= 20; v += 5) {
+              const y = mapAcc(v);
+              s += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#EEF2F6"/>`;
+              s += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#D97706" font-family="${font}">${v}</text>`;
+            }
+          }
+          if (showP1 && showAcc) {
+            for (let v = 0; v <= 20; v += 5) {
+              const y = mapAcc(v);
+              s += `<text x="${W - pad.right + 8}" y="${y + 4}" text-anchor="start" font-size="11" fill="#D97706" font-family="${font}">${v}</text>`;
+            }
+          }
+
+          jitterData.forEach((d, i) => {
+            const x = xPos(i);
+            s += `<text x="${x}" y="${H - pad.bottom + 20}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#374151" font-family="${font}">σ=${d.label}</text>`;
+            s += `<text x="${x}" y="${H - pad.bottom + 36}" text-anchor="middle" font-size="10" fill="#6B7280" font-family="${font}">${d.px}</text>`;
+          });
+
+          if (showP1) {
+            const pts = jitterData.map((d, i) => `${xPos(i)},${mapP1(d.p1)}`).join(' ');
+            s += `<polyline points="${pts}" fill="none" stroke="#1A73E8" stroke-width="2.6" stroke-linejoin="round"/>`;
+            jitterData.forEach((d, i) => {
+              const x = xPos(i), y = mapP1(d.p1);
+              s += `<circle cx="${x}" cy="${y}" r="4.8" fill="#1A73E8" stroke="#FFFFFF" stroke-width="2"/>`;
+              const isLastAll = showAcc && i === jitterData.length - 1;
+              const dx = isLastAll ? -10 : (i === 0 ? 8 : 0);
+              const dy = isLastAll ? 22 : -10;
+              const anchor = isLastAll ? 'end' : (i === 0 ? 'start' : 'middle');
+              s += `<text x="${x + dx}" y="${y + dy}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#1A73E8" font-family="${font}">${d.p1.toFixed(2)}</text>`;
+            });
+          }
+          if (showAcc) {
+            const accLabels = ['0.995', '1.12', '1.64', '5.04', '20.04'];
+            const pts = jitterData.map((d, i) => `${xPos(i)},${mapAcc(d.acc)}`).join(' ');
+            s += `<polyline points="${pts}" fill="none" stroke="#D97706" stroke-width="2.6" stroke-dasharray="${showP1 ? '6 4' : 'none'}" stroke-linejoin="round"/>`;
+            jitterData.forEach((d, i) => {
+              const x = xPos(i), y = mapAcc(d.acc);
+              s += `<circle cx="${x}" cy="${y}" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>`;
+              let dx = 0, dy = -11, anchor = 'middle';
+              if (i === 0) { dx = 14; dy = -9; anchor = 'start'; }
+              if (i === jitterData.length - 1) { dx = -8; dy = -12; anchor = 'end'; }
+              s += `<text x="${x + dx}" y="${y + dy}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#B45309" font-family="${font}">${accLabels[i]}</text>`;
+            });
+          }
+
+          s += `<line x1="${pad.left}" y1="${H - pad.bottom}" x2="${W - pad.right}" y2="${H - pad.bottom}" stroke="#94A3B8"/>`;
+          jitterSvg.innerHTML = s;
+
+          if (jitMode === 'p1') {
+            jitterLegend.innerHTML = '<span><i class="swatch-line" style="background:#1A73E8;"></i>P1 MPJPE (mm, root-aligned)</span>';
+            jitterTakeaway.className = 'chart-takeaway';
+            jitterTakeaway.innerHTML = 'Position error grows <strong>slowly at first</strong> (38.49 → 38.75 → 39.71 mm up to σ=0.005, only <strong>+3.2%</strong>) before entering a steep regime above σ = 0.01 (45.04 mm at σ=0.01, <strong>68.26 mm</strong> at σ=0.02). Small 2D detector noise is absorbed by the lifting prior.';
+          } else if (jitMode === 'acc') {
+            jitterLegend.innerHTML = '<span><i class="swatch-line" style="background:#D97706;"></i>Acceleration error (mm/s², mean over sequence)</span>';
+            jitterTakeaway.className = 'chart-takeaway amber';
+            jitterTakeaway.innerHTML = 'Acceleration error is the <strong>early-warning metric</strong>: it already rises from <strong>0.995 → 1.12 mm/s² (+12.5%)</strong> at the tiniest noise σ = 0.0025 (≈1.25 px std), and reaches <strong>1.64 mm/s² (+64%)</strong> at σ = 0.005 while P1 barely moves.';
+          } else {
+            jitterLegend.innerHTML = '<span><i class="swatch-line" style="background:#1A73E8;"></i>P1 MPJPE (mm, left)</span><span><i class="swatch-line" style="background:#D97706;"></i>Acceleration error (mm/s², right, dashed)</span>';
+            jitterTakeaway.className = 'chart-takeaway amber';
+            jitterTakeaway.innerHTML = 'At σ = 0.02, acceleration error explodes <strong>20.1×</strong> (0.995 → 20.04 mm/s²) whereas P1 increases <strong>1.77×</strong> (38.49 → 68.26 mm, +77%). Uncorrelated frame-wise noise cancels out in position averages far more than in frame-to-frame second differences — temporal smoothness is the model\'s Achilles\' heel.';
+          }
+        }
+
+        document.querySelectorAll('[data-jit-metric]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-jit-metric]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            jitMode = btn.getAttribute('data-jit-metric');
+            renderJitter();
+          });
+        });
+        renderJitter();
+
+        const trainSvg = document.getElementById('trainCurveSvg');
+        if (trainSvg) {
+          const curve = [
+            [176.18,127.22],[139.81,106.39],[83.83,67.06],[67.45,54.48],[63.7,50.07],
+            [54.56,45.08],[51.43,42.83],[51.08,41.13],[48.51,39.91],[48.32,39.61],
+            [45.84,37.97],[47.13,37.27],[44.12,36.4],[43.65,36.01],[45.12,35.46],
+            [43.53,36.18],[43.67,35.3],[42.76,35.19],[42.4,35.25],[42.45,35.47],
+            [42.55,35.51],[41.9,34.92],[41.74,34.85],[40.98,34.15],[40.6,33.67],
+            [40.96,34.33],[40.43,33.64],[40.45,33.87],[40.36,33.53],[41.2,33.56]
+          ];
+          const W = 640, H = 290;
+          const pad = { top: 24, right: 24, bottom: 46, left: 50 };
+          const plotW = W - pad.left - pad.right;
+          const plotH = H - pad.top - pad.bottom;
+          const yMin = 30, yMax = 185;
+          const xPos = e => pad.left + (e / 29) * plotW;
+          const yPos = v => pad.top + ((yMax - v) / (yMax - yMin)) * plotH;
+          let s = '';
+
+          for (let v = 40; v <= 180; v += 20) {
+            const y = yPos(v);
+            s += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#EEF2F6"/>`;
+            s += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#6B7280" font-family="${font}">${v}</text>`;
+          }
+          [0, 5, 10, 15, 20, 25, 29].forEach(e => {
+            s += `<text x="${xPos(e)}" y="${H - pad.bottom + 20}" text-anchor="middle" font-size="11" fill="#6B7280" font-family="${font}">${e + 1}</text>`;
+          });
+          s += `<text x="${pad.left + plotW / 2}" y="${H - 4}" text-anchor="middle" font-size="10.5" fill="#6B7280" font-family="${font}">Epoch (1–30)</text>`;
+
+          const refs = [
+            { v: 41.0, label: 'STCFormer (CVPR\'23) = 41.0 mm', color: '#64748B', dash: '4 4' },
+            { v: 38.4, label: 'Paper AGFormer-B = 38.4 mm', color: '#1A73E8', dash: '6 4' }
+          ];
+          refs.forEach(r => {
+            const y = yPos(r.v);
+            s += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="${r.color}" stroke-width="1.5" stroke-dasharray="${r.dash}"/>`;
+          });
+
+          const lx = pad.left + 225, lyTop = pad.top + 8;
+          s += `<rect x="${lx}" y="${lyTop}" width="336" height="70" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#E2E8F0"/>`;
+          s += `<line x1="${lx + 12}" y1="${lyTop + 17}" x2="${lx + 32}" y2="${lyTop + 17}" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+          s += `<text x="${lx + 40}" y="${lyTop + 21}" font-size="11" fill="#334155" font-family="${font}">STCFormer (CVPR'23) P1 = 41.0 mm</text>`;
+          s += `<line x1="${lx + 12}" y1="${lyTop + 39}" x2="${lx + 32}" y2="${lyTop + 39}" stroke="#1A73E8" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+          s += `<text x="${lx + 40}" y="${lyTop + 43}" font-size="11" fill="#1A73E8" font-family="${font}">Paper AGFormer-B (90 ep) P1 = 38.4 mm</text>`;
+          s += `<text x="${lx + 12}" y="${lyTop + 62}" font-size="10" fill="#64748B" font-family="${font}">Dashed lines: reference P1 from Paper Table 2</text>`;
+
+          const p1Pts = curve.map((d, e) => `${xPos(e)},${yPos(d[0])}`).join(' ');
+          const p2Pts = curve.map((d, e) => `${xPos(e)},${yPos(d[1])}`).join(' ');
+          s += `<polyline points="${p1Pts}" fill="none" stroke="#1A73E8" stroke-width="2.4" stroke-linejoin="round"/>`;
+          s += `<polyline points="${p2Pts}" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linejoin="round"/>`;
+
+          s += `<circle cx="${xPos(28)}" cy="${yPos(40.36)}" r="5.5" fill="#1A73E8" stroke="#FFFFFF" stroke-width="2"/>`;
+          s += `<rect x="${xPos(28) - 126}" y="${yPos(40.36) - 30}" width="116" height="17" rx="3" fill="#FFFFFF" fill-opacity="0.94"/>`;
+          s += `<text x="${xPos(28) - 12}" y="${yPos(40.36) - 17}" text-anchor="end" font-size="11" font-weight="700" fill="#1A73E8" font-family="${font}">Best ep 28: 40.36</text>`;
+          trainSvg.innerHTML = s;
+        }
+      })();
+
+      /* ----------------------------------------------------------------------
+         5B. INTERACTIVE EFFICIENCY VS. ACCURACY SCATTER PLOT (PAPER TABLE 2)
          ---------------------------------------------------------------------- */
       const scatterData = [
-        { name: 'MotionAGFormer-XS', group: 'MotionAGFormer', venue: "WACV'24", params: '2.2M', macs: 37, p1: 45.1, p2: 36.9, ce: 'No', color: '#1A73E8' },
-        { name: 'MotionAGFormer-S', group: 'MotionAGFormer', venue: "WACV'24", params: '4.8M', macs: 81, p1: 42.5, p2: 35.3, ce: 'No', color: '#1A73E8' },
-        { name: 'MotionAGFormer-B', group: 'MotionAGFormer', venue: "WACV'24", params: '11.7M', macs: 198, p1: 38.4, p2: 32.6, ce: 'No', color: '#1A73E8' },
-        { name: 'MotionAGFormer-L', group: 'MotionAGFormer', venue: "WACV'24", params: '19.0M', macs: 322, p1: 38.4, p2: 32.5, ce: 'No', color: '#1A73E8' },
-        { name: 'MotionBERT', group: 'MotionBERT', venue: "ICCV'23", params: '42.5M', macs: 719, p1: 39.2, p2: 32.9, ce: 'No', color: '#64748B' },
-        { name: 'STCFormer', group: 'STCFormer', venue: "CVPR'23", params: '4.7M', macs: 80, p1: 41.0, p2: 32.0, ce: 'No', color: '#10B981' },
-        { name: 'STCFormer-L', group: 'STCFormer', venue: "CVPR'23", params: '18.9M', macs: 321, p1: 40.5, p2: 31.8, ce: 'No', color: '#10B981' },
-        { name: 'MixSTE', group: 'MixSTE', venue: "CVPR'22", params: '33.6M', macs: 572, p1: 40.9, p2: 32.6, ce: 'No', color: '#8B5CF6' },
-        { name: 'P-STMO', group: 'P-STMO', venue: "ECCV'22", params: '6.2M', macs: 740, p1: 42.8, p2: 34.4, ce: 'Yes', color: '#A16207' },
-        { name: 'PoseFormerV2', group: 'PoseFormerV2', venue: "CVPR'23", params: '14.3M', macs: 528, p1: 45.2, p2: 35.6, ce: 'Yes', color: '#F97316' },
-        { name: 'Einfalt et al.', group: 'Einfalt et al.', venue: "WACV'23", params: '10.4M', macs: 498, p1: 44.2, p2: 35.7, ce: 'Yes', color: '#EF4444' },
-        { name: 'GLA-GCN', group: 'GLA-GCN', venue: "ICCV'23", params: '1.3M', macs: 1556, p1: 44.4, p2: 34.8, ce: 'Yes', color: '#EC4899' },
-        { name: 'HDFormer', group: 'HDFormer', venue: "IJCAI'23", params: '3.7M', macs: 6, p1: 42.6, p2: 33.1, ce: 'No', color: '#06B6D4' },
-        { name: 'HSTFormer', group: 'HSTFormer', venue: "arXiv'23", params: '22.7M', macs: 13, p1: 42.7, p2: 33.7, ce: 'No', color: '#14B8A6' }
+        { name: 'MotionAGFormer-XS', short: 'XS', group: 'Ours', venue: "WACV'24", params: 2.2, macsF: 37, T: 27, p1: 45.1, p2: 36.9, ce: false },
+        { name: 'MotionAGFormer-S', short: 'S', group: 'Ours', venue: "WACV'24", params: 4.8, macsF: 81, T: 81, p1: 42.5, p2: 35.3, ce: false },
+        { name: 'MotionAGFormer-B', short: 'B', group: 'Ours', venue: "WACV'24", params: 11.7, macsF: 198, T: 243, p1: 38.4, p2: 32.6, ce: false },
+        { name: 'MotionAGFormer-L', short: 'L', group: 'Ours', venue: "WACV'24", params: 19.0, macsF: 322, T: 243, p1: 38.4, p2: 32.5, ce: false },
+        { name: 'MHFormer', short: 'MHFormer', group: 'Baseline', venue: "CVPR'22", params: 30.9, macsF: 7096, T: 351, p1: 43.0, p2: 34.4, ce: true, offMacs: true },
+        { name: 'MixSTE', short: 'MixSTE', group: 'Baseline', venue: "CVPR'22", params: 33.6, macsF: 572, T: 243, p1: 40.9, p2: 32.6, ce: false },
+        { name: 'P-STMO', short: 'P-STMO', group: 'Baseline', venue: "ECCV'22", params: 6.2, macsF: 740, T: 243, p1: 42.8, p2: 34.4, ce: true },
+        { name: 'StridedFormer', short: 'StridedF.', group: 'Baseline', venue: "TMM'22", params: 4.0, macsF: 801, T: 351, p1: 43.7, p2: 35.2, ce: true },
+        { name: 'Einfalt et al.', short: 'Einfalt', group: 'Baseline', venue: "WACV'23", params: 10.4, macsF: 498, T: 351, p1: 44.2, p2: 35.7, ce: true },
+        { name: 'STCFormer', short: 'STCFormer', group: 'Baseline', venue: "CVPR'23", params: 4.7, macsF: 80, T: 243, p1: 41.0, p2: 32.0, ce: false },
+        { name: 'STCFormer-L', short: 'STCFormer-L', group: 'Baseline', venue: "CVPR'23", params: 18.9, macsF: 321, T: 243, p1: 40.5, p2: 31.8, ce: false },
+        { name: 'PoseFormerV2', short: 'PoseFormV2', group: 'Baseline', venue: "CVPR'23", params: 14.3, macsF: 528, T: 243, p1: 45.2, p2: 35.6, ce: true },
+        { name: 'GLA-GCN', short: 'GLA-GCN', group: 'Baseline', venue: "ICCV'23", params: 1.3, macsF: 1556, T: 243, p1: 44.4, p2: 34.8, ce: true },
+        { name: 'MotionBERT', short: 'MotionBERT', group: 'Baseline', venue: "ICCV'23", params: 42.5, macsF: 719, T: 243, p1: 39.2, p2: 32.9, ce: false },
+        { name: 'HDFormer', short: 'HDFormer', group: 'Baseline', venue: "IJCAI'23", params: 3.7, macsF: 6, T: 96, p1: 42.6, p2: 33.1, ce: false },
+        { name: 'HSTFormer', short: 'HSTFormer', group: 'Baseline', venue: "arXiv'23", params: 22.7, macsF: 13, T: 81, p1: 42.7, p2: 33.7, ce: false }
       ];
 
-      const hiddenGroups = new Set();
+      const axisConfigs = {
+        macsF: {
+          max: 1620, step: 200, label: 'MACs per Frame (M) ↓',
+          insightTitle: 'Lowest P1 among ALL MACs budgets',
+          insightHtml: '<p>Amortized per-frame MACs normalize away window overlap (CE ✗) and penalize single-frame re-processing (CE ✓).</p><ul><li><strong>MotionAGFormer-B</strong> reaches <strong>38.4 mm</strong> at 198 M MACs/frame — the lowest P1 in Table 2.</li><li>MotionBERT needs <strong>719 M</strong> (3.6× more) and still trails by 0.8 mm (39.2 mm).</li><li>MHFormer uses HRNet and costs <strong>7,096 M</strong> per frame (pinned at right border).</li></ul>'
+        },
+        params: {
+          max: 48, step: 10, label: 'Parameters (M) ↓',
+          insightTitle: 'Sub-12M model beats 42.5M MotionBERT',
+          insightHtml: '<p>Parameters measure model memory footprint, not runtime compute.</p><ul><li><strong>MotionAGFormer-B (11.7M)</strong> cuts MotionBERT\'s 42.5M by <strong>72.5%</strong> while lowering P1 from 39.2 → 38.4 mm.</li><li>Tiny models (GLA-GCN 1.3M, HDFormer 3.7M, STCFormer 4.7M) form the sub-5M frontier, but sit at ≥41.0 mm P1.</li><li><strong>AGFormer-S (4.8M, 42.5 mm)</strong> matches PoseFormerV2\'s accuracy class with ~⅓ of its 14.3M parameters.</li></ul>'
+        },
+        T: {
+          max: 380, step: 50, label: 'Input Context Length T (frames) ↓',
+          insightTitle: 'Receptive-field scaling within AGFormer',
+          insightHtml: '<p>Longer context T helps motion disambiguation (occlusions, depth ambiguity), up to saturation at 243 frames.</p><ul><li>Scaling T inside MotionAGFormer follows <strong>XS (27, 45.1) → S (81, 42.5) → B/L (243, 38.4)</strong>.</li><li><strong>AGFormer-XS (27 frames, 45.1 mm)</strong> rivals PoseFormerV2 (243 frames, 45.2 mm) with 9× shorter context.</li><li>At T = 243, MotionAGFormer-B leads all 243-frame baselines on P1.</li></ul>'
+        }
+      };
+
+      let scatterAxis = 'macsF';
+      let showBaselines = true;
       const scatterSvg = document.getElementById('scatterSvg');
       const scatterTooltip = document.getElementById('scatterTooltip');
+      const scatterInsight = document.getElementById('scatterInsight');
+      const scatterFootnote = document.getElementById('scatterFootnote');
+
+      function computeParetoFront(items, xKey) {
+        const sorted = items.slice().sort((a, b) => a[xKey] - b[xKey] || a.p1 - b.p1);
+        const front = [];
+        let bestP1 = Infinity;
+        sorted.forEach(d => {
+          if (d.p1 < bestP1) {
+            front.push(d);
+            bestP1 = d.p1;
+          }
+        });
+        return front;
+      }
 
       function renderScatter() {
-        const W = 840, H = 360;
-        const pad = { top: 24, right: 30, bottom: 48, left: 64 };
+        const W = 760, H = 370;
+        const pad = { top: 28, right: 34, bottom: 52, left: 58 };
         const plotW = W - pad.left - pad.right;
         const plotH = H - pad.top - pad.bottom;
-
-        const xMax = 1600, yMin = 37.8, yMax = 46.2;
-        const mapX = v => pad.left + (v / xMax) * plotW;
+        const cfg = axisConfigs[scatterAxis];
+        const yMin = 37.6, yMax = 46.2;
+        const mapX = v => pad.left + (Math.min(v, cfg.max) / cfg.max) * plotW;
         const mapY = v => pad.top + ((yMax - v) / (yMax - yMin)) * plotH;
+        const font = 'Google Sans, -apple-system, sans-serif';
+
+        const visible = scatterData.filter(d => showBaselines || d.group === 'Ours');
+        const plottable = visible.filter(d => !(scatterAxis === 'macsF' && d.offMacs));
+        const front = computeParetoFront(plottable, scatterAxis);
 
         let html = '';
-
-        // Gridlines
-        for (let x = 0; x <= 1600; x += 200) {
+        for (let x = 0; x <= cfg.max; x += cfg.step) {
           const px = mapX(x);
-          html += `<line x1="${px}" y1="${pad.top}" x2="${px}" y2="${H - pad.bottom}" stroke="#E5E7EB" stroke-width="1"/>`;
-          html += `<text x="${px}" y="${H - pad.bottom + 20}" text-anchor="middle" font-size="11" fill="#6B7280" font-family="Google Sans, sans-serif">${x}</text>`;
+          html += `<line x1="${px}" y1="${pad.top}" x2="${px}" y2="${H - pad.bottom}" stroke="#EEF2F6" stroke-width="1"/>`;
+          html += `<text x="${px}" y="${H - pad.bottom + 20}" text-anchor="middle" font-size="11" fill="#6B7280" font-family="${font}">${x}</text>`;
         }
         for (let y = 38; y <= 46; y += 2) {
           const py = mapY(y);
           html += `<line x1="${pad.left}" y1="${py}" x2="${W - pad.right}" y2="${py}" stroke="#E5E7EB" stroke-width="1"/>`;
-          html += `<text x="${pad.left - 12}" y="${py + 4}" text-anchor="end" font-size="11" fill="#6B7280" font-family="Google Sans, sans-serif">${y}</text>`;
+          html += `<text x="${pad.left - 10}" y="${py + 4}" text-anchor="end" font-size="11" fill="#6B7280" font-family="${font}">${y}</text>`;
         }
 
-        // Optimal Corner subtle highlight
-        html += `<rect x="${pad.left + 4}" y="${mapY(39.4)}" width="170" height="${mapY(37.9) - mapY(39.4)}" rx="8" fill="#E8F0FE" fill-opacity="0.55" stroke="#BFDBFE" stroke-dasharray="4 3"/>`;
-        html += `<text x="${pad.left + 12}" y="${mapY(38.05)}" font-size="10.5" font-weight="700" fill="#1A73E8" font-family="Google Sans, sans-serif">★ Optimal Corner (Low Error &amp; Fast)</text>`;
+        html += `<text x="${pad.left + plotW / 2}" y="${H - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="#374151" font-family="${font}">${cfg.label}</text>`;
+        html += `<text x="16" y="${pad.top + plotH / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#374151" font-family="${font}" transform="rotate(-90 16 ${pad.top + plotH / 2})">P1 MPJPE (mm) ↓</text>`;
 
-        // Axis labels
-        html += `<text x="${pad.left + plotW / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#374151" font-family="Google Sans, sans-serif">MACs / Frame (M)</text>`;
-        html += `<text x="18" y="${pad.top + plotH / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#374151" font-family="Google Sans, sans-serif" transform="rotate(-90 18 ${pad.top + plotH / 2})">P1 MPJPE (mm) ↓</text>`;
-
-        // Connect MotionAGFormer curve
-        if (!hiddenGroups.has('MotionAGFormer')) {
-          const agPts = scatterData.filter(d => d.group === 'MotionAGFormer').map(d => `${mapX(d.macs)},${mapY(d.p1)}`).join(' ');
-          html += `<polyline points="${agPts}" fill="none" stroke="#1A73E8" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+        if (front.length > 1) {
+          const fPts = front.map(d => `${mapX(d[scatterAxis])},${mapY(d.p1)}`).join(' ');
+          html += `<polyline points="${fPts}" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 4" opacity="0.85"/>`;
+          const firstF = front[0];
+          html += `<text x="${mapX(firstF[scatterAxis]) + 4}" y="${pad.top + 11}" font-size="10.5" font-weight="700" fill="#0D9488" font-family="${font}">Pareto frontier (lower P1 for less budget)</text>`;
         }
 
-        // Plot points
-        scatterData.forEach((d, idx) => {
-          if (hiddenGroups.has(d.group)) return;
-          const cx = mapX(d.macs);
-          const cy = mapY(d.p1);
-          const isOurs = d.group === 'MotionAGFormer';
-          const r = isOurs ? 7 : 5.5;
-          html += `<circle class="scatter-pt" data-idx="${idx}" cx="${cx}" cy="${cy}" r="${r}" fill="${d.color}" stroke="#FFFFFF" stroke-width="2" style="cursor:pointer;"/>`;
-          if (isOurs) {
-            const label = d.name.replace('MotionAGFormer-', '');
-            html += `<text x="${cx + 10}" y="${cy - 6}" font-size="10.5" font-weight="700" fill="#1A73E8" font-family="Google Sans, sans-serif">${label}</text>`;
+        plottable.filter(d => d.group === 'Baseline').forEach(d => {
+          const idx = scatterData.indexOf(d);
+          const cx = mapX(d[scatterAxis]), cy = mapY(d.p1);
+          if (d.ce) {
+            html += `<circle class="scatter-pt" data-idx="${idx}" cx="${cx}" cy="${cy}" r="5.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>`;
+          } else {
+            html += `<circle class="scatter-pt" data-idx="${idx}" cx="${cx}" cy="${cy}" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.5"/>`;
           }
         });
 
+        const labelOffsets = {
+          macsF: { XS: [10, 15], S: [10, -9], B: [11, 5], L: [11, -8] },
+          params: { XS: [-11, -10], S: [12, -11], B: [11, 5], L: [11, 4] },
+          T: { XS: [12, 4], S: [-12, 16], B: [-13, -12], L: [12, 14] }
+        };
+        plottable.filter(d => d.group === 'Ours').forEach(d => {
+          const idx = scatterData.indexOf(d);
+          const cx = mapX(d[scatterAxis]), cy = mapY(d.p1);
+          html += `<circle class="scatter-pt" data-idx="${idx}" cx="${cx}" cy="${cy}" r="7.5" fill="#1A73E8" stroke="#FFFFFF" stroke-width="2.2"/>`;
+          const off = (labelOffsets[scatterAxis] && labelOffsets[scatterAxis][d.short]) || [10, -8];
+          const anchor = off[0] < 0 ? 'end' : 'start';
+          html += `<text x="${cx + off[0]}" y="${cy + off[1]}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#1A73E8" font-family="${font}" pointer-events="none">${d.short}</text>`;
+        });
+
+        if (scatterAxis === 'macsF' && (showBaselines || MHFormerVisible())) {
+          const mh = scatterData.find(d => d.offMacs);
+          if (showBaselines) {
+            const idx = scatterData.indexOf(mh);
+            const cx = W - pad.right - 4, cy = mapY(mh.p1);
+            html += `<polygon class="scatter-pt" data-idx="${idx}" points="${cx + 7},${cy} ${cx - 5},${cy - 6} ${cx - 5},${cy + 6}" fill="#64748B"/>`;
+            html += `<text x="${cx - 9}" y="${cy + 4}" text-anchor="end" font-size="10" font-weight="600" fill="#475569" font-family="${font}">MHFormer 7,096 ▸</text>`;
+          }
+        }
+
         scatterSvg.innerHTML = html;
 
-        // Hover tooltip binding
         scatterSvg.querySelectorAll('.scatter-pt').forEach(pt => {
-          pt.addEventListener('mouseenter', e => {
+          pt.addEventListener('mouseenter', () => {
             const d = scatterData[parseInt(pt.getAttribute('data-idx'), 10)];
             scatterTooltip.innerHTML = `
               <div style="font-weight:700; font-size:0.86rem; margin-bottom:4px; color:#93C5FD;">${d.name} (${d.venue})</div>
               <div>P1 MPJPE: <strong>${d.p1} mm</strong> · P2: ${d.p2} mm</div>
-              <div>MACs/frame: <strong>${d.macs} M</strong> · Params: ${d.params}</div>
-              <div>Center-Frame Only (CE): ${d.ce}</div>
+              <div>Params: <strong>${d.params} M</strong> · Context T: ${d.T}</div>
+              <div>MACs/frame: <strong>${d.macsF.toLocaleString()} M</strong></div>
+              <div>Inference: ${d.ce ? 'CE ✓ (center frame only)' : 'CE ✗ (full sequence)'}</div>
             `;
             scatterTooltip.style.opacity = '1';
           });
@@ -2833,36 +3628,79 @@
             const rect = scatterSvg.parentElement.getBoundingClientRect();
             const x = e.clientX - rect.left + 14;
             const y = e.clientY - rect.top - 16;
-            scatterTooltip.style.left = Math.min(x, rect.width - 210) + 'px';
+            scatterTooltip.style.left = Math.max(0, Math.min(x, rect.width - 215)) + 'px';
             scatterTooltip.style.top = Math.max(0, y) + 'px';
           });
           pt.addEventListener('mouseleave', () => {
             scatterTooltip.style.opacity = '0';
           });
         });
+
+        const axisShortName = scatterAxis === 'macsF' ? 'MACs' : (scatterAxis === 'params' ? 'Parameter' : 'Context-Length');
+        scatterInsight.innerHTML = `<div class="si-kicker">Reading the ${axisShortName} view</div><h4>${cfg.insightTitle}</h4>${cfg.insightHtml}`;
+        scatterFootnote.innerHTML = 'All values from Paper Table 2 (Stacked Hourglass 2D inputs, except *MHFormer with HRNet). <strong>Frontier note:</strong> P1 Pareto frontier is computed strictly on P1 ↓ vs. the selected x-axis; MotionAGFormer-L ties B on P1 (38.4 mm) and therefore overlaps B at T=243 / 322 M MACs, while leading on P2 (32.5 vs. 32.6 mm) and 2D-GT P1† (17.3 vs. 19.4 mm).';
       }
 
-      // Build clickable legend
-      const uniqueGroups = [...new Map(scatterData.map(d => [d.group, d.color])).entries()];
-      const legendEl = document.getElementById('scatterLegend');
-      uniqueGroups.forEach(([group, color]) => {
-        const pill = document.createElement('button');
-        pill.type = 'button';
-        pill.className = 'legend-pill';
-        pill.innerHTML = `<span class="legend-swatch" style="background:${color}; border-radius:50%;"></span>${group}`;
-        pill.addEventListener('click', () => {
-          if (hiddenGroups.has(group)) {
-            hiddenGroups.delete(group);
-            pill.classList.remove('dimmed');
-          } else {
-            hiddenGroups.add(group);
-            pill.classList.add('dimmed');
-          }
+      function MHFormerVisible() { return showBaselines; }
+
+      document.querySelectorAll('[data-scatter-axis]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-scatter-axis]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          scatterAxis = btn.getAttribute('data-scatter-axis');
           renderScatter();
         });
-        legendEl.appendChild(pill);
       });
+
+      const baselineToggle = document.getElementById('legendToggleBaselines');
+      if (baselineToggle) {
+        baselineToggle.addEventListener('click', () => {
+          showBaselines = !showBaselines;
+          baselineToggle.textContent = showBaselines ? 'Baseline methods: shown' : 'Baseline methods: hidden';
+          baselineToggle.setAttribute('aria-pressed', String(showBaselines));
+          baselineToggle.classList.toggle('dimmed', !showBaselines);
+          renderScatter();
+        });
+      }
       renderScatter();
+
+      (function normalizeAcademicTables() {
+        const h36m = document.getElementById('bench-h36m');
+        const mpi = document.getElementById('bench-mpi');
+        if (h36m) {
+          const table = h36m.querySelector('table');
+          table.classList.add('academic-table');
+          const ths = table.querySelectorAll('thead th');
+          const names = ['Method', 'Venue', 'T', 'CE', 'Params (M)', 'MACs (G)', 'MACs/frame (M)', 'P1 (mm) ↓', 'P2 (mm) ↓', 'P1† (mm) ↓'];
+          ths.forEach((th, i) => {
+            if (names[i]) th.textContent = names[i];
+            if (i >= 2) th.classList.add('num');
+          });
+          table.querySelectorAll('tbody tr').forEach(tr => {
+            tr.querySelectorAll('td').forEach((td, ci) => {
+              if (ci >= 2) td.classList.add('num');
+              if (ci === 4) td.textContent = td.textContent.replace(/\s*M$/, '');
+              if (ci === 5) td.textContent = td.textContent.replace(/\s*G$/, '');
+              if (ci === 6) td.textContent = td.textContent.replace(/\s*M$/, '');
+            });
+          });
+        }
+        if (mpi) {
+          const table = mpi.querySelector('table');
+          table.classList.add('academic-table');
+          const ths = table.querySelectorAll('thead th');
+          const names = ['Method', 'T (frames)', 'PCK ↑ (%)', 'AUC ↑ (%)', 'MPJPE ↓ (mm)'];
+          ths.forEach((th, i) => {
+            if (names[i]) th.textContent = names[i];
+            if (i >= 1) th.classList.add('num');
+          });
+          table.querySelectorAll('tbody tr').forEach(tr => {
+            tr.querySelectorAll('td').forEach((td, ci) => {
+              if (ci >= 1) td.classList.add('num');
+            });
+          });
+        }
+      })();
 
       /* ----------------------------------------------------------------------
          6. INTERACTIVE VARIANT COMPARISON & BENCHMARK TABS

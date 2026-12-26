@@ -56,3 +56,23 @@ Each iteration is committed and pushed to `main` (deployed via GitHub Pages) aft
 ### Fixed
 - **Critical anatomical label bug**: previous `joints17` swapped left/right labels relative to official `data/const.py` (`1` is `Left hip`, not `Right hip`; `11` is `Right shoulder`, not `Left Shoulder`). All 17 labels now match `H36M_JOINT_TO_LABEL` from the CSC reproduction repo and official code, and node coordinates place subject-left on viewer's right (facing view).
 - Removed `seededRandom`-driven fake Fig. 6 reproduction claims and synthetic distance-formula "attention" weights.
+
+## [2026-12-26] - Batch 4: Group Reproduction of Official Model, Robustness & Convergence Charts, Pareto Explorer
+
+### Added
+- Added a dedicated **"Group Reproduction on Human3.6M (Official Model)"** section at the top of `#benchmarks` (`#group-reproduction`) plus a hero quick-jump banner:
+  - Strictly uses results from the **unmodified official MotionAGFormer paper model** (no self-designed jitter/acc training variants):
+    - Official pretrained checkpoint `motionagformer-b-h36m.pth.tr`: **P1 = 38.49 mm** vs. paper 38.4 mm (+0.09 mm), **P2 = 32.63 mm** vs. 32.6 mm, **Accel = 0.995 mm/s²** (test-time flip augmentation enabled, 11,723,811 parameters).
+    - Deterministic test-time 2D Gaussian jitter sweep (`seed = 123`, `(x, y)` channels only): `σ = 0 / 0.0025 / 0.005 / 0.01 / 0.02` → P1 `38.49 / 38.75 / 39.71 / 45.04 / 68.26 mm`, Acceleration `0.995 / 1.12 / 1.64 / 5.04 / 20.04 mm/s²`.
+    - Standard `train.py` from-scratch run (`batch_size = 8`, 30 epochs vs. paper's 90 / upstream yaml's 60 epochs at `batch_size = 16`): full P1 & P2 curve over epochs 1–30 (best at epoch 28: **40.36 mm P1 / 33.53 mm P2**, independently re-evaluated at 40.358 / 33.533 mm; final-epoch Acc error **0.936 mm/s²**).
+  - Interactive jitter chart with three views (**P1 Error**, **Acceleration**, **Dual-Axis View**) and σ-to-pixel conversion notes (`X / w × 2 − [1, h/w]`, w = 1000 ⇒ σ = 0.005 ≈ 2.5 px std).
+  - Three key findings: (1) official weights reproduce paper within 0.09 mm; (2) temporal smoothness degrades much earlier than position error under tiny 2D jitter (20.1× Acc blow-up vs. 1.77× P1 at σ = 0.02); (3) velocity loss keeps clean acceleration error low even under a short 30-epoch budget.
+- Upgraded the **Efficiency vs. Accuracy scatter plot**:
+  - Three switchable x-axes: **MACs / Frame**, **Parameters**, and **Context Length T**, each with a tailored analytical insight card.
+  - Computed **Pareto frontier** (lower P1 for lower budget) drawn as a dashed teal curve.
+  - Clean 2-group color encoding (MotionAGFormer blue with XS/S/B/L labels; baselines grey), CE encoding via filled (CE ✗ Seq2Seq) vs. hollow (CE ✓ center-frame) markers, toggleable baseline visibility, hover tooltips, and off-scale `MHFormer (7,096 M MACs/frame)` callout arrow.
+
+### Changed
+- Wrapped the full benchmark tables (`Table 2`, `Table 3`, Loss & Training Setup) inside an expandable `<details id="fullTablesDetails">` block so reproduction findings and visual comparisons lead the narrative while raw tables remain one click away with all existing tabs functional.
+- Applied academic three-line table styling (`.academic-table`): moved units into column headers (`Params (M)`, `MACs (G)`, `MACs/frame (M)`), right-aligned numeric columns with `tabular-nums`, added footnotes explaining `*`, `CE`, and `P1†`.
+- Added the `None` positional-embedding P1 value (**39.3 mm**, Paper Table 6) to Ablation card 3 alongside the Fig. 5 acceleration values (with units `mm/s²`).
