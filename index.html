@@ -1435,6 +1435,21 @@
       #architecture .arch-explorer { grid-template-columns: minmax(0, 1fr); }
       #architecture .spatial-split { grid-template-columns: minmax(0, 1fr); }
     }
+
+    .sim-note-box {
+      margin-top: 14px;
+      padding: 11px 14px;
+      background: #F8FAFC;
+      border-left: 3px solid #0D9488;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .sim-card { min-width: 0; }
+    @media (max-width: 1100px) {
+      #architecture .sim-grid { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -1903,56 +1918,53 @@
           </div>
         </div>
 
-        <!-- Sub-section E2: Interactive Spatial & Temporal Graph Topology Simulator -->
+        <!-- Sub-section E2: Spatial & Temporal Graph Topology (Official Code vs Paper Eq. 7) -->
         <div class="sim-grid">
-          <!-- Left Card: Spatial Graph vs Global Attention -->
+          <!-- Left Card: Spatial Graph Topology from Official graph.py -->
           <div class="sim-card">
             <div class="sim-card-header">
-              <h3>Spatial: Global Attention vs. Local Skeleton Graph</h3>
-              <p>Click any of the 17 Human3.6M joints to compare how GCNFormer restricts edges to anatomical neighbors while Transformer attends globally.</p>
+              <h3>Spatial Topology: Paper Eq. (7) vs. Released Code</h3>
+              <p>Click any joint to inspect its row in the adjacency matrix. Labels follow official <code>data/const.py</code>; view is a subject facing you (subject's left appears on viewer's right).</p>
             </div>
 
             <div class="sim-controls">
-              <button class="sim-btn active-teal" id="spatialModeGcn" type="button">Spatial GCNFormer (Anatomical Neighbors)</button>
-              <button class="sim-btn" id="spatialModeTf" type="button">Spatial Transformer (All-to-All Global)</button>
+              <button class="sim-btn active-teal" id="spatialModeCode" type="button">Released Code (graph.py)</button>
+              <button class="sim-btn" id="spatialModeIdeal" type="button">Paper Eq. (7) A + I, Symmetric</button>
+              <button class="sim-btn" id="spatialModeTf" type="button">Transformer Receptive Field</button>
             </div>
 
             <div class="spatial-split">
               <div class="skeleton-box">
                 <svg id="skeletonSvg" viewBox="0 0 200 260" width="180" height="234" role="img" aria-label="Interactive 17-joint Human3.6M Skeleton"></svg>
-                <div class="mini-caption" id="selectedJointCaption">Selected: <strong>Left Elbow (J12)</strong></div>
+                <div class="mini-caption" id="selectedJointCaption"></div>
               </div>
               <div class="matrix-box">
                 <canvas id="spatialMatrixCanvas" width="170" height="170" style="width:170px; height:170px; border-radius:4px; border:1px solid var(--border-strong);"></canvas>
-                <div class="mini-caption">17×17 Adjacency / Attention Matrix</div>
+                <div class="mini-caption" id="spatialMatrixCaption">17×17 Adjacency Matrix A</div>
               </div>
             </div>
+            <div class="sim-note-box" id="spatialNoteBox"></div>
           </div>
 
-          <!-- Right Card: Temporal GCNFormer Dynamic K-NN Graph Across Layers -->
+          <!-- Right Card: Temporal GCNFormer Top-K Rule & Diagonal Convergence -->
           <div class="sim-card">
             <div class="sim-card-header">
-              <h3>Temporal GCNFormer: Dynamic K-NN Graph Across Layers</h3>
-              <p>Computes per-joint feature similarity <code>Sim(F_T^(ti), F_T^(tj))</code> and connects top <strong>K=2</strong> nearest frames. Observe convergence to local temporal diagonals (Fig. 6).</p>
+              <h3>Temporal GCNFormer: Top-K Similarity &amp; Self-Loop</h3>
+              <p>Official code computes <code>similarity = x @ xᵀ</code> and takes <code>topk(k=2)</code>. Because self-similarity lies on the diagonal, K=2 picks <strong>frame t itself</strong> plus one most-similar frame.</p>
             </div>
 
             <div class="sim-controls">
-              <button class="sim-btn active-teal" data-layer="1" type="button">Layer 1 — Early</button>
-              <button class="sim-btn" data-layer="8" type="button">Layer 8 — Middle</button>
-              <button class="sim-btn" data-layer="16" type="button">Layer 16 — Deep</button>
-            </div>
-
-            <div class="sim-controls" style="margin-top:-8px;">
-              <button class="sim-btn active-blue" data-joint="ankle" type="button">Left Ankle</button>
-              <button class="sim-btn" data-joint="elbow" type="button">Left Elbow</button>
-              <button class="sim-btn" data-joint="knee" type="button">Left Knee</button>
+              <button class="sim-btn active-teal" data-layer="1" type="button">Layer 1 — Scattered Matches</button>
+              <button class="sim-btn" data-layer="8" type="button">Layer 8 — Localizing</button>
+              <button class="sim-btn" data-layer="16" type="button">Layer 16 — Diagonal-like</button>
             </div>
 
             <div class="temporal-canvas-wrap">
-              <canvas id="temporalHeatmapCanvas" width="48" height="48"></canvas>
-              <div class="mini-caption" id="temporalCaption">
-                <strong>Layer 1 (Left Ankle):</strong> Early layers connect temporally distant frames with similar joint poses.
-              </div>
+              <canvas id="temporalHeatmapCanvas" width="60" height="60" style="image-rendering:pixelated; width:240px; height:240px; border-radius:6px;"></canvas>
+              <div class="mini-caption" id="temporalCaption"></div>
+            </div>
+            <div class="sim-note-box">
+              <strong>Schematic of selection rule (not measured activations):</strong> Illustrates how <code>topk(K=2)</code> on feature similarity behaves as representations become temporally smooth. Compare with paper Fig. 6, where learned deep layers similarly concentrate on the main diagonal (self-connection).
             </div>
           </div>
         </div>
@@ -2466,29 +2478,46 @@
       });
 
       /* ----------------------------------------------------------------------
-         3. SPATIAL SKELETON & 17×17 ADJACENCY MATRIX SIMULATOR
+         3. SPATIAL GRAPH TOPOLOGY (OFFICIAL graph.py CONNECTIONS & data/const.py)
+         Exact CONNECTIONS dict from official model/modules/graph.py:
+         {10:[9], 9:[8,10], 8:[7,9], 14:[15,8], 15:[16,14], 11:[12,8], 12:[13,11],
+          7:[0,8], 0:[1,7], 1:[2,0], 2:[3,1], 4:[5,0], 5:[6,4], 16:[15], 13:[12], 3:[2], 6:[5]}
+         Note: _init_spatial_adj does NOT add I_N in code; self-feature comes from the U(x) branch.
          ---------------------------------------------------------------------- */
+      const officialLabels = {
+        0: 'Bottom Torso', 1: 'Left Hip', 2: 'Left Knee', 3: 'Left Foot',
+        4: 'Right Hip', 5: 'Right Knee', 6: 'Right Foot', 7: 'Center Torso',
+        8: 'Upper Torso', 9: 'Neck Base', 10: 'Center Head',
+        11: 'Right Shoulder', 12: 'Right Elbow', 13: 'Right Hand',
+        14: 'Left Shoulder', 15: 'Left Elbow', 16: 'Left Hand'
+      };
+      // Subject facing viewer: anatomical right on viewer's left, anatomical left on viewer's right
       const joints17 = [
-        { id: 0, name: 'Pelvis (Root)', x: 100, y: 135 },
-        { id: 1, name: 'Right Hip', x: 80, y: 140 },
-        { id: 2, name: 'Right Knee', x: 74, y: 190 },
-        { id: 3, name: 'Right Ankle', x: 70, y: 240 },
-        { id: 4, name: 'Left Hip', x: 120, y: 140 },
-        { id: 5, name: 'Left Knee', x: 126, y: 190 },
-        { id: 6, name: 'Left Ankle', x: 130, y: 240 },
-        { id: 7, name: 'Spine', x: 100, y: 105 },
-        { id: 8, name: 'Thorax', x: 100, y: 74 },
-        { id: 9, name: 'Neck / Nose', x: 100, y: 50 },
-        { id: 10, name: 'Head', x: 100, y: 26 },
-        { id: 11, name: 'Left Shoulder', x: 128, y: 78 },
-        { id: 12, name: 'Left Elbow', x: 152, y: 112 },
-        { id: 13, name: 'Left Wrist', x: 168, y: 144 },
-        { id: 14, name: 'Right Shoulder', x: 72, y: 78 },
-        { id: 15, name: 'Right Elbow', x: 48, y: 112 },
-        { id: 16, name: 'Right Wrist', x: 32, y: 144 }
+        { id: 0, x: 100, y: 135 },
+        { id: 1, x: 120, y: 140 },
+        { id: 2, x: 126, y: 190 },
+        { id: 3, x: 130, y: 240 },
+        { id: 4, x: 80,  y: 140 },
+        { id: 5, x: 74,  y: 190 },
+        { id: 6, x: 70,  y: 240 },
+        { id: 7, x: 100, y: 105 },
+        { id: 8, x: 100, y: 74 },
+        { id: 9, x: 100, y: 50 },
+        { id: 10, x: 100, y: 26 },
+        { id: 11, x: 72,  y: 78 },
+        { id: 12, x: 48,  y: 112 },
+        { id: 13, x: 32,  y: 144 },
+        { id: 14, x: 128, y: 78 },
+        { id: 15, x: 152, y: 112 },
+        { id: 16, x: 168, y: 144 }
       ];
 
-      const skeletonEdges = [
+      const codeConnections = {
+        10: [9], 9: [8, 10], 8: [7, 9], 14: [15, 8], 15: [16, 14], 11: [12, 8],
+        12: [13, 11], 7: [0, 8], 0: [1, 7], 1: [2, 0], 2: [3, 1], 4: [5, 0],
+        5: [6, 4], 16: [15], 13: [12], 3: [2], 6: [5]
+      };
+      const undirectedBones = [
         [0, 1], [1, 2], [2, 3],
         [0, 4], [4, 5], [5, 6],
         [0, 7], [7, 8], [8, 9], [9, 10],
@@ -2496,56 +2525,74 @@
         [8, 14], [14, 15], [15, 16]
       ];
 
-      // Build adjacency list
-      const adjList = Array.from({ length: 17 }, (_, i) => new Set([i]));
-      skeletonEdges.forEach(([a, b]) => {
-        adjList[a].add(b);
-        adjList[b].add(a);
-      });
-
-      let selectedJointId = 12; // Left Elbow default
-      let spatialMode = 'gcn';  // 'gcn' | 'tf'
+      let spatialMode = 'code';
+      let selectedJointId = 12; // Right Elbow in official indexing
 
       const skeletonSvg = document.getElementById('skeletonSvg');
       const spatialMatrixCanvas = document.getElementById('spatialMatrixCanvas');
       const smCtx = spatialMatrixCanvas.getContext('2d');
 
+      function getActiveNeighborSets() {
+        const sets = Array.from({ length: 17 }, () => new Set());
+        if (spatialMode === 'code') {
+          for (let i = 0; i < 17; i++) codeConnections[i].forEach(j => sets[i].add(j));
+        } else if (spatialMode === 'ideal') {
+          undirectedBones.forEach(([a, b]) => { sets[a].add(b); sets[b].add(a); });
+          for (let i = 0; i < 17; i++) sets[i].add(i); // A + I_N in paper Eq. 7
+        } else {
+          for (let i = 0; i < 17; i++) for (let j = 0; j < 17; j++) sets[i].add(j);
+        }
+        return sets;
+      }
+
       function renderSpatialSim() {
-        const isGcn = spatialMode === 'gcn';
-        const activeColor = isGcn ? '#0D9488' : '#1A73E8';
-        const activeNeighbors = isGcn ? adjList[selectedJointId] : new Set(joints17.map(j => j.id));
+        const sets = getActiveNeighborSets();
+        const isCode = spatialMode === 'code';
+        const isIdeal = spatialMode === 'ideal';
+        const isTf = spatialMode === 'tf';
+        const activeColor = isCode ? '#0D9488' : (isIdeal ? '#14B8A6' : '#1A73E8');
 
-        // 1. Render SVG Skeleton
+        // Build undirected bone geometry for drawing skeleton outline
         let svgHtml = '';
+        undirectedBones.forEach(([a, b]) => {
+          const ja = joints17[a], jb = joints17[b];
+          // Highlight directed edges in code mode: a -> b
+          const outAtoB = sets[a].has(b) && (isTf || !sets[b].has(a) || codeConnections[a].includes(b));
+          let stroke = '#CBD5E1', sw = 2.2, dash = '';
+          if (isTf) {
+            stroke = '#E2E8F0'; sw = 2.2;
+          } else if (sets[a].has(b) || sets[b].has(a)) {
+            const involvesSel = (a === selectedJointId || b === selectedJointId);
+            if (involvesSel) {
+              const dirOnlyOut = isCode && sets[a].has(b) && !sets[b].has(a);
+              const dirOnlyIn = isCode && sets[b].has(a) && !sets[a].has(b);
+              stroke = involvesSel && dirOnlyOut ? '#0D9488' : (involvesSel && dirOnlyIn ? '#F59E0B' : activeColor);
+              sw = involvesSel ? 4 : 2.6;
+              if (involvesSel && (dirOnlyOut || dirOnlyIn)) dash = ' stroke-dasharray="5 3"';
+            }
+          }
+          svgHtml += `<line x1="${ja.x}" y1="${ja.y}" x2="${jb.x}" y2="${jb.y}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"${dash}/>`;
+        });
 
-        // If Transformer mode, draw subtle global attention lines from selected joint to all others
-        if (!isGcn) {
+        if (isTf) {
           const sj = joints17[selectedJointId];
           joints17.forEach(j => {
             if (j.id !== selectedJointId) {
-              svgHtml += `<line x1="${sj.x}" y1="${sj.y}" x2="${j.x}" y2="${j.y}" stroke="#1A73E8" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+              svgHtml += `<line x1="${sj.x}" y1="${sj.y}" x2="${j.x}" y2="${j.y}" stroke="#1A73E8" stroke-opacity="0.28" stroke-width="1.3" stroke-dasharray="3 2"/>`;
             }
           });
         }
 
-        // Draw anatomical bones
-        skeletonEdges.forEach(([a, b]) => {
-          const ja = joints17[a];
-          const jb = joints17[b];
-          const isHighlighted = isGcn && ((a === selectedJointId && adjList[selectedJointId].has(b)) || (b === selectedJointId && adjList[selectedJointId].has(a)));
-          svgHtml += `<line x1="${ja.x}" y1="${ja.y}" x2="${jb.x}" y2="${jb.y}" stroke="${isHighlighted ? '#0D9488' : '#CBD5E1'}" stroke-width="${isHighlighted ? 3.5 : 2.2}" stroke-linecap="round"/>`;
-        });
-
-        // Draw clickable joint nodes
+        // Highlight self-loop ring around selected joint if self is in A (ideal mode)
+        const nbrs = isTf ? new Set(joints17.map(j => j.id)) : sets[selectedJointId];
         joints17.forEach(j => {
           const isSel = j.id === selectedJointId;
-          const isNbr = activeNeighbors.has(j.id);
-          const fill = isSel ? activeColor : (isNbr ? (isGcn ? '#5EEAD4' : '#93C5FD') : '#FFFFFF');
-          const stroke = isSel || isNbr ? activeColor : '#64748B';
-          const r = isSel ? 7 : 5;
-          svgHtml += `<circle class="joint-node" data-jid="${j.id}" cx="${j.x}" cy="${j.y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"><title>${j.name} (J${j.id})</title></circle>`;
+          const isNbr = nbrs.has(j.id) && !isSel;
+          const isIncomingOnly = isCode && !isSel && sets[j.id].has(selectedJointId) && !sets[selectedJointId].has(j.id);
+          const fill = isSel ? activeColor : (isNbr ? (isTf ? '#BFDBFE' : '#99F6E4') : (isIncomingOnly ? '#FDE68A' : '#FFFFFF'));
+          const stroke = isSel ? activeColor : (isNbr ? activeColor : (isIncomingOnly ? '#D97706' : '#64748B'));
+          svgHtml += `<circle class="joint-node" data-jid="${j.id}" cx="${j.x}" cy="${j.y}" r="${isSel ? 7.5 : 5.5}" fill="${fill}" stroke="${stroke}" stroke-width="2" style="cursor:pointer;"><title>J${j.id}: ${officialLabels[j.id]}</title></circle>`;
         });
-
         skeletonSvg.innerHTML = svgHtml;
         skeletonSvg.querySelectorAll('.joint-node').forEach(el => {
           el.addEventListener('click', () => {
@@ -2554,58 +2601,81 @@
           });
         });
 
-        document.getElementById('selectedJointCaption').innerHTML =
-          `Selected: <strong>${joints17[selectedJointId].name} (J${selectedJointId})</strong> · ${isGcn ? (adjList[selectedJointId].size + ' local nodes') : '17 global nodes'}`;
-
-        // 2. Render 17x17 Matrix Heatmap
-        const cell = 10; // 17 * 10 = 170px
+        // Render 17x17 binary matrix (exact A for code, A+I for ideal, full reachability for TF)
+        const cell = 10;
         smCtx.clearRect(0, 0, 170, 170);
         for (let r = 0; r < 17; r++) {
           for (let c = 0; c < 17; c++) {
             const isSelRow = (r === selectedJointId);
-            if (isGcn) {
-              const connected = adjList[r].has(c);
-              if (connected) {
-                smCtx.fillStyle = isSelRow ? '#0D9488' : '#99F6E4';
-              } else {
-                smCtx.fillStyle = isSelRow ? '#F1F5F9' : '#FFFFFF';
-              }
+            const onDiag = r === c;
+            let bg = '#FFFFFF';
+            if (isTf) {
+              bg = onDiag ? '#BFDBFE' : (isSelRow ? 'rgba(26,115,232,0.55)' : 'rgba(26,115,232,0.12)');
             } else {
-              // Simulated global attention weights (higher on diagonal & symmetric limbs)
-              const dist = Math.abs(r - c);
-              const alpha = isSelRow ? (r === c ? 0.95 : 0.35 + 0.35 / (1 + dist * 0.3)) : (r === c ? 0.45 : 0.14);
-              smCtx.fillStyle = `rgba(26, 115, 232, ${alpha.toFixed(2)})`;
+              if (sets[r].has(c)) {
+                bg = isSelRow ? '#0D9488' : (onDiag ? '#99F6E4' : '#5EEAD4');
+              } else if (isSelRow) {
+                bg = '#F1F5F9';
+              }
+              if (isCode && onDiag) {
+                bg = isSelRow ? '#334155' : '#E2E8F0'; // explicitly show zero diagonal in code A
+              }
             }
+            smCtx.fillStyle = bg;
             smCtx.fillRect(c * cell, r * cell, cell - 1, cell - 1);
           }
         }
-        // Highlight selected row border
         smCtx.strokeStyle = activeColor;
         smCtx.lineWidth = 1.5;
         smCtx.strokeRect(0.5, selectedJointId * cell + 0.5, 169, cell - 1);
+
+        const nList = Array.from(sets[selectedJointId]).filter(v => v !== selectedJointId).map(v => officialLabels[v]).join(', ');
+        const selLabel = `J${selectedJointId} ${officialLabels[selectedJointId]}`;
+        if (isTf) {
+          document.getElementById('selectedJointCaption').innerHTML = `Selected: <strong>${selLabel}</strong> · attends to all 16 other joints`;
+          document.getElementById('spatialMatrixCaption').textContent = 'Receptive-Field Reachability (not attention values)';
+          document.getElementById('spatialNoteBox').innerHTML = '<strong>Transformer view:</strong> Every joint token can attend to every other joint token in the same frame (uniform reachability shown here — actual attention weights are data-dependent).';
+        } else if (isIdeal) {
+          document.getElementById('selectedJointCaption').innerHTML = `Selected: <strong>${selLabel}</strong> · self + ${sets[selectedJointId].size - 1} neighbors`;
+          document.getElementById('spatialMatrixCaption').textContent = 'Paper Eq. (7): Ã = A + I (symmetric)';
+          document.getElementById('spatialNoteBox').innerHTML = '<strong>Paper convention:</strong> Eq. (7) writes Ã = A + I<sub>N</sub> (diagonal = 1). Switch back to <em>Released Code</em> to see that official graph.py leaves A diagonal at 0 and passes self-features via the separate F·W<sub>2</sub> branch.';
+        } else {
+          const reverseOnly = [];
+          for (let j = 0; j < 17; j++) {
+            if (j !== selectedJointId && codeConnections[j].includes(selectedJointId) && !codeConnections[selectedJointId].includes(j)) {
+              reverseOnly.push(officialLabels[j]);
+            }
+          }
+          document.getElementById('selectedJointCaption').innerHTML = `Selected: <strong>${selLabel}</strong> · row A[${selectedJointId}, :] has ${sets[selectedJointId].size} ones`;
+          document.getElementById('spatialMatrixCaption').textContent = 'Exact Binary A from Official graph.py (diagonal = 0)';
+          document.getElementById('spatialNoteBox').innerHTML =
+            `<strong>Code details:</strong> Outgoing neighbors from this row: ${nList || 'none'}. ` +
+            (reverseOnly.length ? `Amber nodes (${reverseOnly.join(', ')}) connect <em>into</em> this joint but are not in its own row (directed graph). ` : '') +
+            'Diagonal of A is 0 in code — self-information is added through the parallel linear branch F·W₂.';
+        }
       }
 
-      document.getElementById('spatialModeGcn').addEventListener('click', function () {
-        spatialMode = 'gcn';
-        this.classList.add('active-teal');
-        document.getElementById('spatialModeTf').classList.remove('active-blue');
-        renderSpatialSim();
-      });
-      document.getElementById('spatialModeTf').addEventListener('click', function () {
-        spatialMode = 'tf';
-        this.classList.add('active-blue');
-        document.getElementById('spatialModeGcn').classList.remove('active-teal');
-        renderSpatialSim();
+      ['spatialModeCode', 'spatialModeIdeal', 'spatialModeTf'].forEach(id => {
+        document.getElementById(id).addEventListener('click', function () {
+          spatialMode = id === 'spatialModeCode' ? 'code' : (id === 'spatialModeIdeal' ? 'ideal' : 'tf');
+          ['spatialModeCode', 'spatialModeIdeal', 'spatialModeTf'].forEach(k => {
+            const b = document.getElementById(k);
+            b.classList.remove('active-teal', 'active-blue');
+          });
+          this.classList.add(spatialMode === 'tf' ? 'active-blue' : 'active-teal');
+          renderSpatialSim();
+        });
       });
       renderSpatialSim();
 
       /* ----------------------------------------------------------------------
-         4. TEMPORAL GCNFORMER DYNAMIC K-NN HEATMAP SIMULATOR (FIG 6)
+         4. TEMPORAL Top-K SELECTION RULE SCHEMATIC (Clearly labeled non-measured)
+         Shows K=2 = {self t (diagonal), best-matching other frame} per graph.py.
          ---------------------------------------------------------------------- */
       let temporalLayer = 1;
-      let temporalJoint = 'ankle';
       const temporalCanvas = document.getElementById('temporalHeatmapCanvas');
       const tCtx = temporalCanvas.getContext('2d');
+      const T_FRAMES = 60; // normalized sequence window for schematic (real model uses T=243)
 
       function seededRandom(seed) {
         let s = seed % 2147483647;
@@ -2617,45 +2687,46 @@
       }
 
       function renderTemporalHeatmap() {
-        const N = 48;
-        const jointSeed = temporalJoint === 'ankle' ? 101 : (temporalJoint === 'elbow' ? 202 : 303);
-        const rand = seededRandom(jointSeed + temporalLayer * 31);
+        tCtx.fillStyle = '#FFFFFF';
+        tCtx.fillRect(0, 0, T_FRAMES, T_FRAMES);
 
-        // Dark background (#0F172A)
-        tCtx.fillStyle = '#0F172A';
-        tCtx.fillRect(0, 0, N, N);
-
-        for (let r = 0; r < N; r++) {
-          let cols = [];
+        const rand = seededRandom(temporalLayer * 977);
+        for (let r = 0; r < T_FRAMES; r++) {
+          // Neighbor 1: self-connection from diagonal of similarity matrix (always selected by Top-K)
+          const selfC = r;
+          // Neighbor 2: best-matching *other* frame (temporal_connection_len=1 excluded from soft self grouping in schematic distance prior)
+          let otherC;
           if (temporalLayer === 1) {
-            // Early layer: scattered connections to temporally distant pose-similar frames
-            const anchor1 = Math.floor((r * 0.4 + (jointSeed % 17) + rand() * 14) % N);
-            const anchor2 = Math.floor((N - 1 - r * 0.25 + rand() * 18) % N);
-            cols = [anchor1, anchor2];
+            // Early features: far-apart motion phases with similar posture scores
+            const offset = 14 + Math.floor(rand() * (T_FRAMES - 28));
+            const sign = (r % 2 === 0) ? 1 : -1;
+            otherC = (r + sign * offset + T_FRAMES) % T_FRAMES;
+            if (otherC === r) otherC = (r + 13) % T_FRAMES;
           } else if (temporalLayer === 8) {
-            // Middle layer: mostly near diagonal with occasional medium-range jumps
-            const jitter1 = Math.round((rand() - 0.5) * 5);
-            const jitter2 = rand() > 0.8 ? Math.round((rand() - 0.5) * 18) : (jitter1 + 1);
-            cols = [Math.max(0, Math.min(N - 1, r + jitter1)), Math.max(0, Math.min(N - 1, r + jitter2))];
+            // Middle: adjacent or near-adjacent frames mostly, some residual jumps
+            if (rand() < 0.78) {
+              otherC = (r + (rand() < 0.5 ? 1 : -1) + T_FRAMES) % T_FRAMES;
+            } else {
+              otherC = Math.max(0, Math.min(T_FRAMES - 1, r + Math.round((rand() - 0.5) * 12)));
+              if (otherC === r) otherC = Math.min(T_FRAMES - 1, r + 1);
+            }
           } else {
-            // Deep layer (16): sharp local diagonal (K=2 immediate neighbors)
-            cols = [Math.max(0, r - 1), Math.min(N - 1, r + 1)];
+            // Deep: adjacent frames dominate off-diagonal → crisp main diagonal + off-diagonal band (Fig. 6)
+            otherC = (r + (rand() < 0.5 ? 1 : -1) + T_FRAMES) % T_FRAMES;
           }
 
-          cols.forEach((c, idx) => {
-            tCtx.fillStyle = idx === 0 ? '#FED7AA' : '#FB923C';
-            tCtx.fillRect(c, r, 1, 1);
-          });
+          tCtx.fillStyle = '#1A73E8';
+          tCtx.fillRect(selfC, r, 1, 1);
+          tCtx.fillStyle = '#F59E0B';
+          tCtx.fillRect(otherC, r, 1, 1);
         }
 
-        const jointLabel = temporalJoint === 'ankle' ? 'Left Ankle' : (temporalJoint === 'elbow' ? 'Left Elbow' : 'Left Knee');
-        const descMap = {
-          1: 'Early layers connect temporally distant frames that share similar joint pose features.',
-          8: 'Middle layers progressively align K-NN edges toward the temporal diagonal.',
-          16: 'Deep layers converge to a crisp local diagonal, connecting each joint strictly to adjacent frames.'
-        };
-        document.getElementById('temporalCaption').innerHTML =
-          `<strong>Layer ${temporalLayer} (${jointLabel}):</strong> ${descMap[temporalLayer]}`;
+        const desc = {
+          1: 'Layer 1: one neighbor is always frame t itself (blue diagonal); the second neighbor (amber) can sit far away in time.',
+          8: 'Layer 8: as features smooth over time, the second Top-1-similar frame increasingly falls on immediate neighbors.',
+          16: 'Layer 16: off-diagonal matches concentrate next to t, so the K=2 graph becomes dominated by self-loops + a thin local band.'
+        }[temporalLayer];
+        document.getElementById('temporalCaption').innerHTML = `<strong>Blue</strong> = self (frame t, diagonal) · <strong>Amber</strong> = best-matching other frame (K=2 total). ${desc}`;
       }
 
       document.querySelectorAll('[data-layer]').forEach(btn => {
@@ -2663,15 +2734,6 @@
           document.querySelectorAll('[data-layer]').forEach(b => b.classList.remove('active-teal'));
           btn.classList.add('active-teal');
           temporalLayer = parseInt(btn.getAttribute('data-layer'), 10);
-          renderTemporalHeatmap();
-        });
-      });
-
-      document.querySelectorAll('[data-joint]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-joint]').forEach(b => b.classList.remove('active-blue'));
-          btn.classList.add('active-blue');
-          temporalJoint = btn.getAttribute('data-joint');
           renderTemporalHeatmap();
         });
       });
