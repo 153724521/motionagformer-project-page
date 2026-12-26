@@ -2681,6 +2681,8 @@
       .nav-link { font-size: 0.76rem; padding: 4px 7px; }
     }
   </style>
+  <link rel="stylesheet" href="./assets/paper-evidence.css">
+  <script defer src="./assets/paper-evidence.js"></script>
 </head>
 <body>
 
@@ -2820,6 +2822,127 @@
         </div>
       </div>
       <p class="unofficial-note" style="position:relative; z-index:1; padding:0 24px 44px;">Unofficial reproduction &amp; interactive companion by a course project team. Hero animation replays a real Human3.6M test clip (Stacked Hourglass 2D detections + ground-truth 3D); no model inference is run in the browser.</p>
+    </section>
+
+    <!-- Published evidence, independent of the demo and playground mounts. -->
+    <section id="paper-evidence" class="section" aria-labelledby="pe-heading">
+      <div class="container">
+        <div class="pe-kicker">Human3.6M &nbsp; / &nbsp; Paper results</div>
+        <h2 class="section-title" id="pe-heading">What does 38.4&nbsp;mm look like?</h2>
+        <p class="section-subtitle">MotionAGFormer-B fuses whole-body attention with local skeletal connections. Its predicted joints are 38.4&nbsp;mm from the ground truth on average. Where does it do better, and where does it struggle?</p>
+        <div class="pe-modes" role="group" aria-label="Explore paper results">
+          <button type="button" aria-pressed="true" aria-controls="pe-poses">Sequences</button>
+          <button type="button" aria-pressed="false" aria-controls="pe-actions">Actions</button>
+          <button type="button" aria-pressed="false" aria-controls="pe-joints">Joints</button>
+        </div>
+
+        <div id="pe-poses" class="pe-panel">
+          <div class="pe-controls">
+            <div role="group" aria-label="Sequence" class="pe-switch">
+              <button type="button" aria-pressed="true" data-case="example">Example</button>
+              <button type="button" aria-pressed="false" data-case="failure">Failure case</button>
+            </div>
+            <label>Compare with
+              <select id="pe-model">
+                <option value="2">PoseFormerV2</option>
+                <option value="3">MotionBERT</option>
+                <option value="1">STCFormer</option>
+              </select>
+            </label>
+          </div>
+          <figure>
+            <div id="pe-film" role="group" aria-describedby="pe-caption"></div>
+            <p class="pe-hint">Select a pose to enlarge both predictions at that instant.</p>
+            <figcaption id="pe-caption" aria-live="polite"></figcaption>
+          </figure>
+          <dialog id="pe-zoom" aria-labelledby="pe-zoom-title">
+            <div class="pe-controls">
+              <h3 id="pe-zoom-title"></h3>
+              <form method="dialog"><button type="submit" autofocus>Close ×</button></form>
+            </div>
+            <div id="pe-pair"></div>
+            <div class="pe-controls">
+              <button type="button" id="pe-prev">← Previous</button>
+              <button type="button" id="pe-next">Next →</button>
+            </div>
+          </dialog>
+          <p class="pe-source">Colored bones show predictions. The faint gray skeleton is ground truth. Frames run left to right.
+            <a href="https://arxiv.org/pdf/2310.16288#page=13" target="_blank" rel="noopener">Mehraban et al. · Figs. 9–10 ↗</a>
+          </p>
+        </div>
+
+        <div id="pe-actions" class="pe-panel" hidden>
+          <div class="pe-controls">
+            <h3 id="pe-wins" aria-live="polite"></h3>
+            <label>Compare with
+              <select id="pe-reference">
+                <option>MotionBERT</option>
+                <option>MotionAGFormer-L</option>
+                <option>STCFormer</option>
+                <option>MixSTE</option>
+              </select>
+            </label>
+          </div>
+          <p id="pe-takeaway"></p>
+          <div id="pe-chart"></div>
+          <p class="pe-source">P1 is mean per-joint position error in mm, lower is better. Δ = Model B minus the comparison model. All use 243 frames with detected 2D inputs. The authors evaluated MotionBERT using its released code.
+            <a href="https://arxiv.org/pdf/2310.16288#page=12" target="_blank" rel="noopener">Mehraban et al. · Table 8 ↗</a>
+          </p>
+        </div>
+
+        <div id="pe-joints" class="pe-panel" hidden>
+          <div class="pe-body">
+            <svg viewBox="0 0 400 330" role="img" aria-label="Schematic skeleton. Teal marks wrists and ankles, blue marks elbows and knees, and gold marks hips.">
+              <g stroke="#dbe6ef" fill="none">
+                <circle cx="200" cy="163" r="142" stroke-dasharray="3 5"/>
+                <circle cx="200" cy="163" r="102"/>
+                <path d="M200 4V323M12 163H388" stroke-dasharray="3 5"/>
+              </g>
+              <g stroke="#455874" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="white">
+                <path fill="none" d="M187 52L199 101 210 154M157 80L187 65 220 64M157 80L130 129 78 114M220 64L266 95 310 59M186 162L210 154 234 145M186 162L177 230 119 282M234 145L283 195 246 264"/>
+                <circle cx="184" cy="33" r="18"/>
+                <circle cx="157" cy="80" r="6"/><circle cx="220" cy="64" r="6"/>
+              </g>
+              <g stroke="white" stroke-width="3">
+                <g fill="#007d72">
+                  <circle cx="78" cy="114" r="10"/><circle cx="310" cy="59" r="10"/>
+                  <circle cx="119" cy="282" r="10"/><circle cx="246" cy="264" r="10"/>
+                </g>
+                <g fill="#2261bd">
+                  <circle cx="130" cy="129" r="9"/><circle cx="266" cy="95" r="9"/>
+                  <circle cx="177" cy="230" r="9"/><circle cx="283" cy="195" r="9"/>
+                </g>
+                <g fill="#a65b0a"><circle cx="186" cy="162" r="9"/><circle cx="234" cy="145" r="9"/></g>
+              </g>
+              <g fill="none" stroke="currentColor" stroke-width="1.5">
+                <path stroke="#007d72" d="M78 101V79H26M246 277V296H310"/>
+                <path stroke="#2261bd" d="M279 95L299 116H358M164 230H58"/>
+                <path stroke="#a65b0a" d="M173 162L151 181H96"/>
+              </g>
+              <g font-size="15" font-weight="600">
+                <text x="26" y="71" fill="#007d72">Wrist</text><text x="266" y="288" fill="#007d72">Ankle</text>
+                <text x="310" y="109" fill="#2261bd">Elbow</text><text x="58" y="222" fill="#2261bd">Knee</text>
+                <text x="96" y="174" fill="#a65b0a">Hip</text>
+              </g>
+            </svg>
+            <div>
+              <h3>Which joints benefit most?</h3>
+              <dl>
+                <dt>Wrists and ankles</dt>
+                <dd>MotionAGFormer-B has the lowest error here among the four models in Figure 7. Wrists still account for some of its largest errors.</dd>
+                <dt>Elbows and knees</dt>
+                <dd>MotionBERT generally estimates these joints more accurately, even though Model B has a lower overall error.</dd>
+                <dt>Hips</dt>
+                <dd>STCFormer has a small advantage at the hips. The differences between models are much smaller here than at the wrists.</dd>
+              </dl>
+            </div>
+          </div>
+          <p class="pe-source">Schematic summary of joint groups on Human3.6M. The paper compares Model B, MotionBERT, STCFormer and StridedFormer.
+            <a href="https://arxiv.org/pdf/2310.16288#page=11" target="_blank" rel="noopener">Mehraban et al. · Fig. 7 ↗</a>
+          </p>
+        </div>
+        <div class="pe-links"><a href="#architecture">Explore the two streams ↓</a><a href="#group-reproduction">See our reproduction ↓</a></div>
+      </div>
     </section>
 
     <!-- ======================================================================

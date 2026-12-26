@@ -145,3 +145,10 @@ Continued the poster-style pass. Batch 7 fixed the hero and added contrast bands
 - Fixed dark-theme selectors that did not match the actual markup: `.seq-row-ours` (not `.seq-row.ours`) and the speed `<select id="seqSpeedSelect">`, which has no class and was previously left as a white control on a dark panel.
 - **Mobile navigation no longer clips links.** Below 720 px the capsule nav now wraps its links onto centered rows instead of cutting off `Architecture` / `Results` / `Ablations` off-screen; verified all 7 visible links stay within a 390 px viewport.
 - Added `prefers-reduced-motion` handling for the new attention-line flow animation.
+
+## Human3.6M paper evidence
+
+- Added an independent section between the hero and demo. Two sequences pair MotionAGFormer-B with three selectable baselines, including a shared failure case.
+- Added a 15-action MPJPE comparison with four 243-frame baselines and a schematic joint comparison. Values in the chart come from Table 8, with signed differences computed from the published tenths of a millimeter.
+- Source: Mehraban, Adeli & Taati, [MotionAGFormer, Appendix A and C](https://arxiv.org/pdf/2310.16288#page=11), Fig. 7, Table 8 and Figs. 9–10. The two local figure grids preserve the published predictions and gray ground truth. SVG viewports select the model rows and frames for comparison.
+- No new inference or training. The existing video, playground, group reproduction and their scripts are unchanged.
