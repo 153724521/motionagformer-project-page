@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MotionAGFormer: Enhancing 3D Human Pose Estimation with a Transformer-GCNFormer Network</title>
-  <meta name="description" content="Official-style academic project page for MotionAGFormer (WACV 2024): Enhancing 3D Human Pose Estimation with a Transformer-GCNFormer Network.">
+  <meta name="description" content="Unofficial reproduction and interactive companion page for MotionAGFormer (WACV 2024): Enhancing 3D Human Pose Estimation with a Transformer-GCNFormer Network.">
 
   <!-- Standard Google Sans & JetBrains Mono Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1243,6 +1243,22 @@
       .section { padding: 48px 0; }
       .hero { padding: 44px 0 40px; }
     }
+
+    /* Batch 1: non-intrusive containment so teammate placeholder wrappers never widen the page */
+    #demo-video > .container,
+    #playground > .container,
+    #demo-video .placeholder-stage,
+    #playground .playground-shell > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    #demo-video .placeholder-code-hint,
+    #playground .placeholder-code-hint {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      max-width: 100%;
+    }
+    html { scroll-padding-top: 80px; }
   </style>
 </head>
 <body>
@@ -1313,9 +1329,9 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
             Interactive Playground
           </a>
-          <a class="pill-btn" href="#bibtex">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            BibTeX
+          <a class="pill-btn" href="https://arxiv.org/abs/2310.16288" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            arXiv
           </a>
         </div>
 
@@ -1328,16 +1344,16 @@
           </div>
           <div class="metric-card">
             <div class="metric-value teal">16.2 mm</div>
-            <div class="metric-label">MPI-INF-3DHP P1 MPJPE</div>
-            <div class="metric-desc">MotionAGFormer-L outperforms prior SOTA by 6.9 mm and +1.4% AUC (85.3%).</div>
+            <div class="metric-label">MPI-INF-3DHP P1 MPJPE (Model L)</div>
+            <div class="metric-desc">Model L leads prior SOTA by 6.9 mm and +1.4% AUC (85.3%).</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value indigo">1/4 Params</div>
+            <div class="metric-value indigo">−72% Params</div>
             <div class="metric-label">11.7M vs. 42.5M</div>
-            <div class="metric-desc">MotionAGFormer-B uses ~72% fewer parameters than previous leader MotionBERT.</div>
+            <div class="metric-desc">MotionAGFormer-B uses 11.7M vs. 42.5M parameters of MotionBERT (27.5%).</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">3.6× Faster</div>
+            <div class="metric-value">3.6× Fewer MACs</div>
             <div class="metric-label">198M MACs / Frame</div>
             <div class="metric-desc">3.6× lower per-frame compute than MotionBERT (719M) via streamlined Seq2Seq.</div>
           </div>
@@ -2001,7 +2017,7 @@
         <a href="#overview">Back to Top ↑</a>
       </div>
       <p>
-        Academic Project Page for <strong>MotionAGFormer</strong> (Mehraban et al., WACV 2024). Typography set in standard <strong>Google Sans</strong>.
+        Unofficial reproduction &amp; interactive supplement for <strong>MotionAGFormer</strong> (Mehraban et al., WACV 2024) · <a href="https://github.com/153724521/motionagformer-project-page/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">Update log</a> · <span style="border-bottom:1px dotted currentColor; cursor:help;" title="The original abstract attributes MPI-INF-3DHP 16.2 mm to Model B; Table 3 and Section 4.4 report 16.2 mm for Model L (18.2 mm for Model B).">† Abstract metric note: 16.2 mm is Model L in Table 3 (Model B is 18.2 mm)</span>
       </p>
     </div>
   </footer>
