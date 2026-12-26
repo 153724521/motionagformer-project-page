@@ -152,3 +152,10 @@ Continued the poster-style pass. Batch 7 fixed the hero and added contrast bands
 - Added a 15-action MPJPE comparison with four 243-frame baselines and a schematic joint comparison. Values in the chart come from Table 8, with signed differences computed from the published tenths of a millimeter.
 - Source: Mehraban, Adeli & Taati, [MotionAGFormer, Appendix A and C](https://arxiv.org/pdf/2310.16288#page=11), Fig. 7, Table 8 and Figs. 9–10. The two local figure grids preserve the published predictions and gray ground truth. SVG viewports select the model rows and frames for comparison.
 - No new inference or training. The existing video, playground, group reproduction and their scripts are unchanged.
+
+## Motion Lab
+
+- Added a hero link and an independent interactive section before the paper comparisons. The video and playground mounts remain unchanged.
+- Depth challenge uses six sampled poses and the camera-space Z ordering of ankles 3 and 6. The side view and scrubber use the existing Human3.6M annotations in assets/hero-motion.js.
+- Wrist and ankle trails track 24 samples in pelvis-relative coordinates. These are annotated positions, not learned attention or fusion weights.
+- Input noise uses repeatable simulated 2D offsets. The five Model B results use the existing group reproduction data, with no interpolation or inference. No new training, model outputs or data requests.
