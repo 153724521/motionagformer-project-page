@@ -76,3 +76,22 @@ Each iteration is committed and pushed to `main` (deployed via GitHub Pages) aft
 - Wrapped the full benchmark tables (`Table 2`, `Table 3`, Loss & Training Setup) inside an expandable `<details id="fullTablesDetails">` block so reproduction findings and visual comparisons lead the narrative while raw tables remain one click away with all existing tabs functional.
 - Applied academic three-line table styling (`.academic-table`): moved units into column headers (`Params (M)`, `MACs (G)`, `MACs/frame (M)`), right-aligned numeric columns with `tabular-nums`, added footnotes explaining `*`, `CE`, and `P1†`.
 - Added the `None` positional-embedding P1 value (**39.3 mm**, Paper Table 6) to Ablation card 3 alongside the Fig. 5 acceleration values (with units `mm/s²`).
+
+## [2026-12-26] - Batch 5: Editorial Hero, Abstract / TL;DR, Paper Table 5 & De-Cardified Layout
+
+Inspired by reviewing the assignment's reference Project Pages (`LoopViM`, `MoTHer`, `CAT4D`, `AVSR-Diff`), which favor a minimal typography-led Hero, three primary dark links (Paper / Code / arXiv), a visible Abstract block, and open whitespace instead of stacked card grids.
+
+### Added
+- Added a dedicated **`#abstract`** section immediately after `#playground` (leaving `#demo-video` and `#playground` untouched):
+  - Original paper Abstract excerpt with an explicit **metric-discrepancy note** (abstract assigns 16.2 mm / "3×" to Model B, whereas Tables 2–3 give 16.2 mm on Model L and 3.6× per-frame MACs reduction).
+  - **"TL;DR — In Four Points"** executive summary synthesizing complementary inductive biases, parallel fusion, Seq2Seq efficiency, and our group's verified 38.49 mm reproduction + jitter sensitivity finding.
+- Restored **Paper Table 5** ("Alternative Graph-Stream Modules") in `#ablations` with an explanation of why replacing GCN with CTR-GCN hurts (+2.5 mm P1): dense per-channel topology refinement destroys complementarity with the Transformer stream.
+- Added **IntersectionObserver scroll-spy** highlighting the current section in the top navigation bar, with `#abstract` and `#group-reproduction` navigation entries.
+- Expanded `README.md` with GitHub Pages URL, local preview command, update-log link, and explicit **teammate ownership boundaries** for Demo Video and Interactive Playground.
+
+### Changed
+- **Hero redesign**: removed colorful gradient text / venue pill, centered clean black typography, added a concise one-sentence lead, set Paper / Code / arXiv as matching dark primary buttons, surfaced the "Unofficial reproduction & interactive companion by a course project team" attribution line, and simplified the reproduction banner into a single clean pill link to `#group-reproduction`.
+- **De-cardified hero metrics, Method pillars, and Ablations**: replaced heavy boxed shadows and backgrounds with open 4-column metric stats and top-ruled editorial columns (3-line academic tables inside ablations), significantly reducing visual clutter and "template-like" card density.
+- Updated **Abstract metric footnote** and footnote on **Table 4 vs. Table 2 MACs discrepancy** (`64.7 G` vs. `48.3 G` for the same 16×128 configuration — each table's original printed value is preserved and documented).
+- Fixed acceleration-error units from `mm` to `mm/s²` in the positional-embedding ablation card and clarified the Temporal PE explanation (feature-indexed K-NN and MHSA preserve temporal order; adding Temporal PE degrades P1 to 40.5 mm vs. None 39.3 mm / Spatial-only 38.4 mm per Table 6).
+- Improved **mobile navigation** (`≤640 px`) so the brand and horizontally scrollable section links wrap cleanly onto two rows without clipping, and adjusted `scroll-padding-top` accordingly.

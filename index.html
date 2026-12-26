@@ -1692,6 +1692,220 @@
       .repro-stat-value { font-size: 1.45rem; }
       .hero-repro-banner { border-radius: var(--radius-md); text-align: center; }
     }
+
+    /* ==========================================================================
+       BATCH 5: REFERENCE-ALIGNED EDITORIAL STYLE, ABSTRACT & DE-CARDIFYING
+       ========================================================================== */
+    .hero {
+      background: #FFFFFF;
+      border-bottom: none;
+      padding: 68px 0 48px;
+    }
+    .hero-title {
+      max-width: 980px;
+      font-size: clamp(2.05rem, 3.9vw, 3.05rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+    .hero-title span.highlight {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      color: var(--text-primary);
+    }
+    .hero-lead {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    .hero .action-pills { margin-bottom: 24px; gap: 10px; }
+    .hero .action-pills .pill-btn {
+      background: #111827;
+      color: #FFFFFF;
+      border-color: #111827;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+    .hero .action-pills .pill-btn:hover {
+      background: #1F2937;
+      border-color: #1F2937;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+    }
+    .unofficial-note {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin: 0 auto 26px;
+    }
+    .hero .hero-repro-banner { margin-bottom: 0; }
+
+    .metrics-grid {
+      gap: 28px;
+      margin-top: 34px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border-crisp);
+    }
+    .metric-card {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+    }
+    .metric-card:hover {
+      border-color: transparent;
+      transform: none;
+    }
+
+    .abstract-section {
+      padding: 34px 0 56px;
+      border-bottom: 1px solid var(--border-crisp);
+      background: #FFFFFF;
+    }
+    .abstract-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .abstract-col h2 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 14px;
+      color: var(--text-primary);
+    }
+    .abstract-col .abstract-body {
+      font-size: 0.98rem;
+      line-height: 1.78;
+      color: var(--text-secondary);
+      margin: 0 0 12px;
+    }
+    .abstract-footnote {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .tldr-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tldr-list li {
+      padding-left: 20px;
+      position: relative;
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+    .tldr-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+    }
+    .tldr-list li.teal::before { background: var(--accent-teal); }
+    .tldr-list li.indigo::before { background: var(--accent-indigo); }
+    .tldr-list li.amber::before { background: #D97706; }
+    .tldr-list li strong { color: var(--text-primary); }
+
+    #method .cards-3 { gap: 36px; margin-bottom: 36px; }
+    #method .info-card {
+      background: transparent;
+      border: none;
+      border-top: 2px solid var(--border-strong);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 18px 0 0;
+    }
+    #method .info-card-icon {
+      width: auto;
+      height: auto;
+      background: transparent !important;
+      justify-content: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    #method .info-card h3 { font-size: 1.14rem; margin-bottom: 8px; }
+
+    .ablation-grid { gap: 28px; }
+    .ablation-card {
+      border: none;
+      border-top: 2px solid var(--border-strong);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 18px 0 0;
+      background: transparent;
+    }
+    .ablation-takeaway { background: transparent; padding: 10px 0 0 12px; }
+    .ablation-table {
+      border-collapse: collapse !important;
+      border-top: 1.5px solid #334155 !important;
+      border-bottom: 1.5px solid #334155 !important;
+      border-left: none !important;
+      border-right: none !important;
+      border-radius: 0 !important;
+      font-variant-numeric: tabular-nums;
+    }
+    .ablation-table thead { background: transparent !important; border-bottom: 1px solid #334155 !important; }
+    .ablation-table th { text-transform: none !important; letter-spacing: 0 !important; font-size: 0.8rem !important; padding: 7px 6px !important; }
+    .ablation-table td { padding: 6px !important; border-bottom: 1px solid #F1F5F9 !important; font-size: 0.79rem !important; }
+    .ablation-table td.num, .ablation-table th.num { text-align: right !important; }
+
+    .table5-block {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-crisp);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .table5-block h3 { font-size: 1.08rem; margin: 0 0 6px; }
+    .table5-block .desc { font-size: 0.87rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 14px; }
+    .table5-block table { background: #FFFFFF; }
+    .table5-footnote { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.65; }
+
+    .nav-links { min-width: 0; flex-shrink: 1; }
+    .nav-link { white-space: nowrap; flex-shrink: 0; }
+    .nav-link.active {
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      font-weight: 600;
+    }
+    .nav-brand { flex-shrink: 0; }
+
+    @media (max-width: 960px) {
+      .abstract-wrap { grid-template-columns: 1fr; gap: 28px; }
+      .table5-block { grid-template-columns: 1fr; gap: 20px; }
+      .metrics-grid { gap: 20px 28px; }
+      #method .cards-3 { gap: 22px; }
+    }
+    @media (max-width: 640px) {
+      .navbar-inner { height: auto; min-height: 54px; flex-wrap: wrap; padding: 8px 16px; gap: 6px 10px; }
+      .nav-links { width: 100%; order: 3; }
+      .nav-link { font-size: 0.8rem; padding: 4px 9px; }
+      html { scroll-padding-top: 102px; }
+      .hero { padding: 40px 0 34px; }
+      .hero-lead { font-size: 1rem; }
+      .swipe-hint { display: block !important; }
+    }
+    .swipe-hint { display: none; font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; }
     .katex-formula {
       font-family: inherit !important;
       background: #F8FAFC;
@@ -1895,9 +2109,11 @@
         <a href="#overview" class="nav-link">Overview</a>
         <a href="#demo-video" class="nav-link">Demo Video</a>
         <a href="#playground" class="nav-link">Playground</a>
+        <a href="#abstract" class="nav-link">Abstract</a>
         <a href="#method" class="nav-link">Method</a>
-        <a href="#architecture" class="nav-link">Architecture Explorer</a>
+        <a href="#architecture" class="nav-link">Architecture</a>
         <a href="#benchmarks" class="nav-link">Benchmarks</a>
+        <a href="#group-reproduction" class="nav-link">Reproduction</a>
         <a href="#ablations" class="nav-link">Ablations</a>
         <a href="#bibtex" class="nav-link">BibTeX</a>
       </nav>
@@ -1910,14 +2126,13 @@
          ====================================================================== -->
     <section id="overview" class="hero">
       <div class="container">
-        <div class="venue-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          WACV 2024 · Open Access
-        </div>
+        <div style="font-size:0.95rem; font-weight:600; color:var(--text-secondary); letter-spacing:0.04em; margin-bottom:14px;">WACV 2024</div>
 
         <h1 class="hero-title">
-          <span class="highlight">MotionAGFormer</span>: Enhancing 3D Human Pose Estimation with a Transformer-GCNFormer Network
+          MotionAGFormer: Enhancing 3D Human Pose Estimation with a Transformer-GCNFormer Network
         </h1>
+
+        <p class="hero-lead">Parallel Transformer and GCNFormer streams that combine global motion context with local skeletal structure — accurate 3D pose lifting at a fraction of the compute.</p>
 
         <div class="authors-list">
           <span>Soroush Mehraban<sup>1,2</sup></span>
@@ -1931,6 +2146,8 @@
           <span><sup>3</sup>Department of Computer Science, University of Toronto</span>
         </div>
 
+        <p class="unofficial-note">Unofficial reproduction &amp; interactive companion by a course project team · <a href="#group-reproduction" style="color:var(--accent-blue);">Jump to our reproduction results</a></p>
+
         <div class="action-pills">
           <a class="pill-btn primary" href="https://openaccess.thecvf.com/content/WACV2024/papers/Mehraban_MotionAGFormer_Enhancing_3D_Human_Pose_Estimation_With_a_Transformer-GCNFormer_Network_WACV_2024_paper.pdf" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
@@ -1940,24 +2157,16 @@
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
             Code (GitHub)
           </a>
-          <a class="pill-btn" href="#demo-video">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-            Demo Video
-          </a>
-          <a class="pill-btn accent-blue" href="#playground">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
-            Interactive Playground
-          </a>
           <a class="pill-btn" href="https://arxiv.org/abs/2310.16288" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
             arXiv
           </a>
         </div>
 
-        <a href="#group-reproduction" class="hero-repro-banner" style="text-decoration:none;">
-          <span class="repro-tag">Group Reproduction</span>
-          <span>Official pretrained <strong>MotionAGFormer-B</strong>: <strong>38.49 mm</strong> vs. paper <strong>38.4 mm</strong> (+0.09 mm)</span>
-          <span style="color:var(--accent-blue); font-weight:600;">View experiments &amp; robustness curves ↓</span>
+        <a href="#group-reproduction" class="hero-repro-banner" style="text-decoration:none; margin-top:22px;">
+          <span class="repro-tag">Our Reproduction</span>
+          <span>Official pretrained <strong>MotionAGFormer-B</strong> reproduces <strong>38.49 mm</strong> (paper: 38.4 mm, Δ = +0.09 mm)</span>
+          <span style="color:var(--accent-blue); font-weight:600;">See experiments &amp; robustness curves →</span>
         </a>
 
         <!-- 4 Key Highlights Metric Cards -->
@@ -2095,6 +2304,34 @@
               </div>
             </div>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION D0: ABSTRACT & EXECUTIVE SUMMARY
+         ====================================================================== -->
+    <section id="abstract" class="abstract-section" aria-label="Abstract and summary">
+      <div class="container">
+        <div class="abstract-wrap">
+          <div class="abstract-col">
+            <h2>Abstract</h2>
+            <p class="abstract-body">
+              Recent transformer-based approaches have demonstrated excellent performance in 3D human pose estimation. However, they have a holistic view and by encoding global relationships between all the joints, they do not capture the local dependencies precisely. In this paper, we present a novel Attention-GCNFormer (AGFormer) block that divides the number of channels by using two parallel transformer and GCNFormer streams. Our proposed GCNFormer module exploits the local relationship between adjacent joints, outputting a new representation that is complementary to the transformer output. By fusing these two representation in an adaptive way, AGFormer exhibits the ability to better learn the underlying 3D structure. By stacking multiple AGFormer blocks, we propose MotionAGFormer in four different variants, which can be chosen based on the speed-accuracy trade-off.
+            </p>
+            <p class="abstract-footnote">
+              <em>— Abstract excerpted from Mehraban et al., WACV 2024.</em> Note on the paper's final metrics sentence: the abstract quotes "16.2 mm" and "three times more computationally efficient" for Model B, whereas Table 2/Table 3 report <strong>16.2 mm on Model L</strong> (Model B: 18.2 mm on MPI-INF-3DHP, 38.4 mm on Human3.6M) and Table 2 shows a <strong>3.6×</strong> per-frame MACs reduction over MotionBERT (198 M vs. 719 M) and <strong>72.5%</strong> fewer parameters (11.7 M vs. 42.5 M).
+            </p>
+          </div>
+          <div class="abstract-col">
+            <h2>TL;DR — In Four Points</h2>
+            <ul class="tldr-list">
+              <li><strong>Complementary inductive biases:</strong> a Transformer stream models global inter-joint &amp; inter-frame dependencies, while a GCNFormer stream encodes local anatomical topology and data-driven temporal K-NN graphs.</li>
+              <li class="teal"><strong>Parallel, channel-split fusion:</strong> each stream takes half the hidden channels and fuses via learned per-token softmax weights (Eq. 8–9), outperforming both sequential orders (38.4 vs. 38.9/39.1 mm P1).</li>
+              <li class="indigo"><strong>Seq2Seq efficiency:</strong> predicting all 243 frames in one pass instead of only the center frame cuts per-frame MACs to 198 M (vs. 719 M for MotionBERT) and yields 4 variants from <strong>2.2 M</strong> to <strong>19.0 M</strong> parameters.</li>
+              <li class="amber"><strong>Verified by our reproduction:</strong> official Model B weights match the paper at <strong>38.49 mm P1</strong> (+0.09 mm); our supplementary stress test reveals temporal acceleration error is <strong>20× more sensitive</strong> to 2D jitter than position error.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -2694,7 +2931,7 @@
           </div>
         </div>
         <div class="table-footnotes">
-          <strong>Notes:</strong> <code>*</code> denotes methods using HRNet 2D keypoints instead of Stacked Hourglass (Paper Table 2). <code>CE</code> = center-frame-only inference (✓ predicts one frame per window; ✗ predicts all T frames). <code>P1†</code> uses ground-truth 2D keypoints as input. Best scores in bold blue, second-best underlined; units (M / G) are moved to column headers for clean numeric alignment. Rows UPS, DC-GCT and missing efficiencies omitted in compact table view are also present in the original PDF.
+          <strong>Notes:</strong> <code>*</code> denotes methods using HRNet 2D keypoints instead of Stacked Hourglass (Paper Table 2). <code>CE</code> = center-frame-only inference (✓ predicts one frame per window; ✗ predicts all T frames). <code>P1†</code> uses ground-truth 2D keypoints as input. Best scores in bold blue, second-best underlined. Paper inconsistency note: Model B is listed as <strong>48.3 G</strong> MACs in Table 1/2 (198 M/frame × 243 = 48.1 G), whereas Table 4 reports <strong>64.7 G</strong> for the same 16×128 configuration (64.7 G / 243 ≈ 266 M/frame) — we preserve each table's exact printed numbers. Rows UPS, DC-GCT and DC-GCT's missing P2 are omitted in this compact table view and available in the original PDF.
         </div>
           </div>
         </details>
@@ -2754,25 +2991,25 @@
             <div>
               <h3>2. Deeper &amp; Narrower Wins</h3>
               <p class="ablation-desc">Scaling depth (N) vs. channel width (d) at T=243 frames (Table 4).</p>
-              <table style="font-size:0.8rem; border:1px solid var(--border-crisp); border-radius:8px; overflow:hidden;">
+                <table class="ablation-table" style="font-size:0.8rem; width:100%;">
                 <thead>
                   <tr>
-                    <th style="padding:8px 10px;">Config (N×d)</th>
-                    <th style="padding:8px 10px;">Params</th>
-                    <th style="padding:8px 10px;">MACs</th>
-                    <th style="padding:8px 10px;">P1 ↓</th>
+                      <th style="padding:8px 6px;">Config (N×d)</th>
+                      <th class="num" style="padding:8px 6px;">Params (M)</th>
+                      <th class="num" style="padding:8px 6px;">MACs (G)</th>
+                      <th class="num" style="padding:8px 6px;">P1 ↓</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td style="padding:8px 10px;">5 × 512</td><td style="padding:8px 10px;">58.0 M</td><td style="padding:8px 10px;">252.8 G</td><td style="padding:8px 10px;">39.2</td></tr>
-                  <tr><td style="padding:8px 10px;">12 × 256</td><td style="padding:8px 10px;">34.9 M</td><td style="padding:8px 10px;">162.7 G</td><td style="padding:8px 10px;">38.4</td></tr>
-                  <tr class="highlight-row"><td style="padding:8px 10px;">16 × 128</td><td style="padding:8px 10px;">11.7 M</td><td style="padding:8px 10px;">64.7 G</td><td style="padding:8px 10px;" class="best-score">38.4</td></tr>
-                  <tr><td style="padding:8px 10px;">26 × 64</td><td style="padding:8px 10px;">4.8 M</td><td style="padding:8px 10px;">39.5 G</td><td style="padding:8px 10px;">39.5</td></tr>
+                    <tr><td style="padding:6px;">5 × 512</td><td class="num" style="padding:6px;">58.0</td><td class="num" style="padding:6px;">252.8</td><td class="num" style="padding:6px;">39.2</td></tr>
+                    <tr><td style="padding:6px;">12 × 256</td><td class="num" style="padding:6px;">34.9</td><td class="num" style="padding:6px;">162.7</td><td class="num" style="padding:6px;">38.4</td></tr>
+                    <tr class="highlight-row"><td style="padding:6px;">16 × 128</td><td class="num" style="padding:6px;">11.7</td><td class="num" style="padding:6px;">64.7</td><td class="num best-score" style="padding:6px;">38.4</td></tr>
+                    <tr><td style="padding:6px;">26 × 64</td><td class="num" style="padding:6px;">4.8</td><td class="num" style="padding:6px;">39.5</td><td class="num" style="padding:6px;">39.5</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="ablation-takeaway">
-              <strong>16 layers × d=128</strong> matches 12×256 accuracy (38.4 mm) with <strong>~3× less memory &amp; compute</strong>.
+                <strong>16 × d=128</strong> matches 12×256 accuracy (38.4 mm) with <strong>~3× fewer params</strong> (11.7M vs. 34.9M). All shown rows use d′=512; varying d′ at 16×128 gives d′=256 → 38.7 mm and d′=1024 → 39.2 mm (d′=512 optimal).
             </div>
           </div>
 
@@ -2804,6 +3041,39 @@
             <div class="ablation-takeaway">
               Temporal order is preserved via feature-indexed K-NN and MHSA aggregation, so <strong>Spatial PE only</strong> yields the best P1 (38.4 mm vs. None 39.3 mm), while Temporal PE optimizes acceleration smoothness (0.88 mm/s²).
             </div>
+          </div>
+        </div>
+
+        <div class="table5-block">
+          <div>
+            <h3>4. Alternative Graph-Stream Modules (Paper Table 5)</h3>
+            <p class="desc">
+              Why not use a stronger graph network (like CTR-GCN) in place of GCNFormer? Replacing GCN with CTR-GCN degrades P1 by <strong>+2.5 mm</strong> (38.4 → 40.9 mm). The authors hypothesize that <strong>CTR-GCN's per-channel topology refinement connects every joint to all others</strong>, destroying the local graph's complementarity with the global Transformer stream.
+            </p>
+            <p class="table5-footnote">
+              <strong>Key insight:</strong> complementarity matters more than raw mixer strength — GCNFormer works best <em>because</em> it stays sparse and local.
+            </p>
+          </div>
+          <div class="table-scroll">
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th>GCN</th>
+                  <th>TCN</th>
+                  <th>GCNFormer</th>
+                  <th>CTR-GCNFormer</th>
+                  <th class="num">P1 ↓</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>✓</td><td>—</td><td>—</td><td>—</td><td class="num">39.1</td></tr>
+                <tr><td>✓</td><td>✓</td><td>—</td><td>—</td><td class="num">39.3</td></tr>
+                <tr><td>—</td><td>✓</td><td>✓</td><td>—</td><td class="num">39.7</td></tr>
+                <tr><td>—</td><td>—</td><td>—</td><td>✓</td><td class="num">40.9</td></tr>
+                <tr class="highlight-row"><td>—</td><td>—</td><td>✓</td><td>—</td><td class="num best-score">38.4</td></tr>
+              </tbody>
+            </table>
+            <div class="swipe-hint">← Swipe horizontally to view the P1 column →</div>
           </div>
         </div>
       </div>
@@ -3917,6 +4187,30 @@
         }
         document.body.removeChild(textarea);
       });
+
+      (function initNavSpy() {
+        const links = Array.from(document.querySelectorAll('.nav-links .nav-link'));
+        if (!links.length || !('IntersectionObserver' in window)) return;
+        const map = new Map();
+        links.forEach(l => {
+          const target = document.querySelector(l.getAttribute('href'));
+          if (target) map.set(target, l);
+        });
+        let activeLink = null;
+        const setActive = link => {
+          if (link === activeLink) return;
+          if (activeLink) activeLink.classList.remove('active');
+          if (link) link.classList.add('active');
+          activeLink = link;
+        };
+        setActive(links[0]);
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) setActive(map.get(entry.target));
+          });
+        }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+        map.forEach((_, section) => observer.observe(section));
+      })();
     })();
   </script>
 </body>
