@@ -102,3 +102,27 @@ Inspired by reviewing the assignment's reference Project Pages (`LoopViM`, `MoTH
 - **Live verification finding:** after adding Abstract / Reproduction links in Batch 5, the top nav exceeded the 1120 px container width at 1440 px viewport and clipped `BibTeX`. Shortened labels (`Architecture`, `Results`), removed the separate `Reproduction` nav link (reachable from Benchmarks and the hero reproduction banner), compacted nav spacing, hid secondary links (`Abstract`, `BibTeX`) below 1120 px, and wrapped `.nav-links` onto its own full-width second row below 840 px so the bar never clips awkwardly on tablets or desktops. On phones (`<640 px`) links scroll horizontally in a single clean row with zero page-level horizontal overflow.
 - Replaced IntersectionObserver-based nav highlighting with a deterministic scroll-position probe over top-level sections so scrolling inside `#benchmarks` or `#group-reproduction` reliably highlights **Results**, and bottom-of-page highlights **BibTeX** when visible.
 - Added an inline SVG `<link rel="icon">` data URI (blue-teal gradient "M" badge) to eliminate the default browser `/favicon.ico` 404 request in console/network logs.
+
+## [2026-12-26] - Batch 7: Poster-Style Redesign (LoopViM-Inspired) — Dark Hero, Real-Data Motion, High-Contrast Bands
+
+Re-audited the page against [LoopViM](https://rover-xingyu.github.io/LoopViM) (one of the assignment's reference pages). LoopViM's formula: floating capsule nav → oversized headline + one sentence → a single **moving** hero visual → proof numbers; only ~6 screens, one visual center per screen, baselines visually demoted. The previous page had a static text-only hero, eight sections sharing one identical `eyebrow + title + subtitle + content` template, and almost no dark surfaces — i.e. weak visual impact, repetitive layout, and low contrast that causes reading fatigue.
+
+### Added
+- **Live 2D→3D lifting stage in the hero** (`#lift2dSvg` / `#lift3dSvg`), driven by a real Human3.6M test clip:
+  - New asset `assets/hero-motion.js` (53 KB) is generated **read-only** from the official test split `data/motion3d/H36M-243/test/00000000.pkl` (122 frames after stride 2): Stacked Hourglass 2D detections with per-joint confidence + ground-truth 3D. **No model inference is run** — the page states this explicitly.
+  - Left pane draws the 2D detections (dot size/opacity = detector confidence, left/right limbs color-coded like the paper's Fig. 4); right pane renders the 3D skeleton with perspective projection, depth-sorted joints, and a rotating ground ring.
+  - Controls: Orbit / Front / Side view modes, Play–Pause, frame scrubber, progress meter. Honors `prefers-reduced-motion`.
+- **Motion system**: hero number count-up on first view, scroll-reveal (`IntersectionObserver`, staggered `--reveal-delay`) for headings and result blocks, and automatic nav theme switching (dark translucent capsule over the hero, light capsule afterwards). All motion degrades to no-op under `prefers-reduced-motion`.
+- **Dark result poster band** (`#headline-results`) between Architecture and Benchmarks: three oversized gradient numbers (38.49 mm reproduction · 3.6× fewer MACs · 20× acceleration sensitivity) with CTAs — a high-contrast anchor that breaks up the all-white page.
+- **Hero stat strip** with count-up values (38.4 mm, 16.2 mm, −72% params, 3.6× MACs).
+
+### Changed
+- **Hero** rebuilt as a dark poster stage (`#0A0E1A` + blurred blue/teal glow): marketing-style headline "Lift 2D keypoints into 3D motion with a Transformer–GCNFormer hybrid", the full paper title retained underneath, white primary buttons (Paper / Code) plus ghost links (arXiv / Our reproduction).
+- **Navigation** became a floating capsule (LoopViM-style) instead of a full-width bar.
+- **Section headings** replaced by oversized poster titles ("Global context meets local anatomy.", "Inside the AGFormer block.", "Every number, charted.", "What each part buys you.", "Cite this work.") and the repeated blue eyebrow labels were removed — except inside the teammates' `#demo-video` / `#playground`, which are restored to their original headings.
+- **Abstract** changed from a two-column text block to a single wide large-type paragraph plus a four-column TL;DR strip (2 columns on tablet, 1 on phone), removing another duplicated two-column layout.
+- **Footer** switched to the dark theme.
+
+### Fixed
+- Restored the original headings/eyebrows inside `#demo-video` and `#playground` after a first pass altered them; both sections are again byte-identical to the initial deployment (`be72c15`), so teammates' merge targets are untouched.
+- Fixed the 3D floor ring being drawn above the head (screen-space y grows downward in this dataset), and the pane captions overlapping the ring.

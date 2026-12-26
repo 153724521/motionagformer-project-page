@@ -1769,22 +1769,33 @@
     }
     .abstract-wrap {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: 48px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
       align-items: start;
     }
+    .abstract-section { padding: 88px 0 80px; border-bottom: 1px solid rgba(15, 23, 42, 0.06); }
     .abstract-col h2 {
-      font-size: 1.32rem;
+      font-size: clamp(2rem, 3.8vw, 3rem);
       font-weight: 700;
-      letter-spacing: -0.015em;
-      margin: 0 0 14px;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin: 0 0 24px;
       color: var(--text-primary);
     }
     .abstract-col .abstract-body {
-      font-size: 0.98rem;
-      line-height: 1.78;
+      font-size: 1.14rem;
+      line-height: 1.75;
+      max-width: 860px;
       color: var(--text-secondary);
       margin: 0 0 12px;
+    }
+    .abstract-col + .abstract-col h2 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 14px;
     }
     .abstract-footnote {
       font-size: 0.78rem;
@@ -1796,27 +1807,32 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--border-crisp);
     }
     .tldr-list li {
-      padding-left: 20px;
+      padding: 22px 22px 8px 22px;
+      border-right: 1px solid var(--border-crisp);
       position: relative;
-      font-size: 0.92rem;
-      line-height: 1.62;
+      font-size: 0.9rem;
+      line-height: 1.6;
       color: var(--text-secondary);
+      min-width: 0;
     }
+    .tldr-list li:last-child { border-right: none; }
     .tldr-list li::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 9px;
+      top: 22px;
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--accent-blue);
     }
+    .tldr-list li > strong:first-child { display: block; }
     .tldr-list li.teal::before { background: var(--accent-teal); }
     .tldr-list li.indigo::before { background: var(--accent-indigo); }
     .tldr-list li.amber::before { background: #D97706; }
@@ -1893,6 +1909,9 @@
 
     @media (max-width: 960px) {
       .abstract-wrap { grid-template-columns: 1fr; gap: 28px; }
+      .tldr-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tldr-list li:nth-child(2n) { border-right: none; }
+      .tldr-list li:nth-child(1), .tldr-list li:nth-child(2) { border-bottom: 1px solid var(--border-crisp); }
       .table5-block { grid-template-columns: 1fr; gap: 20px; }
       .metrics-grid { gap: 20px 28px; }
       #method .cards-3 { gap: 22px; }
@@ -2104,6 +2123,397 @@
     @media (max-width: 1100px) {
       #architecture .sim-grid { grid-template-columns: minmax(0, 1fr); }
     }
+
+    /* ==========================================================================
+       BATCH 7: POSTER-STYLE REDESIGN (LoopViM-INSPIRED)
+       Dark hero stage, motion system, dark result band, oversized headings
+       ========================================================================== */
+    :root {
+      --ink: #0A0E1A;
+      --ink-2: #121A2E;
+      --ink-line: rgba(148, 163, 184, 0.22);
+      --ink-text: #E8ECF4;
+      --ink-muted: #9AA6BD;
+      --blue-bright: #4C9BFF;
+      --teal-bright: #2DD4BF;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* 1) Floating capsule navigation */
+    .navbar {
+      background: transparent;
+      border-bottom: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      padding-top: 14px;
+      pointer-events: none;
+    }
+    .navbar-inner {
+      height: 56px;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 999px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+      pointer-events: auto;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    body.hero-in-view .navbar-inner {
+      background: rgba(10, 14, 26, 0.78);
+      border-color: rgba(148, 163, 184, 0.24);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.35);
+    }
+    body.hero-in-view .nav-brand { color: #FFFFFF; }
+    body.hero-in-view .nav-link { color: rgba(226, 232, 240, 0.78); }
+    body.hero-in-view .nav-link:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+    body.hero-in-view .nav-link.active { background: rgba(76, 155, 255, 0.22); color: #FFFFFF; }
+    body.hero-in-view .nav-link.nav-optional { display: none; }
+    body.hero-in-view .navbar { background: var(--ink); }
+    @media (max-width: 840px) {
+      .navbar { padding-top: 8px; }
+      .navbar-inner { border-radius: 20px; height: auto; min-height: 50px; }
+    }
+
+    /* 2) Dark hero stage */
+    .hero {
+      position: relative;
+      background: var(--ink);
+      color: var(--ink-text);
+      padding: 128px 0 0;
+      overflow: hidden;
+      text-align: center;
+      border-bottom: none;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: -20% -10% auto -10%;
+      height: 90%;
+      background:
+        radial-gradient(46% 52% at 50% 34%, rgba(76, 155, 255, 0.30), transparent 70%),
+        radial-gradient(36% 40% at 78% 62%, rgba(45, 212, 191, 0.18), transparent 72%);
+      filter: blur(30px);
+      pointer-events: none;
+    }
+    .hero > .container { position: relative; z-index: 1; }
+    .hero .hero-venue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+    .hero .hero-venue i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal-bright);
+      box-shadow: 0 0 12px var(--teal-bright);
+    }
+    .hero-title {
+      color: #FFFFFF;
+      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      max-width: 1040px;
+      margin: 0 auto 22px;
+      font-weight: 700;
+    }
+    .hero-title em {
+      font-style: normal;
+      background: linear-gradient(92deg, #FFFFFF 0%, var(--blue-bright) 55%, var(--teal-bright) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-lead {
+      color: rgba(226, 232, 240, 0.8);
+      max-width: 760px;
+      margin: 0 auto 26px;
+      font-size: 1.12rem;
+      line-height: 1.6;
+    }
+    .hero .hero-paper-title {
+      max-width: 800px;
+      margin: 0 auto 24px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: rgba(226, 232, 240, 0.55);
+    }
+    .hero .hero-paper-title em { font-style: normal; color: rgba(226, 232, 240, 0.78); }
+    .hero .authors-list { color: #E8ECF4; font-size: 1.02rem; margin-bottom: 8px; }
+    .hero .authors-list sup { color: var(--blue-bright); }
+    .hero .affiliations { color: var(--ink-muted); font-size: 0.88rem; margin-bottom: 26px; }
+    .hero .action-pills { margin-bottom: 18px; gap: 10px; }
+    .hero .action-pills .pill-btn {
+      background: #FFFFFF;
+      color: #0A0E1A;
+      border-color: #FFFFFF;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    .hero .action-pills .pill-btn:hover {
+      background: #FFFFFF;
+      color: #0A0E1A;
+      border-color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(76, 155, 255, 0.35);
+    }
+    .hero .action-pills .pill-btn.ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .hero .action-pills .pill-btn.ghost:hover { background: rgba(255, 255, 255, 0.14); }
+    .hero .unofficial-note { color: var(--ink-muted); margin: 0 auto 30px; font-size: 0.82rem; }
+    .hero .unofficial-note a { color: var(--blue-bright); }
+
+    /* 3) Hero 2D -> 3D lifting stage */
+    .lift-stage {
+      position: relative;
+      max-width: 1120px;
+      margin: 34px auto 0;
+      padding: 0 24px;
+    }
+    .lift-card {
+      position: relative;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--ink-line);
+      padding: 20px 20px 16px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .lift-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .lift-head .lift-tabs { display: inline-flex; gap: 6px; background: rgba(255, 255, 255, 0.06); border-radius: 999px; padding: 3px; }
+    .lift-tab {
+      border: none;
+      background: transparent;
+      color: rgba(226, 232, 240, 0.72);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .lift-tab.active { background: #FFFFFF; color: #0A0E1A; }
+    .lift-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+      gap: 0;
+      align-items: center;
+    }
+    .lift-pane { position: relative; min-width: 0; }
+    .lift-pane svg { width: 100%; height: auto; display: block; }
+    .lift-pane-label {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.78);
+    }
+    .lift-pane-sub {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      right: 14px;
+      text-align: right;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+    .lift-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--ink-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .lift-bridge svg { width: 46px; height: 46px; }
+    .lift-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+    .lift-meter { display: inline-flex; align-items: center; gap: 10px; }
+    .lift-meter-track { width: 140px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+    .lift-meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue-bright), var(--teal-bright)); border-radius: 999px; }
+    .lift-scrub { flex: 1; min-width: 160px; max-width: 320px; accent-color: var(--blue-bright); }
+
+    /* 4) Hero stat strip */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      max-width: 1120px;
+      margin: 34px auto 0;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-stat { padding: 22px 18px 30px; border-top: 1px solid var(--ink-line); text-align: left; min-width: 0; }
+    .hero-stat .hs-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 2.9vw, 2.5rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-stat .hs-value small { font-size: 0.42em; font-weight: 600; color: var(--ink-muted); letter-spacing: 0; margin-left: 4px; }
+    .hero-stat .hs-label { font-size: 0.8rem; font-weight: 600; color: #CBD5E1; margin-top: 8px; }
+    .hero-stat .hs-sub { font-size: 0.76rem; color: var(--ink-muted); margin-top: 4px; line-height: 1.5; }
+    .hero-stat .hs-sub b { color: var(--teal-bright); font-weight: 600; }
+
+    /* 5) Oversized poster headings (kill the repeated eyebrow+title+subtitle) */
+    .section { padding: 96px 0; border-bottom: 1px solid rgba(15, 23, 42, 0.06); }
+    .section-alt { background-color: #F6F8FB; }
+    .section-header { margin-bottom: 44px; max-width: 900px; }
+    .section-eyebrow { display: none; }
+    #demo-video .section-eyebrow,
+    #playground .section-eyebrow { display: inline-flex; }
+    .section-title {
+      font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      margin-bottom: 16px;
+      text-wrap: balance;
+    }
+    .section-subtitle { font-size: 1.08rem; max-width: 720px; color: #55607A; text-wrap: pretty; }
+
+    /* 6) Dark result poster band */
+    .poster-band {
+      background: var(--ink);
+      color: var(--ink-text);
+      padding: 92px 0 84px;
+      position: relative;
+      overflow: hidden;
+    }
+    .poster-band::before {
+      content: '';
+      position: absolute;
+      inset: auto -20% -60% -20%;
+      height: 90%;
+      background: radial-gradient(42% 55% at 50% 100%, rgba(76, 155, 255, 0.24), transparent 70%);
+      filter: blur(28px);
+      pointer-events: none;
+    }
+    .poster-band .container { position: relative; z-index: 1; }
+    .poster-band h2 {
+      color: #FFFFFF;
+      font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      margin: 0 0 14px;
+      text-wrap: balance;
+    }
+    .poster-band .pb-lead { color: var(--ink-muted); font-size: 1.06rem; max-width: 700px; margin: 0 0 40px; }
+    .pb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink-line); }
+    .pb-item { padding: 26px 24px 6px 0; border-right: 1px solid var(--ink-line); min-width: 0; }
+    .pb-item:not(:first-child) { padding-left: 24px; }
+    .pb-item:last-child { border-right: none; }
+    .pb-kicker { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 12px; }
+    .pb-value { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 700; color: #FFFFFF; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .pb-value small { font-size: 0.4em; color: var(--ink-muted); font-weight: 600; letter-spacing: 0; margin-left: 6px; }
+    .pb-value .accent { background: linear-gradient(92deg, var(--blue-bright), var(--teal-bright)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .pb-desc { font-size: 0.86rem; color: #C3CCDD; margin-top: 12px; line-height: 1.55; }
+    .pb-cta { margin-top: 38px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .pb-cta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.06);
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .pb-cta a.primary { background: #FFFFFF; color: #0A0E1A; border-color: #FFFFFF; }
+    .pb-cta a:hover { text-decoration: none; transform: translateY(-2px); background: rgba(255, 255, 255, 0.16); }
+    .pb-cta a.primary:hover { background: #FFFFFF; }
+
+    /* 7) Dark footer */
+    .footer { background: var(--ink); color: var(--ink-muted); padding: 56px 0 44px; }
+    .footer a { color: #C3CCDD; }
+    .footer a:hover { color: #FFFFFF; }
+
+    /* 8) Motion system: scroll reveal + number count-up */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    [data-reveal].is-visible { opacity: 1; transform: none; }
+    .section-title { transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pb-grid { grid-template-columns: 1fr; }
+      .pb-item { border-right: none; border-bottom: 1px solid var(--ink-line); padding: 22px 0; }
+      .pb-item:not(:first-child) { padding-left: 0; }
+      .pb-item:last-child { border-bottom: none; }
+      .section { padding: 68px 0; }
+      .poster-band { padding: 64px 0 56px; }
+    }
+    @media (max-width: 720px) {
+      .hero { padding-top: 104px; }
+      .lift-body { grid-template-columns: 1fr; }
+      .lift-bridge { flex-direction: row; padding: 6px 0; }
+      .lift-bridge svg { transform: rotate(90deg); width: 34px; height: 34px; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .lift-head { justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .hero-stat { padding: 16px 10px 20px; }
+      .hero-title { font-size: 1.9rem; }
+      .tldr-list { grid-template-columns: 1fr; }
+      .tldr-list li { border-right: none !important; border-bottom: 1px solid var(--border-crisp); padding: 18px 0 12px 20px !important; }
+      .tldr-list li::before { left: 0 !important; top: 20px; }
+      .tldr-list li:last-child { border-bottom: none; }
+    }
   </style>
 </head>
 <body>
@@ -2137,13 +2547,15 @@
          ====================================================================== -->
     <section id="overview" class="hero">
       <div class="container">
-        <div style="font-size:0.95rem; font-weight:600; color:var(--text-secondary); letter-spacing:0.04em; margin-bottom:14px;">WACV 2024</div>
+        <div class="hero-venue"><i></i>WACV 2024 · Unofficial Reproduction</div>
 
         <h1 class="hero-title">
-          MotionAGFormer: Enhancing 3D Human Pose Estimation with a Transformer-GCNFormer Network
+          <em>Lift 2D keypoints into 3D motion</em> with a Transformer–GCNFormer hybrid
         </h1>
 
         <p class="hero-lead">Parallel Transformer and GCNFormer streams that combine global motion context with local skeletal structure — accurate 3D pose lifting at a fraction of the compute.</p>
+
+        <p class="hero-paper-title">Paper: <em>MotionAGFormer: Enhancing 3D Human Pose Estimation with a Transformer-GCNFormer Network</em> (Mehraban, Adeli &amp; Taati, WACV 2024)</p>
 
         <div class="authors-list">
           <span>Soroush Mehraban<sup>1,2</sup></span>
@@ -2157,53 +2569,91 @@
           <span><sup>3</sup>Department of Computer Science, University of Toronto</span>
         </div>
 
-        <p class="unofficial-note">Unofficial reproduction &amp; interactive companion by a course project team · <a href="#group-reproduction" style="color:var(--accent-blue);">Jump to our reproduction results</a></p>
-
         <div class="action-pills">
-          <a class="pill-btn primary" href="https://openaccess.thecvf.com/content/WACV2024/papers/Mehraban_MotionAGFormer_Enhancing_3D_Human_Pose_Estimation_With_a_Transformer-GCNFormer_Network_WACV_2024_paper.pdf" target="_blank" rel="noopener noreferrer">
+          <a class="pill-btn" href="https://openaccess.thecvf.com/content/WACV2024/papers/Mehraban_MotionAGFormer_Enhancing_3D_Human_Pose_Estimation_With_a_Transformer-GCNFormer_Network_WACV_2024_paper.pdf" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-            Paper (CVF PDF)
+            Paper
           </a>
           <a class="pill-btn" href="https://github.com/TaatiTeam/MotionAGFormer" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            Code (GitHub)
+            Code
           </a>
-          <a class="pill-btn" href="https://arxiv.org/abs/2310.16288" target="_blank" rel="noopener noreferrer">
+          <a class="pill-btn ghost" href="https://arxiv.org/abs/2310.16288" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
             arXiv
           </a>
+          <a class="pill-btn ghost" href="#group-reproduction">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            Our reproduction
+          </a>
         </div>
+      </div>
 
-        <a href="#group-reproduction" class="hero-repro-banner" style="text-decoration:none; margin-top:22px;">
-          <span class="repro-tag">Our Reproduction</span>
-          <span>Official pretrained <strong>MotionAGFormer-B</strong> reproduces <strong>38.49 mm</strong> (paper: 38.4 mm, Δ = +0.09 mm)</span>
-          <span style="color:var(--accent-blue); font-weight:600;">See experiments &amp; robustness curves →</span>
-        </a>
-
-        <!-- 4 Key Highlights Metric Cards -->
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <div class="metric-value blue">38.4 mm</div>
-            <div class="metric-label">Human3.6M P1 MPJPE</div>
-            <div class="metric-desc">SOTA accuracy achieved by both MotionAGFormer-B &amp; L (17.3 mm on 2D GT).</div>
+      <!-- Hero stage: real Human3.6M clip, 2D detections -> 3D skeleton -->
+      <div class="lift-stage">
+        <div class="lift-card">
+          <div class="lift-head">
+            <div class="lift-tabs" role="group" aria-label="3D view mode">
+              <button class="lift-tab active" type="button" data-lift-mode="orbit">Orbit</button>
+              <button class="lift-tab" type="button" data-lift-mode="front">Front</button>
+              <button class="lift-tab" type="button" data-lift-mode="side">Side</button>
+            </div>
+            <span>Human3.6M test clip · 17 joints · 243-frame window</span>
           </div>
-          <div class="metric-card">
-            <div class="metric-value teal">16.2 mm</div>
-            <div class="metric-label">MPI-INF-3DHP P1 MPJPE (Model L)</div>
-            <div class="metric-desc">Model L leads prior SOTA by 6.9 mm and +1.4% AUC (85.3%).</div>
+          <div class="lift-body">
+            <div class="lift-pane">
+              <svg id="lift2dSvg" viewBox="0 0 420 320" role="img" aria-label="2D keypoint detections from Stacked Hourglass"></svg>
+              <div class="lift-pane-label">2D keypoints</div>
+              <div class="lift-pane-sub" id="lift2dSub">Stacked Hourglass detections · dot size = confidence</div>
+            </div>
+            <div class="lift-bridge" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 24h30" stroke-dasharray="3 4"/>
+                <path d="M30 17l8 7-8 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Lift</span>
+            </div>
+            <div class="lift-pane">
+              <svg id="lift3dSvg" viewBox="0 0 420 320" role="img" aria-label="3D human skeleton rotating in perspective"></svg>
+              <div class="lift-pane-label">3D pose</div>
+              <div class="lift-pane-sub" id="lift3dSub">Ground-truth 3D · auto-rotating</div>
+            </div>
           </div>
-          <div class="metric-card">
-            <div class="metric-value indigo">−72% Params</div>
-            <div class="metric-label">11.7M vs. 42.5M</div>
-            <div class="metric-desc">MotionAGFormer-B uses 11.7M vs. 42.5M parameters of MotionBERT (27.5%).</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">3.6× Fewer MACs</div>
-            <div class="metric-label">198M MACs / Frame</div>
-            <div class="metric-desc">3.6× lower per-frame compute than MotionBERT (719M) via streamlined Seq2Seq.</div>
+          <div class="lift-foot">
+            <div class="lift-meter">
+              <span id="liftFrameLabel">frame 0 / 121</span>
+              <span class="lift-meter-track"><span class="lift-meter-fill" id="liftMeterFill"></span></span>
+            </div>
+            <input class="lift-scrub" id="liftScrub" type="range" min="0" max="121" value="0" aria-label="Scrub clip frames">
+            <button class="lift-tab" type="button" id="liftPlayBtn" aria-pressed="true">Pause</button>
           </div>
         </div>
       </div>
+
+      <!-- Hero stat strip (numbers count up on view) -->
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hs-value"><span data-count="38.4" data-decimals="1">38.4</span><small>mm</small></div>
+          <div class="hs-label">Human3.6M P1 MPJPE</div>
+          <div class="hs-sub">SOTA for both Model B &amp; L · <b>17.3 mm</b> with 2D ground truth</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hs-value"><span data-count="16.2" data-decimals="1">16.2</span><small>mm</small></div>
+          <div class="hs-label">MPI-INF-3DHP P1 (Model L)</div>
+          <div class="hs-sub">Leads prior SOTA by <b>6.9 mm</b> and +1.4% AUC</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hs-value">−<span data-count="72" data-decimals="0">72</span><small>% params</small></div>
+          <div class="hs-label">11.7M vs. 42.5M</div>
+          <div class="hs-sub">vs. MotionBERT, the previous leading model</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hs-value"><span data-count="3.6" data-decimals="1">3.6</span><small>× fewer MACs</small></div>
+          <div class="hs-label">198M MACs per frame</div>
+          <div class="hs-sub">Seq2Seq lifting vs. <b>719M</b> for MotionBERT</div>
+        </div>
+      </div>
+      <p class="unofficial-note" style="position:relative; z-index:1; padding:0 24px 44px;">Unofficial reproduction &amp; interactive companion by a course project team. Hero animation replays a real Human3.6M test clip (Stacked Hourglass 2D detections + ground-truth 3D); no model inference is run in the browser.</p>
     </section>
 
     <!-- ======================================================================
@@ -2353,8 +2803,7 @@
     <section id="method" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow">Core Insight &amp; Motivation</div>
-          <h2 class="section-title">Why Combine Transformers and GCNFormers?</h2>
+          <h2 class="section-title">Global context meets local anatomy.</h2>
           <p class="section-subtitle">
             Lifting monocular 2D keypoint sequences into 3D space requires modeling both full-body coordination and fine-grained anatomical constraints without redundant computation.
           </p>
@@ -2468,8 +2917,7 @@
     <section id="architecture" class="section">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow">Interactive Method Deep Dive</div>
-          <h2 class="section-title">AGFormer Dual-Stream Architecture Explorer</h2>
+          <h2 class="section-title">Inside the AGFormer block.</h2>
           <p class="section-subtitle">
             Click any module in the pipeline below to inspect its tensor shape transformation, mathematical formulation, and architectural role.
           </p>
@@ -2654,13 +3102,43 @@
     </section>
 
     <!-- ======================================================================
+         POSTER BAND: HEADLINE RESULTS (dark anchor between light sections)
+         ====================================================================== -->
+    <section class="poster-band" id="headline-results" aria-label="Headline results">
+      <div class="container">
+        <h2>Lower error. A fraction of the compute.</h2>
+        <p class="pb-lead">Our reproduction of the official Model B lands within 0.09 mm of the paper, and a supplementary 2D-jitter stress test shows where temporal smoothness breaks first.</p>
+        <div class="pb-grid">
+          <div class="pb-item">
+            <div class="pb-kicker">Reproduction · P1</div>
+            <div class="pb-value"><span class="accent">38.49</span><small>mm</small></div>
+            <div class="pb-desc">Official pretrained Model B vs. paper's 38.4 mm — a <strong>+0.09 mm</strong> gap. P2 = 32.63 mm (paper 32.6 mm).</div>
+          </div>
+          <div class="pb-item">
+            <div class="pb-kicker">Efficiency</div>
+            <div class="pb-value"><span class="accent">3.6×</span><small>fewer MACs</small></div>
+            <div class="pb-desc">198 M MACs per emitted frame vs. 719 M for MotionBERT, with <strong>72%</strong> fewer parameters (11.7 M vs. 42.5 M).</div>
+          </div>
+          <div class="pb-item">
+            <div class="pb-kicker">New finding · robustness</div>
+            <div class="pb-value"><span class="accent">20×</span><small>acc. sensitivity</small></div>
+            <div class="pb-desc">Under 2D jitter (σ = 0.02), acceleration error explodes 20.1× while position error rises only 1.77× — smoothness is the fragile part.</div>
+          </div>
+        </div>
+        <div class="pb-cta">
+          <a class="primary" href="#group-reproduction">Explore our reproduction →</a>
+          <a href="#benchmarks">Full benchmark tables</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
          SECTION F: INTERACTIVE BENCHMARKS & EFFICIENCY EXPLORER
          ====================================================================== -->
     <section id="benchmarks" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow">Quantitative Evaluation</div>
-          <h2 class="section-title">Benchmarks &amp; Efficiency Explorer</h2>
+          <h2 class="section-title">Every number, charted.</h2>
           <p class="section-subtitle">
             MotionAGFormer achieves state-of-the-art 3D pose estimation on Human3.6M and MPI-INF-3DHP at a fraction of the computational cost.
           </p>
@@ -2955,8 +3433,7 @@
     <section id="ablations" class="section">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow">Empirical Design Validation</div>
-          <h2 class="section-title">Key Ablation Studies</h2>
+          <h2 class="section-title">What each part buys you.</h2>
           <p class="section-subtitle">
             Systematic studies on Human3.6M validating parallel dual-stream fusion, deeper-narrower scaling, and positional embedding behavior.
           </p>
@@ -3096,8 +3573,7 @@
     <section id="bibtex" class="section section-alt" style="border-bottom:none;">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow">Citation</div>
-          <h2 class="section-title">BibTeX</h2>
+          <h2 class="section-title">Cite this work.</h2>
           <p class="section-subtitle">If you find MotionAGFormer useful in your research, please consider citing the WACV 2024 paper.</p>
         </div>
 
@@ -3135,10 +3611,254 @@
   <!-- ========================================================================
        VANILLA JAVASCRIPT: ALL INTERACTIVE MODULES
        ======================================================================== -->
+  <script src="./assets/hero-motion.js"></script>
   <script src="./vendor/katex/katex.min.js"></script>
   <script>
     (function () {
       'use strict';
+
+      /* ----------------------------------------------------------------------
+         0. HERO STAGE: REAL H36M CLIP, 2D DETECTIONS -> 3D SKELETON
+         ---------------------------------------------------------------------- */
+      (function initHeroStage() {
+        const data = window.HERO_MOTION;
+        const svg2 = document.getElementById('lift2dSvg');
+        const svg3 = document.getElementById('lift3dSvg');
+        if (!data || !svg2 || !svg3) return;
+
+        const J = data.joints, F = data.frames;
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const el = (name, attrs, parent) => {
+          const node = document.createElementNS(svgNS, name);
+          for (const key in attrs) node.setAttribute(key, attrs[key]);
+          if (parent) parent.appendChild(node);
+          return node;
+        };
+        const BONES = [[0, 1], [1, 2], [2, 3], [0, 4], [4, 5], [5, 6], [0, 7], [7, 8], [8, 9], [9, 10], [8, 11], [11, 12], [12, 13], [8, 14], [14, 15], [15, 16]];
+        const RIGHT = [4, 5, 6, 11, 12, 13];
+        const isRight = j => RIGHT.indexOf(j) !== -1;
+
+        const W = 420, H = 320, cx = W / 2, cy = H / 2 + 6;
+        const BONE_W = 3.2, JOINT_R = 4.2;
+
+        // 3D projection setup
+        const FOCAL = 560;
+        const VIEW_Y = -0.06;
+
+        // Pre-compute per-frame bounds for stable framing
+        let minY = Infinity, maxY = -Infinity;
+        const frames = [];
+        for (let f = 0; f < F; f++) {
+          const pts = [];
+          let cxSum = 0, cySum = 0;
+          for (let j = 0; j < J; j++) {
+            const i2 = (f * J + j) * 2, i3 = (f * J + j) * 3;
+            const p = { j, x: data.k2d[i2] / 1000, y: data.k2d[i2 + 1] / 1000, conf: data.conf[f * J + j] / 100, X: data.k3d[i3] / 1000, Y: data.k3d[i3 + 1] / 1000, Z: data.k3d[i3 + 2] / 1000 };
+            pts.push(p);
+            minY = Math.min(minY, p.Y); maxY = Math.max(maxY, p.Y);
+            cxSum += p.X; cySum += p.Y;
+          }
+          const c = { x: cxSum / J, y: cySum / J, z: pts.reduce((s, p) => s + p.Z, 0) / J };
+          frames.push({ pts, c });
+        }
+        const spanY = maxY - minY;
+        const SCALE_3D = (H * 0.72) / spanY;
+        const SCALE_2D = (H * 0.72) / spanY;
+        const midY = (minY + maxY) / 2;
+
+        // Build 2D pane
+        svg2.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        const g2 = el('g', {}, svg2);
+        const bones2 = BONES.map(() => el('line', { stroke: '#94A3B8', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0.55 }, g2));
+        const joints2 = [];
+        for (let j = 0; j < J; j++) joints2.push(el('circle', { r: JOINT_R, fill: isRight(j) ? '#F97316' : '#4C9BFF', stroke: '#0A0E1A', 'stroke-width': 1.4 }, g2));
+
+        // Build 3D pane
+        svg3.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        const floor3 = el('g', { stroke: 'rgba(148,163,184,0.14)', 'stroke-width': 1 }, svg3);
+        // Screen-space y grows downward (head is the most negative y, feet the most positive),
+        // so the floor sits slightly below the lowest foot position.
+        const GROUND = maxY + 0.035, GROUND_R = 0.34;
+        const ring = el('path', { fill: 'none', stroke: 'rgba(148,163,184,0.2)', 'stroke-width': 1 }, floor3);
+        const spokes = [];
+        for (let a = 0; a < 8; a++) spokes.push(el('line', {}, floor3));
+        const g3 = el('g', {}, svg3);
+        const grid3 = el('g', { stroke: 'rgba(148,163,184,0.16)', 'stroke-width': 1 }, svg3);
+        const bones3 = BONES.map(() => el('line', { 'stroke-width': BONE_W, 'stroke-linecap': 'round' }, g3));
+        const joints3 = [];
+        for (let j = 0; j < J; j++) joints3.push(el('circle', { r: JOINT_R, fill: '#FFFFFF', stroke: '#0A0E1A', 'stroke-width': 1.4 }, g3));
+
+        const project3 = (p, c, yaw) => {
+          const dx = p.X - c.x, dy = p.Y - c.y, dz = p.Z - c.z;
+          const cos = Math.cos(yaw), sin = Math.sin(yaw);
+          const rx = dx * cos + dz * sin;
+          const rz = -dx * sin + dz * cos;
+          const ry = dy + VIEW_Y * rz;
+          const depth = FOCAL / (FOCAL + rz * SCALE_3D);
+          return { x: cx + rx * SCALE_3D * depth, y: cy + ry * SCALE_3D * depth, s: depth, rz };
+        };
+
+        // 2D layout: normalized screen coords (x right, y down), center on root x, keep vertical framing
+        const project2 = (p, c) => ({ x: cx + (p.x - c.x) * SCALE_2D * 1.9, y: cy + (p.y - midY) * SCALE_2D, s: 1 });
+
+        let frame = 0, playing = true, mode = 'orbit', lastTs = null, yaw = 0, yawTarget = null;
+        const scrub = document.getElementById('liftScrub');
+        const frameLabel = document.getElementById('liftFrameLabel');
+        const meterFill = document.getElementById('liftMeterFill');
+        const playBtn = document.getElementById('liftPlayBtn');
+        if (scrub) scrub.max = String(F - 1);
+
+        function draw() {
+          const fr = frames[frame];
+          const proj2 = fr.pts.map(p => project2(p, fr.c));
+          BONES.forEach((b, i) => {
+            const a = proj2[b[0]], c = proj2[b[1]];
+            bones2[i].setAttribute('x1', a.x); bones2[i].setAttribute('y1', a.y);
+            bones2[i].setAttribute('x2', c.x); bones2[i].setAttribute('y2', c.y);
+            bones2[i].setAttribute('stroke', isRight(b[0]) || isRight(b[1]) ? '#FB923C' : '#7FB2FF');
+          });
+          fr.pts.forEach((p, j) => {
+            const q = proj2[j];
+            joints2[j].setAttribute('cx', q.x); joints2[j].setAttribute('cy', q.y);
+            joints2[j].setAttribute('r', (JOINT_R * 0.7) + p.conf * 2.6);
+            joints2[j].setAttribute('opacity', 0.45 + p.conf * 0.55);
+          });
+
+          const proj3 = fr.pts.map(p => project3(p, fr.c, yaw));
+          const groundPt = (dx, dz) => {
+            const cos = Math.cos(yaw), sin = Math.sin(yaw);
+            const rx = dx * cos + dz * sin, rz = -dx * sin + dz * cos;
+            const depth = FOCAL / (FOCAL + rz * SCALE_3D);
+            return { x: cx + rx * SCALE_3D * depth, y: cy + (GROUND - midY + VIEW_Y * rz) * SCALE_3D * depth };
+          };
+          let ringD = '';
+          for (let a = 0; a <= 48; a++) {
+            const th = (a / 48) * Math.PI * 2;
+            const q = groundPt(Math.cos(th) * GROUND_R, Math.sin(th) * GROUND_R);
+            ringD += (a === 0 ? 'M' : 'L') + q.x.toFixed(1) + ' ' + q.y.toFixed(1);
+          }
+          ring.setAttribute('d', ringD + 'Z');
+          spokes.forEach((ln, a) => {
+            const th = (a / 8) * Math.PI * 2;
+            const o = groundPt(0, 0), e = groundPt(Math.cos(th) * GROUND_R, Math.sin(th) * GROUND_R);
+            ln.setAttribute('x1', o.x); ln.setAttribute('y1', o.y);
+            ln.setAttribute('x2', e.x); ln.setAttribute('y2', e.y);
+          });
+          BONES.forEach((b, i) => {
+            const a = proj3[b[0]], c = proj3[b[1]];
+            bones3[i].setAttribute('x1', a.x); bones3[i].setAttribute('y1', a.y);
+            bones3[i].setAttribute('x2', c.x); bones3[i].setAttribute('y2', c.y);
+            const right = isRight(b[0]) || isRight(b[1]);
+            bones3[i].setAttribute('stroke', right ? '#FB923C' : '#4C9BFF');
+            const near = (a.s + c.s) / 2;
+            bones3[i].setAttribute('stroke-width', (BONE_W * near).toFixed(2));
+            bones3[i].setAttribute('opacity', (0.55 + 0.45 * Math.min(1, Math.max(0, near - 0.75))).toFixed(2));
+          });
+          const order = proj3.map((q, j) => ({ j, z: q.rz })).sort((a, b) => b.z - a.z);
+          order.forEach(({ j }, idx) => {
+            const q = proj3[j];
+            joints3[j].setAttribute('cx', q.x); joints3[j].setAttribute('cy', q.y);
+            joints3[j].setAttribute('r', (JOINT_R * q.s).toFixed(2));
+            g3.appendChild(joints3[j]);
+          });
+
+          if (frameLabel) frameLabel.textContent = `frame ${frame} / ${F - 1}`;
+          if (meterFill) meterFill.style.width = ((frame / (F - 1)) * 100).toFixed(1) + '%';
+          if (scrub && document.activeElement !== scrub) scrub.value = String(frame);
+        }
+
+        function tick(ts) {
+          if (lastTs === null) lastTs = ts;
+          const dt = ts - lastTs;
+          lastTs = ts;
+          if (mode === 'orbit') yaw += dt * 0.00042;
+          else if (yawTarget !== null) {
+            const diff = yawTarget - yaw;
+            yaw += diff * Math.min(1, dt * 0.012);
+            if (Math.abs(diff) < 0.002) yawTarget = null;
+          }
+          if (playing) {
+            frame = (frame + 1) % F;
+          }
+          draw();
+          requestAnimationFrame(tick);
+        }
+
+        if (scrub) scrub.addEventListener('input', () => { frame = parseInt(scrub.value, 10) || 0; playing = false; if (playBtn) { playBtn.textContent = 'Play'; playBtn.setAttribute('aria-pressed', 'false'); } });
+        if (playBtn) playBtn.addEventListener('click', () => {
+          playing = !playing;
+          playBtn.textContent = playing ? 'Pause' : 'Play';
+          playBtn.setAttribute('aria-pressed', String(playing));
+        });
+        document.querySelectorAll('[data-lift-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-lift-mode]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            mode = btn.getAttribute('data-lift-mode');
+            const base = Math.round(yaw / (Math.PI * 2)) * Math.PI * 2;
+            yawTarget = mode === 'front' ? base : base + Math.PI / 2;
+            if (mode === 'orbit') yawTarget = null;
+          });
+        });
+
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) playing = false;
+        draw();
+        requestAnimationFrame(tick);
+      })();
+
+      /* ----------------------------------------------------------------------
+         0B. HERO NUMBER COUNT-UP + SCROLL REVEAL + NAV THEME
+         ---------------------------------------------------------------------- */
+      (function initMotion() {
+        const easeOut = t => 1 - Math.pow(1 - t, 3);
+        const countUp = node => {
+          if (node.dataset.done) return;
+          node.dataset.done = '1';
+          const target = parseFloat(node.getAttribute('data-count'));
+          const decimals = parseInt(node.getAttribute('data-decimals') || '0', 10);
+          const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduce || isNaN(target)) { node.textContent = target.toFixed(decimals); return; }
+          const dur = 1100, t0 = performance.now();
+          const step = now => {
+            const p = Math.min(1, (now - t0) / dur);
+            node.textContent = (target * easeOut(p)).toFixed(decimals);
+            if (p < 1) requestAnimationFrame(step);
+            else node.textContent = target.toFixed(decimals);
+          };
+          requestAnimationFrame(step);
+        };
+
+        const revealTargets = [];
+        document.querySelectorAll('.section-title, .section-subtitle, .abstract-col, .pb-item, .repro-stat, .repro-chart-card, .repro-insight-item, .ablation-card, .table5-block, .info-card').forEach((node, i) => {
+          if (node.closest('#demo-video, #playground')) return;
+          node.setAttribute('data-reveal', '');
+          node.style.setProperty('--reveal-delay', ((i % 4) * 60) + 'ms');
+          revealTargets.push(node);
+        });
+        document.querySelectorAll('[data-count]').forEach(n => revealTargets.push(n));
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) return;
+              if (entry.target.hasAttribute('data-count')) countUp(entry.target);
+              else entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            });
+          }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+          revealTargets.forEach(n => io.observe(n));
+        } else {
+          revealTargets.forEach(n => { if (n.hasAttribute('data-count')) countUp(n); else n.classList.add('is-visible'); });
+        }
+
+        const hero = document.getElementById('overview');
+        if (hero && 'IntersectionObserver' in window) {
+          new IntersectionObserver(entries => {
+            entries.forEach(entry => document.body.classList.toggle('hero-in-view', entry.isIntersecting));
+          }, { rootMargin: '-56px 0px -55% 0px', threshold: 0 }).observe(hero);
+        }
+      })();
 
       /* ----------------------------------------------------------------------
          1. DEMO VIDEO PLACEHOLDER TAB SWITCHER
