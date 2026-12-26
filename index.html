@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MotionAGFormer: Enhancing 3D Human Pose Estimation with a Transformer-GCNFormer Network</title>
   <meta name="description" content="Unofficial reproduction and interactive companion page for MotionAGFormer (WACV 2024): Enhancing 3D Human Pose Estimation with a Transformer-GCNFormer Network.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231A73E8'/%3E%3Cstop offset='1' stop-color='%230D9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 
   <!-- Standard Google Sans & JetBrains Mono Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1881,8 +1882,8 @@
     .table5-block table { background: #FFFFFF; }
     .table5-footnote { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.65; }
 
-    .nav-links { min-width: 0; flex-shrink: 1; }
-    .nav-link { white-space: nowrap; flex-shrink: 0; }
+    .nav-links { min-width: 0; flex-shrink: 1; gap: 3px; }
+    .nav-link { white-space: nowrap; flex-shrink: 0; font-size: 0.83rem; padding: 6px 9px; }
     .nav-link.active {
       color: var(--accent-blue);
       background: var(--accent-blue-soft);
@@ -1904,6 +1905,17 @@
       .hero { padding: 40px 0 34px; }
       .hero-lead { font-size: 1rem; }
       .swipe-hint { display: block !important; }
+    }
+    @media (max-width: 1120px) {
+      .nav-link.nav-optional { display: none; }
+    }
+    @media (max-width: 900px) {
+      .nav-link { font-size: 0.81rem; padding: 5px 8px; }
+    }
+    @media (max-width: 840px) {
+      .navbar-inner { height: auto; min-height: 54px; flex-wrap: wrap; padding-top: 7px; padding-bottom: 7px; gap: 5px 10px; }
+      .nav-links { width: 100%; order: 3; }
+      html { scroll-padding-top: 96px; }
     }
     .swipe-hint { display: none; font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; }
     .katex-formula {
@@ -2109,13 +2121,12 @@
         <a href="#overview" class="nav-link">Overview</a>
         <a href="#demo-video" class="nav-link">Demo Video</a>
         <a href="#playground" class="nav-link">Playground</a>
-        <a href="#abstract" class="nav-link">Abstract</a>
+        <a href="#abstract" class="nav-link nav-optional">Abstract</a>
         <a href="#method" class="nav-link">Method</a>
         <a href="#architecture" class="nav-link">Architecture</a>
-        <a href="#benchmarks" class="nav-link">Benchmarks</a>
-        <a href="#group-reproduction" class="nav-link">Reproduction</a>
+        <a href="#benchmarks" class="nav-link">Results</a>
         <a href="#ablations" class="nav-link">Ablations</a>
-        <a href="#bibtex" class="nav-link">BibTeX</a>
+        <a href="#bibtex" class="nav-link nav-optional">BibTeX</a>
       </nav>
     </div>
   </header>
@@ -4190,26 +4201,32 @@
 
       (function initNavSpy() {
         const links = Array.from(document.querySelectorAll('.nav-links .nav-link'));
-        if (!links.length || !('IntersectionObserver' in window)) return;
-        const map = new Map();
-        links.forEach(l => {
-          const target = document.querySelector(l.getAttribute('href'));
-          if (target) map.set(target, l);
-        });
-        let activeLink = null;
+        if (!links.length) return;
+        const entries = links.map(l => ({ link: l, el: document.querySelector(l.getAttribute('href')) })).filter(e => e.el);
+        let activeLink = null, ticking = false;
         const setActive = link => {
           if (link === activeLink) return;
           if (activeLink) activeLink.classList.remove('active');
           if (link) link.classList.add('active');
           activeLink = link;
         };
-        setActive(links[0]);
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) setActive(map.get(entry.target));
+        function update() {
+          ticking = false;
+          const probe = window.scrollY + Math.max(110, window.innerHeight * 0.22);
+          let current = entries[0].link;
+          entries.forEach(e => {
+            if (e.el.offsetTop <= probe) current = e.link;
           });
-        }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
-        map.forEach((_, section) => observer.observe(section));
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+            current = entries[entries.length - 1].link;
+          }
+          setActive(current);
+        }
+        window.addEventListener('scroll', () => {
+          if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        }, { passive: true });
+        window.addEventListener('resize', update);
+        update();
       })();
     })();
   </script>

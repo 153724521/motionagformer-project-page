@@ -95,3 +95,10 @@ Inspired by reviewing the assignment's reference Project Pages (`LoopViM`, `MoTH
 - Updated **Abstract metric footnote** and footnote on **Table 4 vs. Table 2 MACs discrepancy** (`64.7 G` vs. `48.3 G` for the same 16×128 configuration — each table's original printed value is preserved and documented).
 - Fixed acceleration-error units from `mm` to `mm/s²` in the positional-embedding ablation card and clarified the Temporal PE explanation (feature-indexed K-NN and MHSA preserve temporal order; adding Temporal PE degrades P1 to 40.5 mm vs. None 39.3 mm / Spatial-only 38.4 mm per Table 6).
 - Improved **mobile navigation** (`≤640 px`) so the brand and horizontally scrollable section links wrap cleanly onto two rows without clipping, and adjusted `scroll-padding-top` accordingly.
+
+## [2026-12-26] - Batch 6: Live-Site Nav Width, Scroll-Spy Accuracy & Favicon Fix
+
+### Fixed
+- **Live verification finding:** after adding Abstract / Reproduction links in Batch 5, the top nav exceeded the 1120 px container width at 1440 px viewport and clipped `BibTeX`. Shortened labels (`Architecture`, `Results`), removed the separate `Reproduction` nav link (reachable from Benchmarks and the hero reproduction banner), compacted nav spacing, hid secondary links (`Abstract`, `BibTeX`) below 1120 px, and wrapped `.nav-links` onto its own full-width second row below 840 px so the bar never clips awkwardly on tablets or desktops. On phones (`<640 px`) links scroll horizontally in a single clean row with zero page-level horizontal overflow.
+- Replaced IntersectionObserver-based nav highlighting with a deterministic scroll-position probe over top-level sections so scrolling inside `#benchmarks` or `#group-reproduction` reliably highlights **Results**, and bottom-of-page highlights **BibTeX** when visible.
+- Added an inline SVG `<link rel="icon">` data URI (blue-teal gradient "M" badge) to eliminate the default browser `/favicon.ico` 404 request in console/network logs.
