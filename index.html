@@ -11,6 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Google+Sans+Display:400,500,700|Google+Sans+Text:400,500,700|JetBrains+Mono:400,500&display=swap">
 
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css">
+
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS & BASE TYPOGRAPHY
@@ -1259,6 +1261,180 @@
       max-width: 100%;
     }
     html { scroll-padding-top: 80px; }
+
+    /* KaTeX formula styling */
+    #inspectorShape { font-family: inherit !important; font-weight: 400 !important; padding: 8px 12px !important; }
+    .katex-formula {
+      font-family: inherit !important;
+      background: #F8FAFC;
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border: 1px solid var(--border-crisp);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      overflow-y: hidden;
+      text-align: left;
+      white-space: normal;
+    }
+    .katex-formula .katex { font-size: 0.98em; }
+    .katex-formula .katex-display { margin: 0.25em 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+    .katex-formula-sm .katex { font-size: 0.88em; }
+
+    /* Seq2Seq vs Center-Frame Interactive Explainer */
+    .seq2seq-lab {
+      margin-top: 36px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-crisp);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .seq2seq-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .seq2seq-baseline-pick { display: flex; gap: 8px; flex-wrap: wrap; }
+    .seq-btn {
+      border: 1px solid var(--border-crisp);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .seq-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+    .seq-btn.active { background: var(--accent-blue); border-color: var(--accent-blue); color: #FFFFFF; }
+    .seq2seq-rows { display: flex; flex-direction: column; gap: 14px; }
+    .seq-row {
+      display: grid;
+      grid-template-columns: minmax(0, 270px) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: #FAFBFC;
+      border: 1px solid #EEF2F6;
+    }
+    .seq-row-ours { background: #F0F6FF; border-color: #BFDBFE; }
+    .seq-row-title { font-weight: 700; font-size: 0.95rem; color: var(--text-primary); }
+    .seq-row-meta { font-size: 0.78rem; color: var(--text-secondary); margin-top: 5px; line-height: 1.45; }
+    .seq-track-label { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 7px; font-weight: 600; }
+    .seq-lanes {
+      height: 30px;
+      position: relative;
+      background: repeating-linear-gradient(to right, #E5E7EB 0px, #E5E7EB 1px, transparent 1px, transparent 12px);
+      border-bottom: 1px solid #E5E7EB;
+      overflow: hidden;
+    }
+    .seq-window-band {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      background: rgba(148, 163, 184, 0.22);
+      border: 1px solid rgba(100, 116, 139, 0.45);
+      border-radius: 4px;
+    }
+    .seq-window-band.ours {
+      background: rgba(26, 115, 232, 0.14);
+      border-color: rgba(26, 115, 232, 0.5);
+      left: 0; width: 100%;
+    }
+    .seq-center-marker {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 4px;
+      margin-left: -2px;
+      background: #F59E0B;
+      border-radius: 2px;
+      z-index: 2;
+    }
+    .seq-output-track {
+      display: flex;
+      gap: 3px;
+      height: 30px;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px dashed #E5E7EB;
+      border-radius: 6px;
+      padding: 4px;
+      overflow: hidden;
+    }
+    .seq-out-cell {
+      flex: 1;
+      height: 100%;
+      min-width: 2px;
+      border-radius: 2px;
+      background: #EEF2F6;
+    }
+    .seq-out-cell.filled-ce { background: #F59E0B; }
+    .seq-out-cell.filled-ours { background: #1A73E8; }
+
+    .seq2seq-footer {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px 24px;
+      align-items: center;
+    }
+    .seq-progress-col { min-width: 0; }
+    .seq-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .seq-pbar { height: 8px; border-radius: 999px; background: #EEF2F6; overflow: hidden; margin-bottom: 6px; }
+    .seq-pbar-fill { height: 100%; width: 0%; border-radius: 999px; }
+    .seq-pbar-ce { background: #F59E0B; }
+    .seq-pbar-ours { background: #1A73E8; }
+    .seq-stat-cards { display: flex; gap: 12px; flex-wrap: wrap; }
+    .seq-stat {
+      background: #F8FAFC;
+      border: 1px solid var(--border-crisp);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      min-width: 135px;
+    }
+    .seq-stat-k { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+    .seq-stat strong { font-size: 1.22rem; color: var(--text-primary); margin: 3px 0 1px; font-variant-numeric: tabular-nums; }
+    .seq-stat-sub { font-size: 0.73rem; color: var(--text-secondary); }
+    .seq-ratio-val { color: #D97706 !important; }
+    .seq-controls { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .seq-play-btn, .seq-restart-btn { padding: 8px 16px; font-size: 0.84rem; }
+    .seq-speed-label { font-size: 0.82rem; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+    .seq-speed-label select { padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 6px; font-family: inherit; background: #fff; }
+
+
+    .seq-row > * { min-width: 0; }
+    .seq-visual { min-width: 0; width: 100%; }
+    .seq-lanes, .seq-output-track { width: 100%; max-width: 100%; box-sizing: border-box; }
+    @media (max-width: 1024px) {
+      .seq-row { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 1024px) {
+      .seq-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .seq2seq-footer { grid-template-columns: 1fr; }
+    }
+
+    #architecture .arch-explorer, #architecture .arch-canvas-card, #architecture .inspector-card, #architecture .arch-svg-wrap { min-width: 0; max-width: 100%; }
+
+    @media (max-width: 1100px) {
+      #architecture .arch-explorer { grid-template-columns: minmax(0, 1fr); }
+      #architecture .spatial-split { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -1512,6 +1688,80 @@
             </p>
           </article>
         </div>
+      <div class="seq2seq-lab" id="seq2seqLab">
+        <div class="seq2seq-head">
+          <div>
+            <h3 style="margin:0 0 6px; font-size:1.12rem;">Interactive Explainer: Why "MACs" Alone Is Misleading</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-secondary); max-width:860px;">
+              Table 2 lists per-window <strong>MACs</strong> and amortized <strong>MACs / frame</strong>. Center-frame-only models (CE = ✓) run a full window but emit just <strong>one</strong> frame, so a full window's compute is amortized over a single output frame. Seq2Seq models (CE = ✗) emit <strong>all T frames</strong> per pass.
+            </p>
+          </div>
+          <div class="seq2seq-baseline-pick" role="group" aria-label="Choose center-frame baseline">
+            <button type="button" class="seq-btn active" data-ce-model="mhformer">vs. MHFormer</button>
+            <button type="button" class="seq-btn" data-ce-model="pstmo">vs. P-STMO</button>
+            <button type="button" class="seq-btn" data-ce-model="poseformerv2">vs. PoseFormerV2</button>
+          </div>
+        </div>
+
+        <div class="seq2seq-rows">
+          <div class="seq-row" id="seqRowCe">
+            <div class="seq-row-info">
+              <div class="seq-row-title" id="ceTitle">MHFormer (CVPR'22) · CE ✓</div>
+              <div class="seq-row-meta" id="ceMeta">Window T=351 · One pass = 7.0 G MACs → emits 1 frame · 7,096 M MACs / emitted frame</div>
+            </div>
+            <div class="seq-visual">
+              <div class="seq-track-label">Sliding window over input sequence (orange bar = emitted center frame)</div>
+              <div class="seq-lanes" id="ceInputLanes"></div>
+            </div>
+            <div class="seq-visual">
+              <div class="seq-track-label">Newly emitted unique 3D frames (orange)</div>
+              <div class="seq-output-track" id="ceOutputTrack"></div>
+            </div>
+          </div>
+
+          <div class="seq-row seq-row-ours" id="seqRowOurs">
+            <div class="seq-row-info">
+              <div class="seq-row-title">MotionAGFormer-B (WACV'24) · CE ✗ (Seq2Seq)</div>
+              <div class="seq-row-meta">Window T=243 · One pass = 48.3 G MACs → emits all 243 frames · 198 M MACs / emitted frame</div>
+            </div>
+            <div class="seq-visual">
+              <div class="seq-track-label">Joint window processing (blue band = full window consumed once)</div>
+              <div class="seq-lanes seq-lanes-ours" id="oursInputLanes"></div>
+            </div>
+            <div class="seq-visual">
+              <div class="seq-track-label">Newly emitted unique 3D frames (blue, full window per pass)</div>
+              <div class="seq-output-track seq-output-ours" id="oursOutputTrack"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="seq2seq-footer">
+          <div class="seq-progress-col">
+            <div class="seq-progress-head">
+              <span>Unique 3D frames emitted for a target block of 243 frames</span>
+              <strong id="seqProgressLabel">0 vs 0 frames</strong>
+            </div>
+            <div class="seq-pbar"><div class="seq-pbar-fill seq-pbar-ce" id="ceProgressFill"></div></div>
+            <div class="seq-pbar"><div class="seq-pbar-fill seq-pbar-ours" id="oursProgressFill"></div></div>
+          </div>
+          <div class="seq-stat-cards">
+            <div class="seq-stat"><span class="seq-stat-k">Passes per 243 frames</span><strong id="cePassesStat">243 passes</strong><span class="seq-stat-sub" id="oursPassesStat">vs. Ours: 1 pass</span></div>
+            <div class="seq-stat"><span class="seq-stat-k">Compute per 243 frames</span><strong id="ceTotalStat">1,701 G</strong><span class="seq-stat-sub" id="oursTotalStat">vs. Ours: 48.3 G</span></div>
+            <div class="seq-stat"><span class="seq-stat-k">MACs / frame ratio</span><strong class="seq-ratio-val" id="ceRatioStat">35.8×</strong><span class="seq-stat-sub">higher compute per output frame</span></div>
+          </div>
+          <div class="seq-controls">
+            <button type="button" id="seqPlayBtn" class="pill-btn primary seq-play-btn">Pause Animation</button>
+            <button type="button" id="seqRestartBtn" class="pill-btn seq-restart-btn">Replay</button>
+            <label class="seq-speed-label">Speed
+              <select id="seqSpeedSelect">
+                <option value="1">1×</option>
+                <option value="2" selected>2×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -1848,14 +2098,16 @@
             <div class="cards-3">
               <div style="background:var(--bg-surface); padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-crisp);">
                 <div class="inspector-label">Lifting Loss Objective</div>
-                <div class="formula-box" style="margin-bottom:8px;">L = L_3D + λ_ΔP · L_ΔP</div>
-                <p style="font-size:0.84rem; color:var(--text-secondary);">Combines 3D joint position error <code>L_3D</code> and temporal velocity smoothness <code>L_ΔP</code> across all T frames.</p>
+                <div class="formula-box katex-formula" id="lossFormulaMain" style="margin-bottom:8px;"></div>
+                <p style="font-size:0.84rem; color:var(--text-secondary);">Combines root-relative 3D joint position error L₃D and temporal velocity smoothness LΔP across all T frames (paper Eq. 2–3).</p>
+                <div class="formula-box katex-formula" id="lossFormulaFull" style="margin-top:8px;"></div>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">Official train.py additionally weights a scale-normalized term (λ_scale = 0.5) and sets velocity weight λ_ΔP = 20.0 (unspecified in paper text).</p>
               </div>
               <div style="background:var(--bg-surface); padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-crisp);">
                 <div class="inspector-label">Optimization &amp; Hardware</div>
                 <p style="font-size:0.84rem; color:var(--text-secondary);">
                   <strong>Optimizer:</strong> AdamW (weight decay 0.01)<br>
-                  <strong>Schedule:</strong> 90 epochs, lr=5e-4, exp decay 0.99<br>
+                  <strong>Schedule:</strong> 90 epochs in paper Sec. 4.2 (official yaml config: 60 epochs), lr=5e-4, exp decay 0.99<br>
                   <strong>Batch / Hardware:</strong> 16 sequences · 2× NVIDIA A40
                 </p>
               </div>
@@ -2025,6 +2277,7 @@
   <!-- ========================================================================
        VANILLA JAVASCRIPT: ALL INTERACTIVE MODULES
        ======================================================================== -->
+  <script src="./vendor/katex/katex.min.js"></script>
   <script>
     (function () {
       'use strict';
@@ -2077,8 +2330,8 @@
           badgeStyle: 'background:#F1F5F9; color:#334155;',
           title: '2D Pose Sequence with Confidence',
           role: 'Takes a monocular 2D skeleton sequence (x, y pixel coordinates + 2D detector confidence score) over T frames and J=17 joints.',
-          shape: 'X ∈ ℝ^(T × J × 3)',
-          formula: 'X_t,j = [u_t,j, v_t,j, c_t,j]',
+          shapeTex: 'X \\in \\mathbb{R}^{T \\times J \\times 3}, \\quad J = 17',
+          formulaTex: '\\mathbf{X}_{t,j} = [u_{t,j},\\, v_{t,j},\\, c_{t,j}]^{\\top}',
           insight: 'Including 2D detector confidence scores allows the network to down-weight occluded or noisy 2D keypoints.'
         },
         projection: {
@@ -2086,26 +2339,26 @@
           badgeStyle: 'background:#F1F5F9; color:#334155;',
           title: 'Linear Projection + Spatial PE (SPE)',
           role: 'Maps each 3D input joint token to a d-dimensional feature vector and adds learnable Spatial Positional Embeddings.',
-          shape: 'ℝ^(T × J × 3) → F^(0) ∈ ℝ^(T × J × d)',
-          formula: 'F^(0) = Linear(X) + P_pos^s,   P_pos^s ∈ ℝ^(1 × J × d)',
-          insight: 'Temporal PE is intentionally omitted because the parallel GCNFormer stream naturally preserves temporal frame order.'
+          shapeTex: '\\mathbb{R}^{T \\times J \\times 3} \\rightarrow \\mathbf{F}^{(0)} \\in \\mathbb{R}^{T \\times J \\times d}',
+          formulaTex: '\\mathbf{F}^{(0)} = \\mathrm{Linear}(\\mathbf{X}) + \\mathbf{P}_{\\mathrm{pos}}^{s}, \\quad \\mathbf{P}_{\\mathrm{pos}}^{s} \\in \\mathbb{R}^{1 \\times J \\times d}',
+          insight: 'Temporal PE is intentionally omitted: Ablation Table 6 shows adding temporal PE raises P1 error from 38.4 to 40.5 mm because the GCNFormer stream already encodes temporal order.'
         },
         s_tf: {
           badge: 'Transformer Stream · Spatial',
           badgeStyle: 'background:#E8F0FE; color:#1A73E8;',
           title: 'Spatial Transformer (S-MHSA + MLP)',
           role: 'Treats each body joint within a single frame as a token, modeling global intra-frame correlations across all J=17 joints.',
-          shape: 'F_s ∈ ℝ^(BT × J × d) → ℝ^(BT × J × d)',
-          formula: 'S-MHSA(Q_s, K_s, V_s) = Concat(head_1, ..., head_h) W_s^(O)\nhead_i = softmax(Q_s^(i) (K_s^(i))^T / √d_k) V_s^(i)',
-          insight: 'Captures long-range whole-body posture constraints (e.g., coordinating left wrist with right ankle during walking).'
+          shapeTex: '\\mathbf{F}_{s} \\in \\mathbb{R}^{BT \\times J \\times d} \\rightarrow \\mathbb{R}^{BT \\times J \\times d}',
+          formulaTex: '\\mathrm{S\\text{-}MHSA}(\\mathbf{Q}_s, \\mathbf{K}_s, \\mathbf{V}_s) = \\mathrm{Concat}(\\mathrm{head}_1, \\dots, \\mathrm{head}_h)\\mathbf{W}_s^{(O)} \\\\ \\mathrm{head}_i = \\mathrm{softmax}\\!\\left(\\frac{\\mathbf{Q}_s^{(i)}(\\mathbf{K}_s^{(i)})^{\\top}}{\\sqrt{d_k}}\\right)\\mathbf{V}_s^{(i)}',
+          insight: 'Captures long-range whole-body posture constraints (e.g., coordinating a hand with an ankle during walking).'
         },
         t_tf: {
           badge: 'Transformer Stream · Temporal',
           badgeStyle: 'background:#E8F0FE; color:#1A73E8;',
           title: 'Temporal Transformer (T-MHSA + MLP)',
           role: 'Reshapes features so each frame is a token per joint, capturing global long-range motion trajectories across all T frames.',
-          shape: 'F_T ∈ ℝ^(BJ × T × d) → F_TF ∈ ℝ^(BJ × T × d)',
-          formula: 'T-MHSA(Q_T, K_T, V_T) = Concat(head_1, ..., head_h) W_T^(O)',
+          shapeTex: '\\mathbf{F}_{T} \\in \\mathbb{R}^{BJ \\times T \\times d} \\rightarrow \\mathbf{F}_{\\mathrm{TF}} \\in \\mathbb{R}^{BJ \\times T \\times d}',
+          formulaTex: '\\mathrm{T\\text{-}MHSA}(\\mathbf{Q}_T, \\mathbf{K}_T, \\mathbf{V}_T) = \\mathrm{Concat}(\\mathrm{head}_1, \\dots, \\mathrm{head}_h)\\mathbf{W}_T^{(O)} \\\\ \\mathrm{head}_i = \\mathrm{softmax}\\!\\left(\\frac{\\mathbf{Q}_T^{(i)}(\\mathbf{K}_T^{(i)})^{\\top}}{\\sqrt{d_k}}\\right)\\mathbf{V}_T^{(i)}',
           insight: 'Resolves temporary self-occlusion by attending to distant frames where the occluded joint is clearly visible.'
         },
         s_gf: {
@@ -2113,38 +2366,51 @@
           badgeStyle: 'background:#CCFBF1; color:#0F766E;',
           title: 'Spatial GCNFormer (Skeleton Graph)',
           role: 'Replaces self-attention with a customized Graph Convolutional Network whose adjacency matrix A encodes human skeletal topology.',
-          shape: 'F_s ∈ ℝ^(BT × J × d) → ℝ^(BT × J × d)',
-          formula: 'GCN(F) = σ(F + Norm(D̃^(-1/2) Ã D̃^(-1/2) F W_1 + F W_2))',
-          insight: 'Injects strong local kinematic inductive bias between anatomically connected joints (e.g., Shoulder → Elbow → Wrist).'
+          shapeTex: '\\mathbf{F}_{s} \\in \\mathbb{R}^{BT \\times J \\times d} \\rightarrow \\mathbb{R}^{BT \\times J \\times d}',
+          formulaTex: '\\mathrm{GCN}(\\mathbf{F}^{(i)}) = \\sigma\\!\\left(\\mathbf{F}^{(i)} + \\mathrm{Norm}\\!\\left(\\tilde{\\mathbf{D}}^{-\\frac{1}{2}}\\tilde{\\mathbf{A}}\\tilde{\\mathbf{D}}^{-\\frac{1}{2}}\\mathbf{F}^{(i)}\\mathbf{W}_1 + \\mathbf{F}^{(i)}\\mathbf{W}_2\\right)\\right)',
+          insight: 'Injects strong local kinematic inductive bias between anatomically connected joints (e.g., Shoulder → Elbow → Wrist), with self-connections Ã = A + I_N.'
         },
         t_gf: {
           badge: 'GCNFormer Stream · Temporal',
           badgeStyle: 'background:#CCFBF1; color:#0F766E;',
           title: 'Temporal GCNFormer (Dynamic K-NN)',
-          role: 'Builds a dynamic temporal graph per joint by connecting each frame to its K=2 most similar frames in learned feature space.',
-          shape: 'F_T ∈ ℝ^(BJ × T × d) → F_GF ∈ ℝ^(BJ × T × d)',
-          formula: 'Sim(F_T^(ti), F_T^(tj)) = (F_T^(ti))^T F_T^(tj)  →  Top-K (K=2)',
-          insight: 'Learns data-driven local temporal neighborhoods that naturally converge to adjacent-frame diagonals in deeper layers.'
+          role: 'Builds a dynamic temporal graph per joint using inner-product feature similarity across the T frames, selecting top K neighbors.',
+          shapeTex: '\\mathbf{F}_{T} \\in \\mathbb{R}^{BJ \\times T \\times d} \\rightarrow \\mathbf{F}_{\\mathrm{GF}} \\in \\mathbb{R}^{BJ \\times T \\times d}',
+          formulaTex: '\\mathrm{Sim}(\\mathbf{F}_{t_i}, \\mathbf{F}_{t_j}) = (\\mathbf{F}_{t_i})^{\\top}\\mathbf{F}_{t_j}, \\quad \\mathcal{N}(t) = \\mathrm{TopK}_{t_j}\\, \\mathrm{Sim}(t, t_j)\\ (K=2)',
+          insight: 'Code-level detail: similarity is computed by matrix self-product, so frame t itself sits on the diagonal and typically ranks first in Top-K. Thus K=2 selects the current frame plus its single most similar frame — explaining why the adjacency converges to a crisp main diagonal (Fig. 6).'
         },
         fusion: {
           badge: 'Adaptive Fusion',
           badgeStyle: 'background:#EEF2FF; color:#4F46E5;',
           title: 'Adaptive Dual-Stream Fusion',
-          role: 'Dynamically weights and aggregates the complementary Transformer (global) and GCNFormer (local) representations at every block.',
-          shape: '[F_TF, F_GF] → F^(i) ∈ ℝ^(T × J × d)',
-          formula: 'F^(i) = α_TF ⊙ F_TF + α_GF ⊙ F_GF\n[α_TF, α_GF] = softmax(W · Concat(F_TF, F_GF))',
-          insight: 'Allows each joint and frame to adaptively balance global context vs. local skeletal precision.'
+          role: 'Dynamically weights and aggregates the complementary Transformer (global) and GCNFormer (local) features of the previous block.',
+          shapeTex: '[\\mathbf{F}_{\\mathrm{TF}}^{(i-1)}, \\mathbf{F}_{\\mathrm{GF}}^{(i-1)}] \\rightarrow \\mathbf{F}^{(i)} \\in \\mathbb{R}^{T \\times J \\times d}',
+          formulaTex: '\\mathbf{F}^{(i)} = \\alpha_{\\mathrm{TF}}^{(i)} \\circ \\mathbf{F}_{\\mathrm{TF}}^{(i-1)} + \\alpha_{\\mathrm{GF}}^{(i)} \\circ \\mathbf{F}_{\\mathrm{GF}}^{(i-1)} \\\\ [\\alpha_{\\mathrm{TF}}^{(i)}, \\alpha_{\\mathrm{GF}}^{(i)}] = \\mathrm{softmax}\\!\\left(\\mathbf{W} \\cdot \\mathrm{Concat}(\\mathbf{F}_{\\mathrm{TF}}^{(i-1)}, \\mathbf{F}_{\\mathrm{GF}}^{(i-1)})\\right)',
+          insight: 'Code-level detail: W projects 2d → 2, so each (frame, joint) token gets one shared weight pair α <sub>TF</sub> and α <sub>GF</sub> across all channels, initialized at bias 0.5 to start from equal 50/50 fusion.'
         },
         head: {
           badge: 'Output Head',
           badgeStyle: 'background:#FEF9C3; color:#854D0E;',
           title: 'Motion Semantic & 3D Regression Head',
-          role: 'Projects final block features to a 512-dim motion semantic space with Tanh activation, then regresses 3D coordinates for all T frames.',
-          shape: 'ℝ^(T × J × d) → ℝ^(T × J × 512) → P̂ ∈ ℝ^(T × J × 3)',
-          formula: 'M = tanh(Linear(F^(N))),   P̂ = RegressionHead(M)',
-          insight: 'Predicts the entire 3D sequence in one forward pass, avoiding redundant center-frame sliding window inference.'
+          role: 'Normalizes final block features, projects to a 512-dim motion semantic space with Tanh, and regresses 3D coordinates for all T frames.',
+          shapeTex: '\\mathbb{R}^{T \\times J \\times d} \\rightarrow \\mathbb{R}^{T \\times J \\times 512} \\rightarrow \\hat{\\mathbf{P}} \\in \\mathbb{R}^{T \\times J \\times 3}',
+          formulaTex: '\\mathbf{M} = \\tanh\\!\\left(\\mathrm{Linear}(\\mathrm{LayerNorm}(\\mathbf{F}^{(N)}))\\right), \\quad \\hat{\\mathbf{P}} = \\mathrm{Head}(\\mathbf{M})',
+          insight: 'Predicts the entire 3D sequence in one forward pass, avoiding redundant center-frame sliding window inference. (Official code applies a final LayerNorm before rep_logit.)'
         }
       };
+
+      const residualTex = '\\mathbf{x} \\leftarrow \\mathbf{x} + \\mathrm{DropPath}\\!\\left(\\boldsymbol{\\gamma}_1 \\odot \\mathrm{Mixer}(\\mathrm{LN}(\\mathbf{x}))\\right)';
+
+      function renderKatexInto(el, tex, displayMode) {
+        if (!el) return;
+        if (window.katex) {
+          try {
+            window.katex.render(tex, el, { displayMode: !!displayMode, throwOnError: false, strict: 'ignore' });
+            return;
+          } catch (e) { }
+        }
+        el.textContent = tex;
+      }
 
       const inspectorEl = document.getElementById('archInspector');
       function renderInspector(nodeKey) {
@@ -2156,17 +2422,25 @@
           <p style="font-size:0.9rem; color:var(--text-secondary);">${d.role}</p>
           <div class="inspector-section">
             <div class="inspector-label">Tensor Shape Transformation</div>
-            <span class="shape-pill">${d.shape}</span>
+            <div class="shape-pill" id="inspectorShape"></div>
           </div>
           <div class="inspector-section">
             <div class="inspector-label">Mathematical Formulation</div>
-            <div class="formula-box">${d.formula.replace(/\n/g, '<br>')}</div>
+            <div class="formula-box katex-formula" id="inspectorFormula"></div>
+          </div>
+          <div class="inspector-section">
+            <div class="inspector-label">MetaFormer Residual (Official Code)</div>
+            <div class="formula-box katex-formula katex-formula-sm" id="inspectorResidual"></div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin:6px 0 0;">γ is a per-channel LayerScale vector initialized to 10⁻⁵ (omitted from paper Fig. 2b/c), stabilizing deep 16-layer training.</p>
           </div>
           <div class="inspector-section">
             <div class="inspector-label">Key Insight</div>
             <p style="font-size:0.86rem; color:var(--text-primary);">${d.insight}</p>
           </div>
         `;
+        renderKatexInto(document.getElementById('inspectorShape'), d.shapeTex, false);
+        renderKatexInto(document.getElementById('inspectorFormula'), d.formulaTex, true);
+        renderKatexInto(document.getElementById('inspectorResidual'), residualTex, false);
       }
 
       document.querySelectorAll('.arch-node').forEach(node => {
@@ -2177,6 +2451,8 @@
         });
       });
       renderInspector('s_tf');
+      renderKatexInto(document.getElementById('lossFormulaMain'), 'L = L_{\mathrm{3D}} + \lambda_{\Delta \mathbf{P}} L_{\Delta \mathbf{P}}', true);
+      renderKatexInto(document.getElementById('lossFormulaFull'), 'L_{\mathrm{code}} = L_{\mathrm{3D}} + 0.5\, L_{\mathrm{scale}} + 20\, L_{\Delta P}', true);
 
       // Toggle SVG Flow Animation
       let flowActive = true;
@@ -2574,6 +2850,150 @@
           document.getElementById('bench-' + key).classList.add('active');
         });
       });
+
+
+      /* ----------------------------------------------------------------------
+         6B. SEQ2SEQ VS CENTER-FRAME INFERENCE EFFICIENCY EXPLAINER
+         Values taken directly from Paper Table 2 (Human3.6M).
+         ---------------------------------------------------------------------- */
+      (function initSeq2SeqExplainer() {
+        const TARGET = 243;
+        const ceModels = {
+          mhformer: { label: 'MHFormer (CVPR\'22)', t: 351, winG: 7.0, macPerFrameM: 7096 },
+          pstmo: { label: 'P-STMO (ECCV\'22)', t: 243, winG: 0.7, macPerFrameM: 740 },
+          poseformerv2: { label: 'PoseFormerV2 (CVPR\'23)', t: 243, winG: 0.5, macPerFrameM: 528 }
+        };
+        const ours = { label: 'MotionAGFormer-B', t: 243, winG: 48.3, macPerFrameM: 198 };
+
+        const ceOutTrack = document.getElementById('ceOutputTrack');
+        const oursOutTrack = document.getElementById('oursOutputTrack');
+        const ceInputLanes = document.getElementById('ceInputLanes');
+        const oursInputLanes = document.getElementById('oursInputLanes');
+        const ceCells = [];
+        const oursCells = [];
+
+        for (let i = 0; i < TARGET; i++) {
+          const a = document.createElement('div');
+          a.className = 'seq-out-cell';
+          ceOutTrack.appendChild(a);
+          ceCells.push(a);
+
+          const b = document.createElement('div');
+          b.className = 'seq-out-cell';
+          oursOutTrack.appendChild(b);
+          oursCells.push(b);
+        }
+
+        ceInputLanes.innerHTML = '<div class="seq-window-band" id="ceWindowBand"></div><div class="seq-center-marker" id="ceCenterMarker"></div>';
+        oursInputLanes.innerHTML = '<div class="seq-window-band ours" id="oursWindowBand"></div>';
+
+        let currentKey = 'mhformer';
+        let progress = 0;
+        let playing = true;
+        let speed = 2;
+        let lastTs = null;
+        let inViewport = true;
+
+        function fmtG(g) {
+          return g >= 1000 ? (g / 1000).toFixed(2) + ' T' : (g % 1 === 0 ? g.toFixed(0) : g.toFixed(1)) + ' G';
+        }
+
+        function updateStaticStats() {
+          const m = ceModels[currentKey];
+          document.getElementById('ceTitle').textContent = `${m.label} · CE ✓`;
+          document.getElementById('ceMeta').textContent = `Window T=${m.t} · One pass = ${m.winG} G MACs → emits 1 frame · ${m.macPerFrameM.toLocaleString()} M MACs / emitted frame`;
+
+          const totalCeG = TARGET * m.winG;
+          const ratio = m.macPerFrameM / ours.macPerFrameM;
+
+          document.getElementById('cePassesStat').textContent = `${TARGET} passes`;
+          document.getElementById('oursPassesStat').textContent = `vs. Ours: 1 pass (${TARGET} frames)`;
+          document.getElementById('ceTotalStat').textContent = fmtG(totalCeG);
+          document.getElementById('oursTotalStat').textContent = `vs. Ours: ${ours.winG} G`;
+          document.getElementById('ceRatioStat').textContent = `${ratio.toFixed(1)}×`;
+        }
+
+        function renderFrame() {
+          const m = ceModels[currentKey];
+          const ceDone = Math.min(TARGET, Math.floor(progress));
+          const oursDone = progress > 0 ? TARGET : 0;
+          const oursBandProgress = Math.min(1, progress / 22);
+
+          for (let i = 0; i < TARGET; i++) {
+            if (i < ceDone) ceCells[i].classList.add('filled-ce');
+            else ceCells[i].classList.remove('filled-ce');
+
+            if (i < oursDone) oursCells[i].classList.add('filled-ours');
+            else oursCells[i].classList.remove('filled-ours');
+          }
+
+          const frac = (progress % TARGET) / TARGET;
+          const markerPos = 3 + frac * 94;
+          document.getElementById('ceCenterMarker').style.left = markerPos + '%';
+          const bandHalf = Math.min(48, (Math.min(m.t, TARGET * 1.4) / TARGET) * 50);
+          const bandEl = document.getElementById('ceWindowBand');
+          bandEl.style.left = Math.max(0, Math.min(100 - bandHalf * 2, markerPos - bandHalf)) + '%';
+          bandEl.style.width = (bandHalf * 2) + '%';
+
+          const oursBand = document.getElementById('oursWindowBand');
+          oursBand.style.width = (oursBandProgress * 100) + '%';
+
+          document.getElementById('ceProgressFill').style.width = (ceDone / TARGET * 100) + '%';
+          document.getElementById('oursProgressFill').style.width = (oursDone / TARGET * 100) + '%';
+          document.getElementById('seqProgressLabel').textContent =
+            `Center-only: ${ceDone}/${TARGET} · Ours: ${oursDone}/${TARGET} (already complete)`;
+        }
+
+        function tick(ts) {
+          if (playing && inViewport) {
+            if (lastTs === null) lastTs = ts;
+            const dt = Math.min(64, ts - lastTs) / 1000;
+            lastTs = ts;
+            progress += dt * 42 * speed;
+            if (progress >= TARGET + 85) progress = 0;
+            renderFrame();
+          } else {
+            lastTs = ts;
+          }
+          requestAnimationFrame(tick);
+        }
+
+        document.querySelectorAll('[data-ce-model]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-ce-model]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentKey = btn.getAttribute('data-ce-model');
+            progress = 0;
+            updateStaticStats();
+            renderFrame();
+          });
+        });
+
+        document.getElementById('seqPlayBtn').addEventListener('click', function () {
+          playing = !playing;
+          this.textContent = playing ? 'Pause Animation' : 'Play Animation';
+        });
+        document.getElementById('seqRestartBtn').addEventListener('click', () => {
+          progress = 0;
+          playing = true;
+          document.getElementById('seqPlayBtn').textContent = 'Pause Animation';
+          renderFrame();
+        });
+        document.getElementById('seqSpeedSelect').addEventListener('change', function () {
+          speed = parseFloat(this.value);
+        });
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { inViewport = e.isIntersecting; });
+          }, { threshold: 0.05 });
+          io.observe(document.getElementById('seq2seqLab'));
+        }
+
+        updateStaticStats();
+        renderFrame();
+        requestAnimationFrame(tick);
+      })();
 
       /* ----------------------------------------------------------------------
          7. BIBTEX COPY TO CLIPBOARD (IFRAME-SAFE)

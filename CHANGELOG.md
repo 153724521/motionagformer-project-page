@@ -22,3 +22,20 @@ Each iteration is committed and pushed to `main` (deployed via GitHub Pages) aft
 - Fixed extra space before the colon in the hero title (`MotionAGFormer:`).
 - Removed template boilerplate `Typography set in standard Google Sans .` from the footer.
 - Scoped two `min-width: 0` overflow containment rules around `#demo-video` and `#playground` containers (without touching their internal DOM or scripts) so existing placeholder wrappers cannot cause horizontal page overflow on mobile.
+
+## [2026-12-26] - Batch 2: Local KaTeX Typesetting & Seq2Seq Efficiency Explainer
+
+### Added
+- Vendored KaTeX 0.19.2 locally under `vendor/katex/` (CSS, JS, and WOFF2 fonts, ~545 KB total, MIT license) so mathematical equations render offline and behind GitHub Pages without external CDN dependencies.
+- Added MetaFormer residual block formula with official-code LayerScale (`γ` initialized to `10⁻⁵`) in the architecture inspector panel.
+- Added an interactive **"Why MACs Alone Is Misleading"** animated explainer at the bottom of `#method`:
+  - Compares center-frame-only inference (`CE = ✓`) vs. MotionAGFormer-B's sequence-to-sequence lifting (`CE = ✗`) using exact Paper Table 2 values.
+  - Switchable baselines (`MHFormer`, `P-STMO`, `PoseFormerV2`) with live pass count, cumulative compute per 243 emitted frames, and per-frame MACs ratio (e.g., `35.8×` for MHFormer, `2.7×` for PoseFormerV2).
+  - Play/Pause, Replay, and speed controls, with automatic pause when scrolled out of viewport (`IntersectionObserver`).
+
+### Fixed
+- Corrected Adaptive Fusion formula to use `(i-1)` layer features (`F_TF^{(i-1)}`, `F_GF^{(i-1)}`) per Paper Eq. 8–9; previously displayed `(i)` on all terms.
+- Documented official-code details in inspector insights: per-token scalar pair `(α_TF, α_GF)` from `Linear(2d, 2)` initialized at 0.5, `K=2` Top-K self-similarity including frame `t` itself on the diagonal, and final `LayerNorm` before `rep_logit`.
+- Fixed residual vector symbol in inspector formula (was `\mathbf{0}` glyph in preview, replaced with proper `\mathbf{x}`).
+- Fixed loss & training setup card to render formulas via KaTeX and note paper-vs-code hyperparameter differences (`λ_ΔP = 20.0`, `λ_scale = 0.5`, 90 epochs in paper text vs 60 in official yaml).
+- Fixed CSS Grid intrinsic min-width blowout (`minmax(0, 1fr)`) in new explainer and `#architecture` / `#method` grids so mobile viewports (`390`, `768`, `1024` px) have zero horizontal overflow.
