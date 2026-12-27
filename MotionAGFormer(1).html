@@ -1,0 +1,122 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MotionAGFormer · Pose Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1017;color:#eef5ff;font:14px system-ui}main{width:min(1340px,94%);margin:auto}header,nav,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid #28313e}b{font-size:19px}i,output,a{color:#66e7ce}a{text-decoration:none}small,p,footer{color:#9baebe;line-height:1.7}nav{margin:24px 0}h1{font-size:clamp(22px,3vw,36px);margin:0;letter-spacing:-1px}.push{margin-left:auto}button,select,label.file{background:#1b2735;color:#dae6f2;border:1px solid #344353;border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer}button:hover,label.file:hover{border-color:#66e7ce}#play,.file.primary{background:#6eedd4;color:#0c2526;font-weight:650}section,aside,.bar{border:1px solid #293747;border-radius:16px;background:#111b26;overflow:hidden}article{display:grid;grid-template-columns:1fr 275px;gap:14px}section{position:relative;background:radial-gradient(ellipse at 50% 60%,#203748,#0e1621 74%)}canvas{display:block;width:100%;height:clamp(435px,57vh,690px);touch-action:none;cursor:grab}aside{padding:20px}aside select{width:100%;margin:8px 0 18px}aside p{border-top:1px solid #2c3b4b;padding-top:16px}.over{position:absolute;top:17px;left:17px;right:17px;pointer-events:none}.over button{pointer-events:auto}#mini{position:absolute;left:14px;bottom:14px;width:24%;background:#09131cbb;border-radius:10px;pointer-events:none}video{display:block;width:100%;max-height:190px}#flat{position:absolute;inset:0;height:100%}#coords{font:13px monospace;line-height:2}input{accent-color:#6eedd4}.bar{padding:16px;margin-top:14px}#time{flex:1;min-width:110px}footer{margin:15px 0}#status{color:#ffca88}#count{font:13px monospace} @media(max-width:800px){article{grid-template-columns:1fr}aside{padding:14px}#mini{width:29%}.push{margin-left:0}}
+html{scroll-behavior:smooth}body{background:#fafbf9;color:#161e2c;font-family:Arial,'PingFang SC',system-ui}main{width:min(1160px,93%)}header{border-color:#dce0e6;padding:18px 0;gap:22px}header a,header i,a{color:#184bca}header b{letter-spacing:-.8px}small,p,footer{color:#59677c}header small{font-size:12px}.intro{text-align:center;padding:54px 0 26px}.intro h1{font-size:clamp(36px,8vw,100px);letter-spacing:-.072em;line-height:1.1;margin:14px 0}.intro h1 span,em{color:#255ce2;font-style:normal}.eyebrow{font:600 11px monospace;letter-spacing:2px;color:#265cd9}.subtitle{font-size:clamp(16px,2vw,24px);font-weight:500;letter-spacing:-.6px}.intro p{margin:12px 0 24px}.intro a{display:inline-block;background:#182435;color:white;padding:12px 21px;border-radius:30px}.intro a+a{background:#e7edfd;color:#164ec4;margin-left:8px}.film{border-radius:22px;overflow:hidden;background:linear-gradient(150deg,#eef2fd,#e3ebff 55%,#f2f3fa);padding:20px 24px}.film canvas{height:clamp(216px,23vw,310px);cursor:ew-resize}.film button,aside button{background:white;color:#184bca;border:0;border-radius:24px}.film input{flex:1;accent-color:#255ce2;min-width:65px}.film small{font:12px monospace}.caption{font-size:14px;text-align:center;margin:15px auto;max-width:650px}h2{font-size:clamp(26px,4vw,44px);margin:12px 0;letter-spacing:-1.6px}.block{margin:76px 0 24px}.block p{font-size:16px;max-width:740px}nav{margin:16px 0}#status{color:#9e4b13}nav label.file{background:#e8eefb;color:#1f4cae;border:none}nav label.primary,#play{background:#255ce2;color:white}section,aside,.bar{background:#111b2c;color:white;border:0}section{background:radial-gradient(ellipse at 50% 58%,#263c59,#0c1424 77%)}article{grid-template-columns:minmax(0,1fr) 266px;gap:10px}article small,aside p{color:#b7c6db}aside small{font-size:13px}#coords{display:block;white-space:pre-wrap}#mini{width:26%;background:#0a1223d9}#mini:not([hidden]) video:not([src]){height:146px}#mini video{max-height:none}#projection{position:absolute;top:6px;left:8px;font:10px monospace;color:#cbd8ef}.bar{margin:10px 0}footer{padding-bottom:28px;border-bottom:1px solid #dce0e6}.method{display:grid;grid-template-columns:1fr 1.25fr;gap:6%;align-items:center;margin:60px 0}.method canvas{height:340px;background:#ecf1fc;border-radius:20px;cursor:default}.method button{background:transparent;color:#293957;border:1px solid #ced6e4;margin:4px 2px}.method button.active{background:#245ae0;color:white}.method p{min-height:92px;font-size:16px}.end{padding:25px 0 54px;border-top:1px solid #dce0e6}button:hover,.intro a:hover,label:hover{filter:brightness(.91)}@media(max-width:800px){article,.method{grid-template-columns:1fr}.intro{padding:32px 0 22px}.film{padding:14px}.film small{font-size:10px}header{gap:12px}header small{display:none}header b{margin-right:auto;font-size:16px}#mini{width:27%}#mini:not([hidden]) video:not([src]){height:95px}.method{gap:10px}.block{margin-top:48px}.bar{gap:6px}.bar button,.bar select{padding:8px}.over{gap:6px}.over button{padding:7px}#time{min-width:70px}.film .row{gap:6px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style><main>
+<header><b><i>◈</i> MotionAGFormer</b><small>WACV 2024　/　课程复现</small><a class=push href="https://openaccess.thecvf.com/content/WACV2024/papers/Mehraban_MotionAGFormer_Enhancing_3D_Human_Pose_Estimation_With_a_Transformer-GCNFormer_Network_WACV_2024_paper.pdf">论文 ↗</a><a href="https://github.com/TaatiTeam/MotionAGFormer">官方代码 ↗</a><a href="#lab">演示 ↓</a></header>
+<div class=intro><div class=eyebrow>WACV 2024　 /　 3D HUMAN POSE ESTIMATION</div>
+<h1>Motion<span>AG</span>Former</h1>
+<div class=subtitle>Enhancing 3D Human Pose Estimation with a Transformer-GCNFormer Network</div>
+<p>Soroush Mehraban　 ·　 Vida Adeli　 ·　 Babak Taati</p>
+<a href="#lab">进入 Playground　↓</a><a href="#method">理解模型</a></div>
+<div class=film><div class=row><small>01　/　MOTION STUDY</small><small class=push>跑步周期 · 合成示意</small></div><canvas id=reel aria-label="跑步动作分解，左右拖动切换时刻"></canvas>
+<div class=row><button id=freeze>暂停</button><input id=scrub type=range min=0 max=47 value=0 aria-label="跑步周期"><small id=phase></small></div></div>
+<p class=caption>同一个跑步周期，按时间依次展开。拖动进度条，观察手腕和脚踝如何交替摆动。</p>
+<div id=lab class=block><div class=eyebrow>02　/　INTERACTIVE PLAYGROUND</div><h2>从二维关节，看见三维动作。</h2><p>先看左下角的正面投影，再把主视图转到侧面。正面看起来几乎重叠的手腕和肩膀，在深度方向上可能相距很远。</p></div>
+<nav><span id=status>合成动作演示 · 可导入模型结果</span><label class="file primary push">导入姿态 JSON<input hidden type=file id=dataFile accept=".json"></label><label class=file>关联视频<input hidden type=file id=movie accept="video/*"></label></nav>
+<article><section><canvas id=stage></canvas><div class="row over"><small>3D　/　17 JOINTS</small><button class=push id=front>正面</button><button id=side>侧面</button><button id=reset>复位</button></div><div id=mini><span id=projection>2D</span><video muted playsinline id=vid></video><canvas id=flat></canvas></div></section>
+<aside><small>01　动作序列</small><select id=clip><option>原地跑 · 模拟</option><option>深蹲 · 模拟</option><option>开合跳 · 模拟</option></select>
+<small>02　观察关节</small><select id=joint></select><output id=coords></output><p><label><input id=trail type=checkbox checked> 显示最近一秒轨迹</label></p>
+<small>03　对照结果</small><select id=variant><option>仅显示基准</option></select><div id=delta></div><p id=note>导入含 variants 的数据，可用橙色骨架叠加遮挡、噪声或其他模型的实际输出。</p></aside></article>
+<div class="row bar"><button id=play>暂停</button><button aria-label="上一帧" id=prev>‹</button><button aria-label="下一帧" id=next>›</button><input type=range id=time min=0 value=0><span id=count></span><select id=speed><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option></select></div>
+<footer>拖动旋转　·　滚轮缩放　·　点击关节　·　空格播放　·　方向键逐帧 <span class=push>数据仅在当前浏览器内处理</span></footer><div class=method id=method><div><div class=eyebrow>03　/　HOW IT WORKS</div><h2>手腕的位置，<br>还和哪里有关？</h2><div id=tabs><button class=active>局部连接</button><button>全局关联</button><button>自适应融合</button></div><p id=explain></p><small>以右腕为例的空间关系示意，连线不代表实测注意力权重。模型还会沿时间维度建立关联。</small></div><canvas id=graph></canvas></div>
+<div class="row end"><small>MotionAGFormer　/　非官方课程项目　·　内置动作由程序生成</small><a class=push href="https://arxiv.org/abs/2310.16288">原文与引用 ↗</a><a href="#">返回顶部 ↑</a></div></main>
+<script>
+const $=s=>document.getElementById(s),names='骨盆 右髋 右膝 右踝 左髋 左膝 左踝 脊柱 胸部 颈部 头部 左肩 左肘 左腕 右肩 右肘 右腕'.split(' '),boneParent=[0,0,1,2,0,4,5,0,7,8,9,8,11,12,8,14,15],{sin,cos,PI}=Math
+names.forEach((n,i)=>joint.add(new Option(n,i)));joint.value=16
+let yaw=.62,pitch=.18,scale=1,t=0,run=true,custom,D,points=[],drag,unit=1,last=performance.now()
+function sample(k,f){
+ let a=f*PI/24,q=(1-cos(a))/2,h=k===1?1.1*q:0,p=[[0,0,0]]
+ for(let s of [-1,1]){
+ let x=s*.135,b=k===0?.77*s*sin(a):h,r=k===0?b-.6*(1-s*cos(a)):-h,w=k===2?.55*q:0
+ p.push([x,0,0],[x+s*.43*sin(w),-.43*cos(b)*cos(w),.43*sin(b)],[x+s*.86*sin(w),-.43*(cos(b)+cos(r))*cos(w),.43*(sin(b)+sin(r))])}
+ for(let y of [.24,.49,.61,.76])p.push([0,y*cos(h*.45),y*sin(h*.45)])
+ for(let s of [1,-1]){
+ let x=s*.215,b=k===0?-.72*s*sin(a):k===1?q*1.6:0,r=b+(k===0?1.22:.12),w=k===2?2.86*q:.12
+ let u=[x,p[8][1],p[8][2]],v=[x+s*.31*sin(w),u[1]-.31*cos(w)*cos(b),u[2]+.31*sin(b)]
+ p.push(u,v,[v[0]+s*.28*sin(w),v[1]-.28*cos(w)*cos(r),v[2]+.28*sin(r)])}return p}
+function load(){
+ D=clip.selectedIndex===3?custom:{fps:30,frames:Array.from({length:192},(_,i)=>sample(clip.selectedIndex,i))}
+ unit=Math.max(...D.frames.slice(0,120).flatMap(p=>p.map(j=>Math.hypot(...j))))||1
+ time.max=D.frames.length-1;t=0;variant.length=1;Object.keys(D.variants||{}).forEach(n=>variant.add(new Option(n,n)))
+ $('status').textContent=D===custom?'已导入 · '+D.fps+' fps':'合成动作演示 · 可导入模型结果'
+ mini.hidden=false;vid.pause();if(vid.src)URL.revokeObjectURL(vid.src);vid.removeAttribute('src')
+}
+function context(c){let w=c.clientWidth,h=c.clientHeight;if(c.width!==w*2||c.height!==h*2){c.width=w*2;c.height=h*2}let g=c.getContext('2d');g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,w,h);return g}
+function line(g,a,b,color,size){g.strokeStyle=color;g.lineWidth=size;g.lineCap='round';g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
+function dot(g,a,r,c){g.fillStyle=c;g.beginPath();g.arc(...a,r,0,2*PI);g.fill()}
+function draw(now){
+ let dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now
+ if(run)t=(t+dt*D.fps*(parseFloat(speed.value)||1))%D.frames.length
+ if(!Number.isFinite(t)||t<0||t>=D.frames.length)t=0;let f=Math.floor(t),p=D.frames[f],j=+joint.value,g=context(stage),w=stage.clientWidth,h=stage.clientHeight,m=Math.min(w*.41,h*.39)*scale
+ function proj([x,y,z]){let d=(z*cos(yaw)-x*sin(yaw))/unit,b=y/unit,R=m/(1-.13*(d*cos(pitch)+b*sin(pitch)));return [w/2+R*(x*cos(yaw)+z*sin(yaw))/unit,h*.51-R*(b*cos(pitch)-d*sin(pitch))]}
+ let floor=(x,z)=>proj([x*unit,-unit,z*unit])
+ for(let n=-10;n<=10;n++){let a=n/5;line(g,floor(a,-2),floor(a,2),'#314556',.8);line(g,floor(-2,a),floor(2,a),'#314556',.8)}
+ if(trail.checked)for(let i=Math.max(1,f-Math.round(D.fps));i<=f;i++)line(g,proj(D.frames[i-1][j]),proj(D.frames[i][j]),'#ffcf79',2)
+ function skeleton(P,color,r){let a=P.map(proj);a.forEach((v,i)=>{if(i)line(g,v,a[boneParent[i]],color,r)});a.forEach(v=>{dot(g,v,r+2,color);dot(g,v,r*.65,'#112639')});return a}
+ points=skeleton(p,'#6fe7d5',5);let other=variant.selectedIndex?D.variants[variant.value][f]:null
+ if(other)skeleton(other,'#ff9264cc',3)
+ dot(g,points[j],12,'#ffca8844');dot(g,points[j],6,'#ffca88');g.fillStyle='#ffe2aa';g.fillText(names[j],points[j][0]+15,points[j][1])
+ coords.textContent=p[j].map((x,i)=>'XYZ'[i]+' '+x.toFixed(3)).join('  ')
+ delta.textContent=other?'关节位移 '+Math.hypot(...p[j].map((x,i)=>x-other[j][i])).toFixed(4)+'（相对基准）':''
+ time.value=f;count.textContent=(f+1)+' / '+D.frames.length
+ if(!vid.hasAttribute('src')){
+ let a=context(flat),u=Math.min(flat.clientWidth*.44,flat.clientHeight*.4)/unit,B=p.map(([x,y])=>[flat.clientWidth/2+x*u,flat.clientHeight*.54-y*u])
+ B.forEach((v,i)=>{line(a,v,B[boneParent[i]],'#93caff',1.7);dot(a,v,i===j?4:2,i===j?'#ffce75':'#b9e9ff')})
+ }
+ if(vid.hasAttribute('src')&&vid.readyState>=1){
+ vid.playbackRate=(parseFloat(speed.value)||1)
+ if(!vid.seeking&&Math.abs(vid.currentTime-t/D.fps)>(run?.085:.001))vid.currentTime=t/D.fps
+ if(run&&vid.paused&&!vid.ended)vid.play().catch(()=>{});if(!run)vid.pause()
+ let c=context(flat);if(D.pose2d)D.pose2d[f].forEach(([x,y])=>dot(c,[x*flat.clientWidth/vid.videoWidth,y*flat.clientHeight/vid.videoHeight],2,'#6effcf'))}
+ requestAnimationFrame(draw)}
+function toggle(b){run=b;play.textContent=b?'暂停':'播放'}
+play.onclick=()=>toggle(!run);time.oninput=()=>{toggle(false);t=+time.value}
+function step(d){toggle(false);t=Math.max(0,Math.min(+time.max,Math.floor(t)+d))}
+prev.onclick=()=>step(-1);next.onclick=()=>step(1)
+onkeydown=e=>{if(e.target.tagName==='SELECT')return;if([' ','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.key===' '?toggle(!run):step(e.key==='ArrowLeft'?-1:1)}}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
+stage.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.01;pitch=Math.max(-1.5,Math.min(1.5,drag[3]+(e.clientY-drag[1])*.01))}}
+stage.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){let ds=points.map(([x,y])=>Math.hypot(x-e.offsetX,y-e.offsetY)),v=Math.min(...ds);if(v<19)joint.value=ds.indexOf(v)}drag=null}
+stage.onpointercancel=()=>drag=null
+stage.onwheel=e=>{e.preventDefault();scale=Math.max(.5,Math.min(3,scale*Math.exp(-e.deltaY*.001)))}
+front.onclick=()=>yaw=pitch=0;side.onclick=()=>{yaw=PI/2;pitch=0};reset.onclick=()=>{yaw=.62;pitch=.18;scale=1}
+clip.onchange=load
+dataFile.onchange=async()=>{try{let d=JSON.parse(await dataFile.files[0].text()),n=d.frames.length
+ function check(a,k=3){if(!Array.isArray(a)||a.length!==n)throw Error();return a.map(x=>{let p=x.joints||x;if(p.length!==17||!p.every(v=>Array.isArray(v)&&v.length>=k&&v.every(Number.isFinite)))throw Error();return p.map(v=>v.slice(0,k))})}
+ if(!n||!Number.isFinite(d.fps)||d.fps<=0)throw Error();d.frames=check(d.frames);if(d.pose2d)d.pose2d=check(d.pose2d,2);for(let key of Object.keys(d.variants||{}))d.variants[key]=check(d.variants[key])
+ custom=d;clip.length=3;clip.add(new Option(dataFile.files[0].name));clip.selectedIndex=3;load()}catch{alert('请检查 fps、帧数和每帧 17 个关节的坐标')}dataFile.value=''}
+movie.onchange=()=>{if(!custom||D!==custom){alert('请先导入对应的姿态 JSON');movie.value='';return}if(vid.src)URL.revokeObjectURL(vid.src);vid.src=URL.createObjectURL(movie.files[0]);mini.hidden=false;movie.value=''}
+let moving=!matchMedia('(prefers-reduced-motion: reduce)').matches,clock=0,stamp=performance.now(),mode=0
+function motion(b){moving=b;freeze.textContent=b?'暂停':'播放'}
+motion(moving);if(!moving)toggle(false)
+freeze.onclick=()=>motion(!moving)
+scrub.oninput=()=>{motion(false);clock=+scrub.value}
+reel.onpointerdown=e=>{reel.setPointerCapture(e.pointerId);motion(false);seek(e)}
+function seek(e){clock=47*Math.min(1,Math.max(0,e.offsetX/reel.clientWidth))}
+reel.onpointermove=e=>{if(reel.hasPointerCapture(e.pointerId))seek(e)}
+const descriptions=['GCNFormer 利用相邻关节之间的联系。沿着右腕向上看，肘部的位置约束着前臂的朝向。','Transformer 让右腕与远处的关节建立联系。跑步时，对侧腿的摆动也能提供动作线索。','两个分支分别提取特征，网络学习如何为它们分配权重，融合局部结构与全局动作信息。']
+function choose(i){mode=i;explain.textContent=descriptions[i];Array.from(tabs.children).forEach((el,k)=>el.classList.toggle('active',k===i))}
+Array.from(tabs.children).forEach((el,i)=>el.onclick=()=>choose(i));choose(0)
+function animate(ms){
+ if(moving)clock=(clock+Math.min(80,ms-stamp)*.013)%48;stamp=ms;scrub.value=Math.floor(clock);phase.textContent=String(Math.floor(clock)+1).padStart(2,'0')+' / 48'
+ let g=context(reel),W=reel.clientWidth,H=reel.clientHeight,N=W<490?3:W<820?5:7,S=Math.min(H*.49,W/N*.72)
+ line(g,[0,H*.5+S*.88],[W,H*.5+S*.88],'#b9caec',1)
+ for(let i=0;i<N;i++){
+ let mid=i===(N-1)/2,X=W*(i+.5)/N,A=sample(0,clock+(i-(N-1)/2)*48/N),B=A.map(([x,y,z])=>[X+S*(.92*z+.35*x+.13*y),H*.5-S*y])
+ g.globalAlpha=mid?1:.38+.1*Math.min(i,N-i-1)
+ g.fillStyle='#5971ae33';g.beginPath();g.ellipse(X,H*.5+S*.88,S*.34,4,0,0,PI*2);g.fill()
+ for(let k of [4,5,6,11,12,13,7,8,9,10,1,2,3,14,15,16]){
+ let col=[4,5,6,11,12,13].includes(k)?'#7698ed':mid?'#1646cc':'#345dac'
+ line(g,B[boneParent[k]],B[k],col,S*([7,8].includes(k)?.145:.072));dot(g,B[k],S*(k===10?.102:.047),col)
+ if(k!==10)dot(g,B[k],S*.019,'#fff')}
+ if(mid)dot(g,B[16],S*.055,'#fc703b')
+ g.globalAlpha=1}
+ let c=context(graph),w=graph.clientWidth,Y=Math.min(w*.46,158),P=sample(2,10).map(([x,y])=>[w/2+x*Y,165-y*Y])
+ if(mode)P.forEach(v=>line(c,P[16],v,'#386be855',1.5))
+ P.forEach((v,i)=>line(c,v,P[boneParent[i]],'#7790bc',4))
+ if(mode!==1)line(c,P[16],P[15],'#fb733c',6)
+ P.forEach((v,i)=>dot(c,v,i===16?9:5,i===16?'#fa703a':'#2357cf'))
+ requestAnimationFrame(animate)}
+load();draw(performance.now());requestAnimationFrame(animate)
+</script></html>
+
