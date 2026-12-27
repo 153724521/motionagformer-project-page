@@ -1,0 +1,32 @@
+MotionAGFormer-B | Demonstration footage from Wikimedia Commons
+
+Each video and matching still is a separate adaptation. Keep these credits with the files. No endorsement is implied.
+The files under clips/ use the same edits and source terms as the matching videos, without the graphics or overlays.
+Edits to each demonstration include an excerpt, muted audio, reframing, 2D and 3D pose overlays, graphics and conversion to 25 fps. Times below are approximate source times. The original authors did not generate the pose estimates.
+
+01  jump (videos/jump.mp4, videos/jump.jpg, clips/jump.mp4)
+Source: Conditioning Drill 1- Power Jump, Army Combat Fitness Test
+https://commons.wikimedia.org/wiki/File:Conditioning_Drill_1-_Power_Jump.webm
+U.S. Army work marked public domain in the United States. Source mark refers to the original footage.
+45.20–50.12 s | 123 frames, 4.92 s
+
+02  wushu (videos/wushu.mp4, videos/wushu.jpg, clips/wushu.mp4)
+Source: Alex Chui Quan - drunken form, (C) 2014 TMDNE
+https://commons.wikimedia.org/wiki/File:Alex_Chui_Quan_-_drunken_form.webm
+Source and adaptation: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+35.10–44.30 s | 230 frames, 9.20 s
+
+03  golf (videos/golf.mp4, videos/golf.jpg, clips/golf.mp4)
+Source: Golf swing practice - Kanagawa - slow motion - 2023 June 13, Nesnad
+https://commons.wikimedia.org/wiki/File:Golf_swing_practice_-_Kanagawa_-_slow_motion_-_2023_June_13.webm
+Source: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+1.90–11.38 s | 237 frames, 9.48 s | Original slow motion retained
+
+04  flip (videos/flip.mp4, videos/flip.jpg, clips/flip.mp4)
+Source: Ground flip (1080p 120fps), PoseidonSports
+https://commons.wikimedia.org/wiki/File:Ground_flip_%281080p_120fps%29.webm
+Source and adaptation: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+0.75–4.05 s | 165 frames, 6.60 s | Half-speed playback

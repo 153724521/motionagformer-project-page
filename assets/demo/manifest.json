@@ -1,0 +1,142 @@
+{
+  "fps": 25,
+  "joints": [
+    "pelvis",
+    "rightHip",
+    "rightKnee",
+    "rightAnkle",
+    "leftHip",
+    "leftKnee",
+    "leftAnkle",
+    "spine",
+    "thorax",
+    "noseNeck",
+    "head",
+    "leftShoulder",
+    "leftElbow",
+    "leftWrist",
+    "rightShoulder",
+    "rightElbow",
+    "rightWrist"
+  ],
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      15,
+      16
+    ]
+  ],
+  "actions": [
+    {
+      "id": "jump",
+      "label": "纵跳",
+      "frames": 123,
+      "duration": 4.92,
+      "width": 1080,
+      "height": 1080,
+      "clip": "clips/jump.mp4",
+      "pose": "poses/jump.json",
+      "demo": "videos/jump.mp4",
+      "poster": "videos/jump.jpg"
+    },
+    {
+      "id": "wushu",
+      "label": "醉拳",
+      "frames": 230,
+      "duration": 9.2,
+      "width": 1512,
+      "height": 1080,
+      "clip": "clips/wushu.mp4",
+      "pose": "poses/wushu.json",
+      "demo": "videos/wushu.mp4",
+      "poster": "videos/wushu.jpg"
+    },
+    {
+      "id": "golf",
+      "label": "高尔夫",
+      "frames": 237,
+      "duration": 9.48,
+      "width": 784,
+      "height": 752,
+      "clip": "clips/golf.mp4",
+      "pose": "poses/golf.json",
+      "demo": "videos/golf.mp4",
+      "poster": "videos/golf.jpg"
+    },
+    {
+      "id": "flip",
+      "label": "空翻",
+      "frames": 165,
+      "duration": 6.6,
+      "width": 1140,
+      "height": 768,
+      "clip": "clips/flip.mp4",
+      "pose": "poses/flip.json",
+      "demo": "videos/flip.mp4",
+      "poster": "videos/flip.jpg"
+    }
+  ],
+  "coordinates": {
+    "pose2d": "Clip pixels [x, y, heatmap score], origin top left",
+    "frames": "Playground [x, -y, -z] from model predictions, pelvis-relative, y up. Relative scale."
+  }
+}

@@ -425,6 +425,22 @@
       font-weight: 700;
     }
 
+    #demo-video-mount video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-lg);
+      background: #0a111f;
+    }
+    #demo-video-mount figcaption { margin-top: 14px; }
+    #demo-video-mount figcaption span,
+    #demo-video-mount .demo-info { font-size: .91rem; color: var(--text-secondary); }
+    #demo-video-mount a { color: var(--accent-blue); text-decoration: underline; }
+    #demo-video-mount details { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-crisp); }
+    #demo-video-mount summary { cursor: pointer; font-weight: 600; }
+    #demo-video-mount details p { max-width: 76ch; margin-top: 10px; }
+    #demo-video-mount details img { display: block; width: min(100%, 800px); margin: 14px auto; }
+
     .placeholder-stage {
       position: relative;
       width: 100%;
@@ -1248,7 +1264,6 @@
     }
 
     /* Batch 1: non-intrusive containment so teammate placeholder wrappers never widen the page */
-    #demo-video > .container,
     #playground > .container,
     #demo-video .placeholder-stage,
     #playground .playground-shell > * {
@@ -3026,7 +3041,7 @@
     </section>
 
     <!-- ======================================================================
-         SECTION B: DEMO VIDEO SHOWCASE (EMPTY PLACEHOLDER FOR USER)
+         SECTION B: DEMO VIDEO SHOWCASE
          ====================================================================== -->
     <section id="demo-video" class="section section-alt">
       <div class="container">
@@ -3034,30 +3049,73 @@
           <div class="section-eyebrow">Qualitative Demonstrations</div>
           <h2 class="section-title">Demo Video</h2>
           <p class="section-subtitle">
-            Qualitative 2D-to-3D pose lifting demonstrations — slot reserved for custom video assets.
+            Follow the same motion across three views: the input video, HRNet’s 2D keypoints and MotionAGFormer-B’s 3D pose relative to the pelvis.
           </p>
         </div>
 
-        <!-- Switchable Scene Tabs -->
-        <div class="tabs-row" role="tablist" aria-label="Demo Video Scenes">
-          <button class="tab-btn active" data-video-tab="wild" role="tab" aria-selected="true">In-the-Wild Monocular RGB</button>
-          <button class="tab-btn" data-video-tab="h36m" role="tab" aria-selected="false">Human3.6M Qualitative Comparison</button>
-          <button class="tab-btn" data-video-tab="occlusion" role="tab" aria-selected="false">Fast Motion &amp; Self-Occlusion</button>
+        <div class="tabs-row" role="group" aria-label="Choose a motion">
+          <button type="button" class="tab-btn active" data-video-tab="jump" aria-pressed="true">Power jump</button>
+          <button type="button" class="tab-btn" data-video-tab="wushu" aria-pressed="false">Drunken fist</button>
+          <button type="button" class="tab-btn" data-video-tab="golf" aria-pressed="false">Golf swing</button>
+          <button type="button" class="tab-btn" data-video-tab="flip" aria-pressed="false">Somersault</button>
         </div>
-
-        <!-- USER_IMPLEMENTATION_SLOT: Replace the contents of .placeholder-stage below with your <video controls autoplay muted loop playsinline src="./assets/videos/demo_wild.mp4"> or YouTube/Bilibili <iframe> -->
-        <div class="placeholder-stage" id="demo-video-mount">
-          <div class="placeholder-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-          </div>
-          <span class="placeholder-badge">Demo Video Slot (Reserved for Implementation)</span>
-          <h3 class="placeholder-title" id="videoSlotTitle">In-the-Wild Monocular RGB Lifting</h3>
-          <p class="placeholder-desc" id="videoSlotDesc">
-            Mount side-by-side 2D pose detection and 3D MotionAGFormer-B reconstruction video for real-world monocular footage.
-          </p>
-          <div class="placeholder-code-hint" id="videoSlotPath">
-            &lt;!-- Mount path: ./assets/videos/demo_wild.mp4 --&gt;
-          </div>
+        <div id="demo-video-mount">
+          <figure id="demo-jump">
+            <video controls muted playsinline loop preload="none" width="1920" height="1080"
+                   aria-label="Power jump — input, 2D keypoints and 3D pose"
+                   poster="./assets/demo/videos/jump.jpg" src="./assets/demo/videos/jump.mp4">
+              <a href="./assets/demo/videos/jump.mp4">Open the power jump video</a>
+            </video>
+            <figcaption>
+              <p>Two jumps show the knees bending before takeoff and again on landing.</p>
+              <span>For the <a href="#playground">Playground</a>: <a download href="./assets/demo/poses/jump.json">1. Pose JSON</a> · <a download href="./assets/demo/clips/jump.mp4">2. Matching clip</a></span>
+            </figcaption>
+          </figure>
+          <figure id="demo-wushu" hidden>
+            <video controls muted playsinline loop preload="none" width="1920" height="1080"
+                   aria-label="Drunken fist — input, 2D keypoints and 3D pose"
+                   poster="./assets/demo/videos/wushu.jpg" src="./assets/demo/videos/wushu.mp4">
+              <a href="./assets/demo/videos/wushu.mp4">Open the drunken fist video</a>
+            </video>
+            <figcaption>
+              <p>Follow the wrists as the performer steps, turns and reaches across the body.</p>
+              <span>For the <a href="#playground">Playground</a>: <a download href="./assets/demo/poses/wushu.json">1. Pose JSON</a> · <a download href="./assets/demo/clips/wushu.mp4">2. Matching clip</a></span>
+            </figcaption>
+          </figure>
+          <figure id="demo-golf" hidden>
+            <video controls muted playsinline loop preload="none" width="1920" height="1080"
+                   aria-label="Golf swing — input, 2D keypoints and 3D pose"
+                   poster="./assets/demo/videos/golf.jpg" src="./assets/demo/videos/golf.mp4">
+              <a href="./assets/demo/videos/golf.mp4">Open the golf swing video</a>
+            </video>
+            <figcaption>
+              <p>Watch the shoulders turn relative to the hips in the original slow-motion footage.</p>
+              <span>For the <a href="#playground">Playground</a>: <a download href="./assets/demo/poses/golf.json">1. Pose JSON</a> · <a download href="./assets/demo/clips/golf.mp4">2. Matching clip</a></span>
+            </figcaption>
+          </figure>
+          <figure id="demo-flip" hidden>
+            <video controls muted playsinline loop preload="none" width="1920" height="1080"
+                   aria-label="Somersault — input, 2D keypoints and 3D pose"
+                   poster="./assets/demo/videos/flip.jpg" src="./assets/demo/videos/flip.mp4">
+              <a href="./assets/demo/videos/flip.mp4">Open the somersault video</a>
+            </video>
+            <figcaption>
+              <p>At half speed, the tucked limbs overlap during inversion. The estimated depth can be ambiguous.</p>
+              <span>For the <a href="#playground">Playground</a>: <a download href="./assets/demo/poses/flip.json">1. Pose JSON</a> · <a download href="./assets/demo/clips/flip.mp4">2. Matching clip</a></span>
+            </figcaption>
+          </figure>
+          <p class="demo-info">The clips have no 3D ground truth. <a href="./assets/demo/CREDITS.txt">Footage credits and licenses</a></p>
+          <details>
+            <summary>What if some 2D joints are missing?</summary>
+            <p>We tested the official pretrained Model B on Human3.6M separately from these videos.
+              In each frame, we randomly zeroed the coordinates and confidence of 0, 1, 3 or 5 of the 17 joints.
+              Mean joint error rose from <strong>38.49 to 58.32 mm</strong> with five missing joints.
+              This single-seed test measures random dropout, not sustained occlusion.</p>
+            <img src="./assets/demo/experiments/missing.svg" loading="lazy"
+                 alt="For 0, 1, 3 and 5 missing joints per frame, MPJPE was 38.49, 39.76, 46.10 and 58.32 mm.">
+            <a href="./assets/demo/experiments/missing.csv" download>Download results (CSV)</a> ·
+            <a href="https://github.com/153724521/motionagformer-project-page/tree/main/assets/demo/experiments">Supplementary experiments and methods</a>
+          </details>
         </div>
       </div>
     </section>
@@ -4291,43 +4349,25 @@
       })();
 
       /* ----------------------------------------------------------------------
-         1. DEMO VIDEO PLACEHOLDER TAB SWITCHER
+         1. DEMO VIDEO SCENES
          ---------------------------------------------------------------------- */
-      const videoMeta = {
-        wild: {
-          title: 'In-the-Wild Monocular RGB Lifting',
-          desc: 'Mount side-by-side 2D pose detection and 3D MotionAGFormer-B reconstruction video for real-world monocular footage.',
-          path: '<!-- Mount path: ./assets/videos/demo_wild.mp4 -->'
-        },
-        h36m: {
-          title: 'Human3.6M Qualitative Comparison',
-          desc: 'Mount qualitative 3D skeleton comparisons against STCFormer, PoseFormerV2, and MotionBERT with transparent ground-truth overlay.',
-          path: '<!-- Mount path: ./assets/videos/demo_h36m_compare.mp4 -->'
-        },
-        occlusion: {
-          title: 'Fast Motion & Self-Occlusion Robustness',
-          desc: 'Mount challenging fast-motion sequences demonstrating how dual-stream local GCN + global attention resolves depth ambiguity.',
-          path: '<!-- Mount path: ./assets/videos/demo_occlusion.mp4 -->'
-        }
-      };
-
-      document.querySelectorAll('[data-video-tab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-video-tab]').forEach(b => {
-            b.classList.remove('active');
-            b.setAttribute('aria-selected', 'false');
+      (() => {
+        const root = document.getElementById('demo-video');
+        const buttons = root.querySelectorAll('[data-video-tab]');
+        buttons.forEach(button => button.addEventListener('click', () => {
+          if (button.getAttribute('aria-pressed') === 'true') return;
+          buttons.forEach(option => {
+            const active = option === button;
+            option.classList.toggle('active', active);
+            option.setAttribute('aria-pressed', String(active));
+            const figure = document.getElementById('demo-' + option.dataset.videoTab);
+            if (!active) figure.querySelector('video').pause();
+            figure.hidden = !active;
           });
-          btn.classList.add('active');
-          btn.setAttribute('aria-selected', 'true');
-          const key = btn.getAttribute('data-video-tab');
-          const info = videoMeta[key];
-          if (info) {
-            document.getElementById('videoSlotTitle').textContent = info.title;
-            document.getElementById('videoSlotDesc').textContent = info.desc;
-            document.getElementById('videoSlotPath').textContent = info.path;
-          }
-        });
-      });
+          // A selection is a user gesture. Keep native controls available if playback is blocked.
+          root.querySelector('figure:not([hidden]) video').play().catch(() => {});
+        }));
+      })();
 
       /* ----------------------------------------------------------------------
          2. INTERACTIVE AGFORMER ARCHITECTURE EXPLORER

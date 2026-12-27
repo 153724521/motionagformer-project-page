@@ -7,6 +7,12 @@ Course-project companion page for **MotionAGFormer: Enhancing 3D Human Pose Esti
 - **Official code:** https://github.com/TaatiTeam/MotionAGFormer
 - **Update log:** see [`CHANGELOG.md`](./CHANGELOG.md) (updated with every pushed batch).
 
+## Demo videos and supplementary experiments
+
+[Watch four examples](https://153724521.github.io/motionagformer-project-page/#demo-video) · [Video credits](assets/demo/CREDITS.txt) · [Data guide](assets/demo/README.md) · [Supplementary results](assets/demo/experiments/README.md)
+
+Download a pose JSON and its matching clip below a video. In the Playground, choose **Import pose JSON**, then **Link video**. The supplementary checkpoint comparisons are separate from the official-model reproduction charts.
+
 ## Local preview
 
 `index.html` is a pure static page. Serve this folder with any static server (recommended so relative assets load cleanly):

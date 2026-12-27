@@ -159,3 +159,8 @@ Continued the poster-style pass. Batch 7 fixed the hero and added contrast bands
 - Depth challenge uses six sampled poses and the camera-space Z ordering of ankles 3 and 6. The side view and scrubber use the existing Human3.6M annotations in assets/hero-motion.js.
 - Wrist and ankle trails track 24 samples in pelvis-relative coordinates. These are annotated positions, not learned attention or fusion weights.
 - Input noise uses repeatable simulated 2D offsets. The five Model B results use the existing group reproduction data, with no interpolation or inference. No new training, model outputs or data requests.
+
+## 2026-12-27 — Demo videos and supplementary data
+
+- Filled the reserved Demo Video slot with four credited, silent, three-panel examples and matched 25 fps pose and clip downloads. Preserved the mount ID and the existing Playground implementation.
+- Added an independent Human3.6M joint dropout test for pretrained Model B. The separate [supplement](assets/demo/experiments/README.md) includes the additional checkpoint comparisons. No changes to the official reproduction charts.

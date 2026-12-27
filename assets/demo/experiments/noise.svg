@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">3D pose error under 2D keypoint noise</title><desc id="desc">MPJPE for four checkpoints at five noise levels.</desc>
+<rect width="1200" height="700" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="48" y="47" font-size="17" fill="#03766b" font-weight="700" text-anchor="start">MOTIONAGFORMER-B     /     HUMAN3.6M</text>
+<text x="46" y="99" font-size="37" fill="#162c46" font-weight="700" text-anchor="start">3D pose error under 2D keypoint noise</text>
+<text x="48" y="149" font-size="20" fill="#475f77" font-weight="400" text-anchor="start">Error (mm)  ·  lower is better</text>
+<polyline points="101.00,542.00 833.00,542.00" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="549" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">35</text>
+<polyline points="101.00,497.75 833.00,497.75" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="504.75" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">40</text>
+<polyline points="101.00,453.50 833.00,453.50" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="460.5" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">45</text>
+<polyline points="101.00,409.25 833.00,409.25" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="416.25" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">50</text>
+<polyline points="101.00,365.00 833.00,365.00" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="372" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">55</text>
+<polyline points="101.00,320.75 833.00,320.75" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="327.75" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">60</text>
+<polyline points="101.00,276.50 833.00,276.50" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="283.5" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">65</text>
+<polyline points="101.00,232.25 833.00,232.25" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="239.25" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">70</text>
+<polyline points="101.00,188.00 833.00,188.00" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="195" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">75</text>
+<polyline points="101.00,542.00 101.00,549.00" fill="none" stroke="#475f77" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+<text x="101" y="576" font-size="19" fill="#475f77" font-weight="400" text-anchor="middle">0</text>
+<polyline points="192.50,542.00 192.50,549.00" fill="none" stroke="#475f77" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+<text x="192.5" y="576" font-size="19" fill="#475f77" font-weight="400" text-anchor="middle">0.0025</text>
+<polyline points="284.00,542.00 284.00,549.00" fill="none" stroke="#475f77" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+<text x="284" y="576" font-size="19" fill="#475f77" font-weight="400" text-anchor="middle">0.005</text>
+<polyline points="467.00,542.00 467.00,549.00" fill="none" stroke="#475f77" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+<text x="467" y="576" font-size="19" fill="#475f77" font-weight="400" text-anchor="middle">0.010</text>
+<polyline points="833.00,542.00 833.00,549.00" fill="none" stroke="#475f77" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+<text x="833" y="576" font-size="19" fill="#475f77" font-weight="400" text-anchor="middle">0.020</text>
+<text x="467" y="621" font-size="21" fill="#162c46" font-weight="600" text-anchor="middle">Gaussian noise σ in normalized 2D coordinates</text>
+<polyline points="101.00,508.05 192.50,501.16 284.00,478.47 467.00,398.79 833.00,204.14" fill="none" stroke="#b75527" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" stroke-dasharray="10 8"/>
+<circle cx="101" cy="508.052" r="6" stroke="#b75527" stroke-width="3" fill="white"/>
+<circle cx="192.5" cy="501.156" r="6" stroke="#b75527" stroke-width="3" fill="white"/>
+<circle cx="284" cy="478.471" r="6" stroke="#b75527" stroke-width="3" fill="white"/>
+<circle cx="467" cy="398.794" r="6" stroke="#b75527" stroke-width="3" fill="white"/>
+<circle cx="833" cy="204.145" r="6" stroke="#b75527" stroke-width="3" fill="white"/>
+<polyline points="101.00,511.11 192.50,508.78 284.00,500.29 467.00,453.14 833.00,247.62" fill="none" stroke="#2a59ad" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" />
+<polygon points="95.00,505.11 107.00,505.11 107.00,517.11 95.00,517.11" stroke="#2a59ad" stroke-width="3" fill="white"/>
+<polygon points="186.50,502.78 198.50,502.78 198.50,514.78 186.50,514.78" stroke="#2a59ad" stroke-width="3" fill="white"/>
+<polygon points="278.00,494.29 290.00,494.29 290.00,506.29 278.00,506.29" stroke="#2a59ad" stroke-width="3" fill="white"/>
+<polygon points="461.00,447.14 473.00,447.14 473.00,459.14 461.00,459.14" stroke="#2a59ad" stroke-width="3" fill="white"/>
+<polygon points="827.00,241.62 839.00,241.62 839.00,253.62 827.00,253.62" stroke="#2a59ad" stroke-width="3" fill="white"/>
+<polyline points="101.00,509.78 192.50,508.76 284.00,506.06 467.00,492.62 833.00,407.12" fill="none" stroke="#77469f" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" stroke-dasharray="4 8"/>
+<polygon points="101.00,501.78 108.00,514.78 94.00,514.78" stroke="#77469f" stroke-width="3" fill="white"/>
+<polygon points="192.50,500.76 199.50,513.76 185.50,513.76" stroke="#77469f" stroke-width="3" fill="white"/>
+<polygon points="284.00,498.06 291.00,511.06 277.00,511.06" stroke="#77469f" stroke-width="3" fill="white"/>
+<polygon points="467.00,484.62 474.00,497.62 460.00,497.62" stroke="#77469f" stroke-width="3" fill="white"/>
+<polygon points="833.00,399.12 840.00,412.12 826.00,412.12" stroke="#77469f" stroke-width="3" fill="white"/>
+<polyline points="101.00,509.16 192.50,508.22 284.00,505.65 467.00,491.92 833.00,416.92" fill="none" stroke="#03766b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" />
+<polygon points="101.00,501.16 109.00,509.16 101.00,517.16 93.00,509.16" stroke="#03766b" stroke-width="3" fill="white"/>
+<polygon points="192.50,500.22 200.50,508.22 192.50,516.22 184.50,508.22" stroke="#03766b" stroke-width="3" fill="white"/>
+<polygon points="284.00,497.65 292.00,505.65 284.00,513.65 276.00,505.65" stroke="#03766b" stroke-width="3" fill="white"/>
+<polygon points="467.00,483.92 475.00,491.92 467.00,499.92 459.00,491.92" stroke="#03766b" stroke-width="3" fill="white"/>
+<polygon points="833.00,408.92 841.00,416.92 833.00,424.92 825.00,416.92" stroke="#03766b" stroke-width="3" fill="white"/>
+<polyline points="844.00,204.14 872.00,204.14 887.00,204.14" fill="none" stroke="#b75527" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="898" y="211.145" font-size="20" fill="#b75527" font-weight="600" text-anchor="start">Accel. loss</text>
+<text x="1150" y="211.145" font-size="21" fill="#b75527" font-weight="700" text-anchor="end">73.18</text>
+<polyline points="844.00,247.62 872.00,258.14 887.00,258.14" fill="none" stroke="#2a59ad" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="898" y="265.145" font-size="20" fill="#2a59ad" font-weight="600" text-anchor="start">Pretrained</text>
+<text x="1150" y="265.145" font-size="21" fill="#2a59ad" font-weight="700" text-anchor="end">68.26</text>
+<polyline points="844.00,407.12 872.00,407.12 887.00,407.12" fill="none" stroke="#77469f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="898" y="414.117" font-size="20" fill="#77469f" font-weight="600" text-anchor="start">Jitter + accel.</text>
+<text x="1150" y="414.117" font-size="21" fill="#77469f" font-weight="700" text-anchor="end">50.24</text>
+<polyline points="844.00,416.92 872.00,461.12 887.00,461.12" fill="none" stroke="#03766b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="898" y="468.117" font-size="20" fill="#03766b" font-weight="600" text-anchor="start">Jitter</text>
+<text x="1150" y="468.117" font-size="21" fill="#03766b" font-weight="700" text-anchor="end">49.13</text>
+<polyline points="48.00,649.00 1152.00,649.00" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+<text x="48" y="681" font-size="17" fill="#475f77" font-weight="400" text-anchor="start">MPJPE across four checkpoints. Noise affects x and y only. Confidence is unchanged. One test seed (123).</text>
+</g></svg>

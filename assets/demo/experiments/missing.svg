@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">3D pose error with missing 2D keypoints</title><desc id="desc">Pretrained model, 17 input joints. Every frame has the stated number of missing joints.</desc>
+<rect width="1200" height="700" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="48" y="47" font-size="17" fill="#03766b" font-weight="700" text-anchor="start">MOTIONAGFORMER-B     /     HUMAN3.6M</text>
+<text x="46" y="99" font-size="37" fill="#162c46" font-weight="700" text-anchor="start">3D pose error with missing 2D keypoints</text>
+<text x="48" y="149" font-size="20" fill="#475f77" font-weight="400" text-anchor="start">Error (mm)  ·  lower is better</text>
+<polyline points="101.00,542.00 833.00,542.00" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="549" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">25</text>
+<polyline points="101.00,497.75 833.00,497.75" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="504.75" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">30</text>
+<polyline points="101.00,453.50 833.00,453.50" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="460.5" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">35</text>
+<polyline points="101.00,409.25 833.00,409.25" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="416.25" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">40</text>
+<polyline points="101.00,365.00 833.00,365.00" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="372" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">45</text>
+<polyline points="101.00,320.75 833.00,320.75" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="327.75" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">50</text>
+<polyline points="101.00,276.50 833.00,276.50" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="283.5" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">55</text>
+<polyline points="101.00,232.25 833.00,232.25" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="239.25" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">60</text>
+<polyline points="101.00,188.00 833.00,188.00" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="82" y="195" font-size="19" fill="#475f77" font-weight="400" text-anchor="end">65</text>
+<polyline points="101.00,542.00 101.00,549.00" fill="none" stroke="#475f77" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+<text x="101" y="576" font-size="19" fill="#475f77" font-weight="400" text-anchor="middle">0</text>
+<polyline points="247.40,542.00 247.40,549.00" fill="none" stroke="#475f77" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+<text x="247.4" y="576" font-size="19" fill="#475f77" font-weight="400" text-anchor="middle">1</text>
+<polyline points="540.20,542.00 540.20,549.00" fill="none" stroke="#475f77" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+<text x="540.2" y="576" font-size="19" fill="#475f77" font-weight="400" text-anchor="middle">3</text>
+<polyline points="833.00,542.00 833.00,549.00" fill="none" stroke="#475f77" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+<text x="833" y="576" font-size="19" fill="#475f77" font-weight="400" text-anchor="middle">5</text>
+<text x="467" y="621" font-size="21" fill="#162c46" font-weight="600" text-anchor="middle">Keypoints masked per frame (out of 17)</text>
+<polyline points="101.00,422.61 247.40,411.41 540.20,355.24 833.00,247.16" fill="none" stroke="#2a59ad" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" />
+<circle cx="101" cy="422.61" r="6" stroke="#2a59ad" stroke-width="3" fill="white"/>
+<text x="101" y="406.61" font-size="19" fill="#2a59ad" font-weight="700" text-anchor="middle">38.49</text>
+<circle cx="247.4" cy="411.407" r="6" stroke="#2a59ad" stroke-width="3" fill="white"/>
+<text x="247.4" y="395.407" font-size="19" fill="#2a59ad" font-weight="700" text-anchor="middle">39.76</text>
+<circle cx="540.2" cy="355.237" r="6" stroke="#2a59ad" stroke-width="3" fill="white"/>
+<text x="540.2" y="339.237" font-size="19" fill="#2a59ad" font-weight="700" text-anchor="middle">46.10</text>
+<circle cx="833" cy="247.156" r="6" stroke="#2a59ad" stroke-width="3" fill="white"/>
+<polyline points="101.00,474.51 247.40,469.83 540.20,439.49 833.00,377.46" fill="none" stroke="#03766b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" stroke-dasharray="9 7"/>
+<polygon points="95.00,468.51 107.00,468.51 107.00,480.51 95.00,480.51" stroke="#03766b" stroke-width="3" fill="white"/>
+<text x="101" y="502.507" font-size="19" fill="#03766b" font-weight="700" text-anchor="middle">32.63</text>
+<polygon points="241.40,463.83 253.40,463.83 253.40,475.83 241.40,475.83" stroke="#03766b" stroke-width="3" fill="white"/>
+<text x="247.4" y="497.825" font-size="19" fill="#03766b" font-weight="700" text-anchor="middle">33.16</text>
+<polygon points="534.20,433.49 546.20,433.49 546.20,445.49 534.20,445.49" stroke="#03766b" stroke-width="3" fill="white"/>
+<text x="540.2" y="467.485" font-size="19" fill="#03766b" font-weight="700" text-anchor="middle">36.58</text>
+<polygon points="827.00,371.46 839.00,371.46 839.00,383.46 827.00,383.46" stroke="#03766b" stroke-width="3" fill="white"/>
+<polyline points="844.00,247.16 872.00,247.16 887.00,247.16" fill="none" stroke="#2a59ad" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="898" y="254.156" font-size="20" fill="#2a59ad" font-weight="600" text-anchor="start">MPJPE</text>
+<text x="1150" y="254.156" font-size="21" fill="#2a59ad" font-weight="700" text-anchor="end">58.32</text>
+<polyline points="844.00,377.46 872.00,377.46 887.00,377.46" fill="none" stroke="#03766b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+<text x="898" y="384.462" font-size="20" fill="#03766b" font-weight="600" text-anchor="start">P-MPJPE</text>
+<text x="1150" y="384.462" font-size="21" fill="#03766b" font-weight="700" text-anchor="end">43.59</text>
+<polyline points="48.00,649.00 1152.00,649.00" fill="none" stroke="#dfe7ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+<text x="48" y="681" font-size="17" fill="#475f77" font-weight="400" text-anchor="start">Pretrained checkpoint. Selected joints have x, y and confidence set to zero. Nested random masks, one test seed (123).</text>
+</g></svg>
