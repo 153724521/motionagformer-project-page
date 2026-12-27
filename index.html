@@ -3075,21 +3075,17 @@
           </p>
         </div>
 
-        <div class="playground-shell">
-          <!-- USER_IMPLEMENTATION_SLOT: Mount interactive playground here (e.g., Three.js 3D Skeleton Viewer, Gradio/HuggingFace Spaces iframe, or ONNX Runtime Web canvas) -->
-          <div class="playground-canvas-slot" id="playground-canvas-mount">
-            <div class="placeholder-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
-            </div>
-            <span class="placeholder-badge">Interactive Playground Slot (Reserved for Implementation)</span>
-            <h3 class="placeholder-title">3D Pose Viewer / Inference Mount</h3>
-            <p class="placeholder-desc">
-              Replace this container with your interactive Three.js 3D skeleton canvas, Gradio Space <code>&lt;iframe&gt;</code>, or browser-side ONNX Web Runtime app.
-            </p>
-            <div class="placeholder-code-hint">
-              &lt;!-- Mount target: #playground-canvas-mount --&gt;
-            </div>
-          </div>
+        <div style="width:100%; overflow:hidden; border-radius:20px;">
+          <iframe
+            src="./MotionAGFormer.html"
+            title="MotionAGFormer Interactive Playground"
+            width="100%"
+            height="1100"
+            loading="lazy"
+            allowfullscreen
+            style="border:none; display:block;">
+          </iframe>
+        </div>
 
           <!-- USER_IMPLEMENTATION_SLOT: Wire these controls to your WebGL / Backend inference engine -->
           <aside class="playground-sidebar-slot" id="playground-controls-mount" aria-label="Playground Controls Placeholder">
