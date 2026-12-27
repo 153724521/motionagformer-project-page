@@ -22,3 +22,9 @@ KaTeX 0.19.2 is vendored under `vendor/katex/` so equations render offline.
 
 - **Demo Video (`#demo-video`)** and **Interactive Playground (`#playground`)** are owned by teammates. Do not edit their inner markup, mount element IDs (`#demo-video-mount`, `#playground-canvas-mount`, `#playground-controls-mount`), or their scripts from unrelated PRs/branches.
 - Reproduction & robustness charts in `#group-reproduction` report **only results of the unmodified official paper model** (pretrained checkpoint and standard `train.py` from-scratch run). Self-designed model modifications are intentionally excluded.
+
+## 🚀 Interactive Demo
+
+[🌐 Project Page](https://153724521.github.io/motionagformer-project-page/) |
+[🎮 Interactive Playground](https://153724521.github.io/motionagformer-project-page/#playground) |
+[📄 Paper](https://arxiv.org/abs/2310.16288)
